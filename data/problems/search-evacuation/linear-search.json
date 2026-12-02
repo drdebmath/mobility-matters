@@ -2053,5 +2053,19 @@
       "ref": "Dobrev2026Pebbles",
       "note": "The cow-path problem for a deterministic finite-state agent with pebbles on the discrete infinite line. Its results are a setting of *Treasure hunt* in the graph model (finite-state agent with pebbles on the infinite path): 2 pebbles are necessary, and $\\Theta(d\\log d)$ steps are necessary and sufficient with $O(\\log\\log d)$ pebbles. Read (publisher version)."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Two agents on a line, wireless",
+      "query": "mode=geometric&domain=line&treasure=12&speeds=1,3&communication=wireless",
+      "note": "Two agents with speeds 1 and 3 start at the origin of the line and follow the doubling cow path of [BaezaYates1993Searching]; the treasure at 12 is found when one of them stands on it, and wireless communication tells the other at once. See [Bampas2019Speeds] for agents of different speeds.",
+      "simulator": "ma_treasure"
+    },
+    {
+      "title": "Three agents, one sender",
+      "query": "mode=geometric&domain=line&treasure=40&speeds=1,2,4&communication=sr&sender=1&ticks=30",
+      "note": "Three agents with speeds 1, 2 and 4 search the line for a treasure at 40; only agent 1 can send. The picture shows each agent's turning points and the first claim.",
+      "simulator": "ma_treasure"
+    }
   ]
 }

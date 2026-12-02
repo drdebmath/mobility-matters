@@ -2357,5 +2357,19 @@
       "ref": "Gastineau2020Leader",
       "note": "Deterministic leader election for particles on the face-centred cubic grid, in three dimensions: one algorithm assumes a special initial configuration, the other works for every connected structure that is electable in the authors' sense (Theorem 3.6); also identifiers that differ within distance $\\ell$, with memory independent of $n$. Read (arXiv v1)."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Leader election on a shape with holes",
+      "query": "shape=hex3-hole7&sched=seq&seed=42&algorithm=lesc",
+      "note": "Thirty particles on the triangular lattice with seven hole nodes run the leader election algorithm LESC of [DAngelo2020Silent] under a sequential scheduler: no common orientation, 2-hop vision, no communication.",
+      "simulator": "silbot_planar"
+    },
+    {
+      "title": "Hole compaction",
+      "query": "shape=hex3-hole7&sched=seq&seed=42&algorithm=chle",
+      "note": "The same shape under the compaction algorithm CHLE of [DAngelo2020Silent]: particles move into holes until the shape has none.",
+      "simulator": "silbot_planar"
+    }
   ]
 }

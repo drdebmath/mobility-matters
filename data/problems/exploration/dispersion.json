@@ -3121,5 +3121,25 @@
       "ref": "Himani2026Efficient",
       "note": "Dispersion on a $\\sqrt n \\times \\sqrt n$ torus, with oriented or unoriented port numbers, by synchronous agents that read the memory of agents on their node and know neither $n$ nor $k$: $O(\\sqrt n)$ rounds with $O(\\log n)$ bits per agent, from any start (Theorem 1; Section 6 removes the knowledge of $n$, Sections 8 and 9 the orientation); this extends the oriented-grid algorithm of [Kshemkalyani2020Grids]. Read (model, algorithm and theorems)."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Rooted dispersion on a random graph",
+      "query": "algorithm=rooted&family=random&nodes=20&agents=12&seed=7",
+      "note": "Twelve agents start together on node 0 of a random connected graph with 20 nodes, run the rooted algorithm of [Sudo2024NearLinear] (Algorithm 1, the HEO-DFS), and settle one per node in synchronous rounds.",
+      "simulator": "ccm"
+    },
+    {
+      "title": "General dispersion from three start nodes",
+      "query": "algorithm=general&family=random&nodes=24&agents=12&placement=groups&groups=3&seed=7",
+      "note": "Twelve agents start in three groups on a random connected graph with 24 nodes. Each group runs its own search and groups merge when they meet, the general setting of [Sudo2024NearLinear] (Algorithms 2 to 5).",
+      "simulator": "ccm"
+    },
+    {
+      "title": "Random-walk dispersion on a grid",
+      "query": "algorithm=random_walk&family=grid&nodes=25&agents=8&seed=7",
+      "note": "Eight agents walk at random on a 5 by 5 grid and settle when they stand alone on a node: a baseline to compare the deterministic algorithms with, not a result of any paper.",
+      "simulator": "ccm"
+    }
   ]
 }

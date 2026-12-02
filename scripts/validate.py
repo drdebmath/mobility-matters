@@ -411,8 +411,15 @@ def main():
         for i, c in enumerate(p.get("simulator", []) or []):
             if not (c.get("title") and c.get("query") and c.get("note")):
                 err(f"{path.relative_to(ROOT)}: simulator case {i} needs 'title', 'query' and 'note'")
-            if not (index.get("simulator") or {}).get("url"):
-                err(f"{path.relative_to(ROOT)}: lists simulator cases but index.json has no simulator.url")
+            sims = index.get("simulators") or {}
+            key = c.get("simulator")
+            if key is not None and key not in sims:
+                err(f"{path.relative_to(ROOT)}: simulator case '{c.get('title')}' names unknown simulator '{key}' (index.json simulators: {', '.join(sorted(sims)) or 'none'})")
+            target = sims.get(key) if key is not None else index.get("simulator")
+            if not (target or {}).get("url"):
+                err(f"{path.relative_to(ROOT)}: simulator case '{c.get('title')}' has no simulator url in index.json")
+            if re.search(r"(^|&)(embed|theme)=", c.get("query", "")):
+                err(f"{path.relative_to(ROOT)}: simulator case '{c.get('title')}': 'query' must not set embed or theme (the page adds them)")
             for k in re.findall(r"\[([A-Z][A-Za-z]+\d{4}[A-Za-z0-9]*)\]", c.get("note", "")):
                 if k not in refs:
                     err(f"{path.relative_to(ROOT)}: simulator case '{c.get('title')}' cites unknown reference '{k}'")

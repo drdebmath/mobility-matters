@@ -1853,5 +1853,13 @@
       "ref": "Kshemkalyani2025Agentic",
       "note": "Full version of [Kshemkalyani2024AgentLE], extended to $k < n$ agents, where each maximal connected group of occupied nodes elects its own leader: without knowledge the election stabilises (an elected leader may still be replaced) after $O((|C_{\\max}| + \\log^2 k)\\Delta)$ rounds, $|C_{\\max}|$ the number of nodes of the largest group (their notation; Theorem 12); knowing $k$ and $\\Delta$ no leader is replaced and $O(k\\Delta)$ rounds suffice (Theorem 13); memory grows with the number of nodes that start with two or more agents and the number of local leaders. For $k = n$ it restates the $O(m)$-round election without knowledge (Theorem 14), with memory at most $O(n\\log n)$ bits, as in [Kshemkalyani2024AgentLE]. Preprint. Read."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Leader election by an ID-bit schedule",
+      "query": "algorithm=leader_election&family=random&nodes=12&agents=12&placement=dispersed&seed=7",
+      "note": "One agent on each of the 12 nodes of a random connected graph elects a leader by simulating message passing with a schedule over the bits of the agents' IDs, as in [Kshemkalyani2024AgentLE].",
+      "simulator": "ccm"
+    }
   ]
 }

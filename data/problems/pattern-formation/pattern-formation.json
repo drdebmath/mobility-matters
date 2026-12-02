@@ -2137,5 +2137,13 @@
       "ref": "Cicerone2021Breaking",
       "note": "Symmetry breaking on the infinite square and triangular grids by oblivious, disoriented ASYNC robots with strong multiplicity detection (Theorem 13), used as a module for line formation, in which $n \\ge 3$ robots occupy $n$ consecutive nodes of a grid line: solvable exactly from starts with a leader and from one class of starts whose symmetry is a rotation by $180^\\circ$ without reflection (Theorem 31); from the others not even by FSYNC robots (Theorem 15). Read in full."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Sequential pattern formation",
+      "query": "algorithm=SqPatternFormation&seed=7",
+      "note": "Robots form a pattern given as a set of points from an arbitrary start, one robot at a time, up to translation, rotation, reflection and scale, with the algorithm SqPF of [Flocchini2026Universal].",
+      "simulator": "lcm"
+    }
   ]
 }

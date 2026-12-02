@@ -3163,5 +3163,19 @@
         "label": "Final: back at s after 2(n-1) = 12 moves; all 7 nodes visited"
       }
     ]
-  }
+  },
+  "simulator": [
+    {
+      "title": "Colour exploration with six colours",
+      "query": "preset=agen6triangle",
+      "note": "A single agent with six colours explores a triangle, recolouring vertices as it goes: the rule A_Gen6 of [Takahashi2025Recolorable], which works on every connected graph. The workbench lets you play the adversary or search every execution.",
+      "simulator": "ma_workbench"
+    },
+    {
+      "title": "Exploration with one pebble per node",
+      "query": "graph=cycle&graph.n=8&strategy=basicPebble&budget=inf",
+      "note": "A deterministic memoryless automaton with an unlimited supply of pebbles walks a cycle with 8 nodes, dropping a pebble on each empty node it first reaches, until every node holds one.",
+      "simulator": "ma_dma"
+    }
+  ]
 }

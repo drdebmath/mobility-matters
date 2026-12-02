@@ -1319,5 +1319,13 @@
       "ref": "Cicerone2023Mutual",
       "note": "Poses geodesic mutual visibility: robots on distinct nodes of a graph must reach, without collisions, nodes such that every two are joined by a shortest path through no other robot. On finite grids, oblivious FSYNC robots with chirality solve it from asymmetric configurations within the smallest bounding rectangle by a time-optimal algorithm (Theorem 1), with an informal extension to infinite grids. On trees, oblivious SSYNC robots, at most one per leaf, solve it from configurations without critical nodes, where two robots would have to cross one node (Theorems 2, 3), in $O(nD)$ epochs against $\\Omega(n + D)$, $D$ the diameter of the tree (Lemmas 11, 12). Read in full."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Twelve robots in a line",
+      "query": "algorithm=MutualVisibility&pattern=line&robots=12&size=400&distribution=even&seed=7",
+      "note": "Robots in a line hide each other. Under a sequential scheduler each makes a small move that never lands in line with two robots it sees, until everyone sees everyone; the algorithm has no lights, and in the problem's terms the robots are opaque points.",
+      "simulator": "lcm"
+    }
   ]
 }

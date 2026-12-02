@@ -2901,5 +2901,13 @@
       "ref": "Korman2016Parallel",
       "note": "The same box search with a treasure placed uniformly at random among many boxes: $k$ searchers that do not coordinate achieve speed-up $k(k+1)/(3k-1)$, about three times worse than full coordination as $k$ grows. Read (arXiv v2)."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Treasure hunt by exploration sequences",
+      "query": "graph=example&treasure=d",
+      "note": "One agent starts at s on the small port-labelled example graph and looks for the treasure at d by following exploration sequences of doubling size, as in [TaShma2014Deterministic]. The sequences are the example's illustrative ones, not universal ones.",
+      "simulator": "ma_treasure"
+    }
   ]
 }

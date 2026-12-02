@@ -406,5 +406,63 @@
     "url": "https://debasishpattanayak.com/LCMmodel/",
     "repo": "https://github.com/drdebmath/LCMmodel",
     "about": "A simulator of Look–Compute–Move robots in the plane that runs in the browser. Each case below starts one of its algorithms from a fixed starting configuration and seed; the run is the simulator's, not a proof."
+  },
+  "simulators": {
+    "lcm": {
+      "name": "LCM Simulator",
+      "url": "https://debasishpattanayak.com/LCMmodel/",
+      "repo": "https://github.com/drdebmath/LCMmodel",
+      "about": "A simulator of Look–Compute–Move robots in the plane that runs in the browser. Each case below starts one of its algorithms from a fixed starting configuration and seed; the run is the simulator's, not a proof."
+    },
+    "ccm": {
+      "name": "CCM Simulator",
+      "url": "https://debasishpattanayak.com/CCMModel/",
+      "repo": "https://github.com/drdebmath/CCMModel",
+      "about": "A simulator of mobile agents on graphs (communicate–compute–move) that runs in the browser, with dispersion, rendezvous and leader-election algorithms. Each case below starts one algorithm on a fixed graph and seed; the run is the simulator's, not a proof."
+    },
+    "ma_workbench": {
+      "name": "Colour Exploration Workbench",
+      "url": "https://debasishpattanayak.com/MobileAutomata/workbench/",
+      "repo": "https://github.com/drdebmath/MobileAutomata",
+      "about": "A workbench for finite-state agents that explore a graph by recolouring vertices: draw a graph, write or pick a rule, and watch it run or search every adversarial execution. Each case below loads one preset; the run is the workbench's, not a proof."
+    },
+    "ma_dma": {
+      "name": "DMA Graph Exploration",
+      "url": "https://debasishpattanayak.com/MobileAutomata/dma/",
+      "repo": "https://github.com/drdebmath/MobileAutomata",
+      "about": "A deterministic memoryless automaton with pebbles walking a port-labelled graph, in the browser. Each case below fixes a graph, a strategy and a pebble budget; the run is the simulator's, not a proof."
+    },
+    "ma_treasure": {
+      "name": "Treasure Hunt Simulator",
+      "url": "https://debasishpattanayak.com/MobileAutomata/treasure/",
+      "repo": "https://github.com/drdebmath/MobileAutomata",
+      "about": "Treasure hunt by one agent on a port-labelled graph, and geometric search on the line and the plane by agents with their own speeds, in the browser. Each case below fixes the instance; the run is the simulator's, not a proof."
+    },
+    "silbot": {
+      "name": "SILBOT",
+      "url": "https://debasishpattanayak.com/SILBOT/",
+      "repo": "https://github.com/drdebmath/SILBOT",
+      "about": "A 3D programmable-matter simulator: silent particles on a hexagonal close-packed lattice fill a cavity through funnels. Each case below fixes a scenario and a seed; the run is the simulator's, not a proof."
+    },
+    "silbot_planar": {
+      "name": "SILBOT planar model",
+      "url": "https://debasishpattanayak.com/SILBOT/web/planar.html",
+      "repo": "https://github.com/drdebmath/SILBOT",
+      "embed": false,
+      "about": "The planar model of programmable matter (triangular lattice, 2-hop vision, no common orientation, asynchronous Look and Act) with leader election (LESC) and hole compaction (CHLE). This page has no compact embedded mode, so it is shown whole. Each case below fixes a start shape, a scheduler and a seed; the run is the simulator's, not a proof."
+    },
+    "blackhole": {
+      "name": "Black Hole Search Viewer",
+      "url": "https://debasishpattanayak.com/BlackHoleSearch/",
+      "repo": "https://github.com/drdebmath/BlackHoleSearch",
+      "about": "A viewer for black hole search by mobile agents on rings and general graphs, in the browser. Each case below fixes a graph, a hole and an algorithm; the run is the simulator's, not a proof."
+    },
+    "blackhole_divide": {
+      "name": "Black Hole Search: Divide on a ring",
+      "url": "https://debasishpattanayak.com/BlackHoleSearch/divide.html",
+      "repo": "https://github.com/drdebmath/BlackHoleSearch",
+      "embed": false,
+      "about": "Algorithm Divide of Dobrev, Flocchini, Prencipe and Santoro: two co-located agents search an oriented ring for a black hole with cautious walks. This page has no compact embedded mode, so it is shown whole. Each case below fixes the ring size and the hole; the run is the simulator's, not a proof."
+    }
   }
 }

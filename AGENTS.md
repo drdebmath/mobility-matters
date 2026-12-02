@@ -454,9 +454,12 @@ uses. Variant text keeps its verified wording.
 
 `data/index.json` carries `simulator: {name, url, repo, about}`: the owner's Look–Compute–Move
 simulator (a separate repository, served beside the atlas). A problem of the plane model may
-list `simulator: [{title, query, note}]`: cases that the problem page embeds in an `<iframe>`
-(`url?embed&query`, one tab per case, loaded lazily, with a link to the full simulator) and
-the PDF prints as links after *A first look*. `query` is the simulator's link syntax
+list `simulator: [{title, query, note, simulator?}]`: cases that the problem page embeds in an `<iframe>`
+(`url?embed=1&query&theme=…`, one tab per case, loaded lazily, with a link to the full simulator). `simulator`
+is optional and names an entry of `index.simulators` (`lcm`, `ccm`, `ma_workbench`, `ma_dma`, `ma_treasure`,
+`silbot`, `silbot_planar`, `blackhole`: `{name, url, repo, about}`, plus `embed: false` for a page without a
+compact embedded mode); without it the case runs on `index.simulator` (LCM). A frame's `mm:height` message
+resizes it (360–900 px). The page adds `embed` and `theme`, so `query` must not. The PDF prints the cases as links after *A first look*. `query` is the simulator's link syntax
 (`algorithm=…&robots=…&seed=…`, `points=x,y;…`, `visibility=`, `scheduler=`, `speed=`); `note`
 says which rule runs and under which scheduler and visibility, with a citation only where
 the rule is that paper's. A run is an illustration, never evidence for a bound. Check a new

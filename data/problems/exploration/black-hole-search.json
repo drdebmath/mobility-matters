@@ -3005,5 +3005,25 @@
       "ref": "Kosowski2011Synchronous",
       "note": "Synchronous agents in the setting of [Czyzowicz2009Directed]: agents with distinct identifiers start at a home base, know $n$ (or an upper bound on it) and the number $\\deg_{in}(v_{BH})$ of arcs that lead into the black hole (their $\\Delta$), and every node has a whiteboard accessed in mutual exclusion. $O(\\deg_{in}(v_{BH})\\cdot 2^{\\deg_{in}(v_{BH})})$ synchronous agents suffice in every strongly connected digraph (Theorem 3.1), against the lower bound $2^{\\deg_{in}(v_{BH})}$ of [Czyzowicz2009Directed], which answers its question for synchronous agents. With one arc into the black hole, 2 agents are necessary and sufficient, synchronous or not (Theorem 4.1). With two arcs, 4 synchronous agents are necessary and sufficient (Theorem 3.2), while asynchronous agents sometimes need 5 (Theorem 4.2): unlike in undirected graphs, synchrony changes the number of agents. Read (abstract, results and theorem statements)."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Divide on an oriented ring",
+      "query": "n=12&hole=5",
+      "note": "Two co-located agents search an oriented ring of 12 nodes with a black hole at v5 using cautious walks, the algorithm Divide of [Dobrev2007Ring].",
+      "simulator": "blackhole_divide"
+    },
+    {
+      "title": "Solo agent and two cautious pairs on a ring",
+      "query": "algorithm=one_two_two&n=8&hole=4",
+      "note": "Five agents search an oriented ring of 8 nodes for a black hole at v4: one explores alone while two cautious pairs wake in stages and certify the hole from two interrupted trails.",
+      "simulator": "blackhole"
+    },
+    {
+      "title": "General-graph search on a grid",
+      "query": "algorithm=graph_bhs&topo=grid&grid_rows=3&grid_cols=3&hole=5",
+      "note": "Agents search a 3 by 3 grid with a black hole at v5, using port-labelled cautious exploration with whiteboards.",
+      "simulator": "blackhole"
+    }
   ]
 }

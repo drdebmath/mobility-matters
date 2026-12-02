@@ -708,10 +708,16 @@ def problem_section(p):
                          ("\n\n" + r"\noindent{\small\textit{Why it matters.} %s}" % inline(x["why_it_matters"]) if x.get("why_it_matters") else ""))
         out.append(r"\subsection*{A first look}" + "\n" + block(p["primer"]["intro"]) + "\n\n" + "\n\n".join(ideas))
     if p.get("simulator") and IDX.get("simulator", {}).get("url"):
-        S = IDX["simulator"]
-        out.append(r"\subsection*{Simulator}" + "\n" + inline(S.get("about", "")) + " On the website each case runs in the page; here it is a link.\n" +
+        def sim_of(c):  # a case may name a simulator of index.simulators; the default is index.simulator
+            return (IDX.get("simulators") or {}).get(c.get("simulator")) or IDX["simulator"]
+        sims = []
+        for c in p["simulator"]:
+            if sim_of(c) not in sims:
+                sims.append(sim_of(c))
+        about = " ".join((inline(S["name"]) + ". " if len(sims) > 1 else "") + inline(S.get("about", "")) for S in sims)
+        out.append(r"\subsection*{Simulator}" + "\n" + about + " On the website each case runs in the page; here it is a link.\n" +
                    r"\begin{itemize}[leftmargin=1.2em]\small" + "\n".join(
-                       r"\item \textbf{%s.} %s \href{%s}{Open in the simulator}." % (inline(c["title"]), inline(c.get("note", "")), (S["url"] + "?" + c["query"]).replace("%", r"\%").replace("#", r"\#").replace("&", r"\&"))
+                       r"\item \textbf{%s.} %s \href{%s}{Open in the simulator}." % (inline(c["title"]), inline(c.get("note", "")), (sim_of(c)["url"] + "?" + c["query"]).replace("%", r"\%").replace("#", r"\#").replace("&", r"\&"))
                        for c in p["simulator"]) + r"\end{itemize}")
     if p.get("history"):
         out.append(r"\subsection*{What the community started looking at}" + block(p["history"]))

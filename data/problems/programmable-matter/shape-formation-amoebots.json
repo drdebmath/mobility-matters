@@ -1574,5 +1574,19 @@
       "ref": "Porter2018Collaborative",
       "note": "Computation beyond a particle's constant memory, such as counting, distributed over a particle system. Abstract read."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Filling a hollow ring in 3D",
+      "query": "scenario=dual&shape=hollow_ring&seed=3",
+      "note": "Silent particles enter a block through two funnels on its top face and fill a cavity shaped as a ring around a pillar, in the simulator's 3D hexagonal close-packed lattice. This is a different model from the planar one of [DAngelo2020Silent].",
+      "simulator": "silbot"
+    },
+    {
+      "title": "Filling a narrow shaft in 3D",
+      "query": "scenario=shaft&seed=3",
+      "note": "Particles fill a narrow shaft cut into the block through one funnel; each particle that reaches its place turns into wall.",
+      "simulator": "silbot"
+    }
   ]
 }

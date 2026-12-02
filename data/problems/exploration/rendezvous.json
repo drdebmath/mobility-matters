@@ -2482,5 +2482,13 @@
       "ref": "Ozsoyeller2012Symmetric",
       "note": "Symmetric rendezvous of two robots in planar environments with and without obstacles. Abstract read."
     }
+  ],
+  "simulator": [
+    {
+      "title": "Two labelled agents in a tree",
+      "query": "algorithm=rendezvous&family=random_tree&nodes=16&agents=2&labels=2,5&seed=7",
+      "note": "Two agents with labels 2 and 5 start on two nodes of a random tree with 16 nodes and meet, following the deterministic rendezvous of [Dessmark2006Deterministic] in the form where both start in the same round.",
+      "simulator": "ccm"
+    }
   ]
 }

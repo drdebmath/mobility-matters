@@ -595,23 +595,41 @@
       <section class="panel timeline">${rows}</section>`;
   }
 
-  // The owner's Look-Compute-Move simulator, embedded on the problems that list `simulator` cases.
+  // The owner's simulators, embedded on the problems that list `simulator` cases. A case may name another
+  // simulator of `index.simulators` with "simulator": "<key>"; without it the case uses `index.simulator` (LCM).
+  const simOf = c => (c.simulator && state.index.simulators && state.index.simulators[c.simulator]) || state.index.simulator || {};
   const simSrc = (c, embed) => {
-    const S = state.index.simulator || {};
+    const S = simOf(c), doEmbed = embed && S.embed !== false;
     let theme = ''; try { theme = '&theme=' + (document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
-    return `${S.url || ''}?${embed ? 'embed&' : ''}${c.query}${embed ? theme : ''}`;
+    return `${S.url || ''}?${doEmbed ? 'embed=1&' : ''}${c.query}${embed ? theme : ''}`;
   };
   function simulatorPanel(p) {
-    const S = state.index.simulator, cases = p.simulator || [];
-    if (!S || !S.url || !cases.length) return '';
+    const cases = p.simulator || [];
+    if (!cases.length || !cases.some(c => simOf(c).url)) return '';
+    const caseName = c => simOf(c).name || 'Simulator';
+    const names = [...new Set(cases.map(caseName))];
+    // One simulator: its description once, above the tabs. Several: each case carries its own.
+    const about = S => `${mdInline(S.about || '')} ${S.repo ? `<a href="${esc(S.repo)}" rel="noopener">Source</a>.` : ''}`;
+    const head = names.length === 1 ? `<p class="small muted">${about(simOf(cases[0]))}</p>` : '';
     return `<section class="panel simulator" id="sec-simulator"><h3 class="eyebrow">Simulator <span class="muted">watch an algorithm run</span></h3>
-      <p class="small muted">${mdInline(S.about || '')} ${S.repo ? `<a href="${esc(S.repo)}" rel="noopener">Source</a>.` : ''}</p>
+      ${head}
       ${cases.length > 1 ? `<div class="sim-tabs" role="tablist">${cases.map((c, i) => `<button type="button" role="tab" class="${i ? '' : 'on'}" aria-selected="${i ? 'false' : 'true'}" data-sim="${i}">${fmt(c.title)}</button>`).join('')}</div>` : ''}
       ${cases.map((c, i) => `<div class="sim-case" data-sim-case="${i}"${i ? ' hidden' : ''}>
         <p><b>${fmt(c.title)}.</b> ${mdInline(c.note || '')} <a class="small" href="${esc(simSrc(c, false))}" target="_blank" rel="noopener">Open in the simulator ↗</a></p>
-        <iframe class="simframe" title="${esc(S.name || 'Simulator')}: ${esc(c.title)}" loading="lazy" ${i ? 'data-src' : 'src'}="${esc(simSrc(c, true))}"></iframe></div>`).join('')}
+        ${names.length > 1 ? `<p class="small muted"><b>${esc(caseName(c))}.</b> ${about(simOf(c))}</p>` : ''}
+        <iframe class="simframe" title="${esc(caseName(c))}: ${esc(c.title)}" loading="lazy" ${i ? 'data-src' : 'src'}="${esc(simSrc(c, true))}"></iframe></div>`).join('')}
     </section>`;
   }
+  // An embedded simulator may report the height it needs (`mm:height`); follow it within 360..900 px.
+  if (window.addEventListener) window.addEventListener('message', e => {
+    const m = e.data;
+    if (!m || m.type !== 'mm:height') return;
+    const h = Math.round(Number(m.height));
+    if (!isFinite(h) || h <= 0) return;
+    for (const f of document.querySelectorAll('iframe.simframe')) {
+      if (f.contentWindow === e.source) { f.style.height = Math.max(360, Math.min(900, h)) + 'px'; break; }
+    }
+  });
   if (document.addEventListener) document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-sim]'); if (!b) return;
     const box = b.closest('.simulator'); if (!box) return;
