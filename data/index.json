@@ -24,6 +24,7 @@
     "linear-search",
     "evacuation",
     "black-hole-search",
+    "gray-hole-exploration",
     "gathering-graphs",
     "map-construction",
     "dynamic-exploration",
@@ -87,6 +88,7 @@
         "treasure-hunt",
         "rendezvous",
         "black-hole-search",
+        "gray-hole-exploration",
         "gathering-graphs",
         "gathering-oblivious-graphs",
         "map-construction",
@@ -203,7 +205,7 @@
     ],
     "title": "Mobility Matters: A Living Survey of Open Problems on Autonomous Agents, Robots and Particles",
     "year": 2026,
-    "version": "2026-11-24",
+    "version": "2026-12-03",
     "url": "https://debasishpattanayak.com/mobility-matters/",
     "pdf": "mobility-matters.pdf"
   },
@@ -239,7 +241,7 @@
             "tree-rooted"
           ]
         ],
-        "question": "Is the competitive ratio of collective tree exploration $O(\\log k)$? The bounds are $\\Omega(\\log k/\\log\\log k)$ [Disser2020General] against $O(\\log^2 k)$ [Cosson2026Polylog], a preprint. In its sharpest form: can $n$ agents explore an anonymous tree of height $D$ in $O(D^2)$ rounds with local communication, and is $\\Omega(D^2)$ necessary for every $D$ [Disser2020General]?",
+        "question": "Is the competitive ratio of collective tree exploration $O(\\log k)$? In its sharpest form: can $n$ agents explore an anonymous tree of height $D$ in $O(D^2)$ rounds with local communication, and is $\\Omega(D^2)$ necessary for every $D$ [Disser2020General]? The best peer-reviewed bounds are $\\Omega(\\log k/\\log\\log k)$ [Disser2020General] against $O(\\sqrt k)$ [Cosson2024Potential].\n\n**Recent preprint.** Cosson and Massoulié give an $O(\\log^2 k)$-competitive algorithm [Cosson2026Polylog], which would leave a gap of about a factor $\\log k\\log\\log k$.",
         "why": "Dispersion is derived from it: with $k = n$ every dispersion algorithm explores, and dispersion's $\\Omega(D^2)$ tree bound is borrowed from it [Augustine2018Tradeoffs]. Leader election, independent and dominating sets, spanning and BFS trees by agents all start by dispersing, so their running times inherit any change. Black hole search and dynamic exploration are team exploration under faults."
       },
       {
@@ -253,7 +255,7 @@
             "labelled"
           ]
         ],
-        "question": "Find an optimal-time rendezvous algorithm for two labelled agents in arbitrary graphs: the best bound is $\\tilde O(n^5\\log\\lambda)$ [TaShma2014Deterministic] against $\\Omega(n^2+\\log\\lambda)$ [Dessmark2006Deterministic], where $\\lambda$ is the smaller label; the question has been open since 2006 [Pelc2019Survey].",
+        "question": "Find an optimal-time rendezvous algorithm for two labelled agents in arbitrary graphs. The best peer-reviewed bounds are $\\tilde O(n^5\\log\\lambda)$ [TaShma2014Deterministic] against $\\Omega(n^2+\\log\\lambda)$ [Dessmark2006Deterministic]; the gap has been open since 2006 [Pelc2019Survey].\n\n**Recent preprint.** Pattanayak narrows the range to $\\Omega(n^4 + n^2\\log\\lambda/\\log n)$ against $O(n^4\\log n + n^2\\log\\lambda)$ [Pattanayak2026Rendezvous] (up to a factor $O(\\log n)$ for even $n$ and $n$ divisible by 3, using entry-port feedback and exhaustive local search). Still open: the $\\log n$ factor, polynomial-time local computation, and algorithms without entry-port feedback.",
         "why": "Rendezvous is the two-agent core of gathering in graphs, and its algorithms rest on the same universal exploration sequences as treasure hunt; a tight bound would sharpen gathering, treasure hunt and leader election by agents."
       },
       {

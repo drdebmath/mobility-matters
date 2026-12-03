@@ -392,6 +392,17 @@
             "no pebbles; deterministic"
           ],
           "note": "Corollary 25 of [Disser2019Pebbles]: with $O((\\log n)^{1-\\varepsilon})$ bits an agent needs $\\Omega(\\log\\log n)$ pebbles."
+        },
+        {
+          "measure": "time",
+          "bound": "\\Omega(n^4)",
+          "ref": "Pattanayak2026Rendezvous",
+          "bottleneck": "exploration",
+          "preconditions": [
+            "Corollary 3.6: for every $n \\ge 7$, at least $(1-o(1))n^4/64$ edge traversals and rounds on a two-sheet cover of $K_q$ ($q = \\lfloor(n-1)/2\\rfloor$) with one hidden edge subdivided",
+            "holds even when $n$ is known, the agent learns entry ports, and memory is unbounded"
+          ],
+          "note": "Preprint. Adapts the universal-traversal-sequence lower bound of Borodin, Ruzzo and Tompa (1992) to an agent with entry-port feedback."
         }
       ],
       "results": [
@@ -401,12 +412,23 @@
           "time": "n^{O(1)}",
           "memory": "O(\\log n)",
           "note": "Introductory and current best. A log-space constructible universal exploration sequence [Koucky2002Backtracking] guides a walk through all nodes; the consequence for agents is stated by [Disser2019Pebbles]."
+        },
+        {
+          "ref": "Pattanayak2026Rendezvous",
+          "role": "other",
+          "time": "O(N^4\\log N)",
+          "memory": "\\text{unbounded}",
+          "assumes": [
+            "backtracking: the agent learns the port by which it entered",
+            "non-explicit: exploration sequence found by exhaustive local search"
+          ],
+          "note": "Preprint. Remark 5.5: derandomized lazy Metropolis walk visits all nodes within $O(N^4\\log N)$ rounds for any known upper bound $N \\ge n$, matching the $\\Omega(n^4)$ lower bound up to $O(\\log n)$ when $N = O(n)$ (but using unbounded memory and exhaustive search, unlike the explicit $O(\\log n)$-bit algorithm of [Reingold2008Undirected])."
         }
       ],
       "optimality": {
         "time": {
-          "status": "unknown",
-          "note": "Polynomial; the exponent is not tracked and no non-trivial lower bound is recorded."
+          "status": "gap",
+          "note": "With unbounded memory and exhaustive search, $O(N^4\\log N)$ against $\\Omega(n^4)$ [Pattanayak2026Rendezvous] (preprint); with $O(\\log n)$ bits (explicit), $n^{O(1)}$ [Reingold2008Undirected] with a large exponent."
         },
         "memory": {
           "status": "near",
@@ -414,7 +436,8 @@
         }
       },
       "open": [
-        "Is $\\Omega(\\log n)$ bits necessary when $n$ is known? The trap arguments [Fraigniaud2005Automaton] are stated for agents that know nothing."
+        "Is $\\Omega(\\log n)$ bits necessary when $n$ is known? The trap arguments [Fraigniaud2005Automaton] are stated for agents that know nothing.",
+        "Is there an explicit deterministic exploration procedure of length $\\tilde O(n^4)$ [Pattanayak2026Rendezvous]?"
       ],
       "notes": "Whether the same agent can also return to $s$ (by reversing the sequence) is plausible but not checked against a source.",
       "status": "verified"

@@ -23,7 +23,7 @@
         "variant": "labelled-trees",
         "ref": "Dessmark2006Deterministic",
         "idea": "If one agent knew it should wait, the other could simply search the graph (\"wait for mommy\" in [Dessmark2006Deterministic]). Without knowing the other label, use the bits of your own label to take turns. This is a simplified version of their idea, for a tree (no cycles), both agents starting in the same round.\n1. Explore the tree by depth-first search and return to your **start node** (the node where you began); you learn $n$, and this takes $2(n-1)$ rounds. Call $2(n-1)$ rounds a **block**.\n2. Write your label in binary, write every bit twice, and append $0\\,1$. For example $5 = 101$ becomes $11\\,00\\,11\\,01$.\n3. Go through this string one bit per block: on a bit 1, explore the tree and return to your start node; on a bit 0, wait at your start node for the whole block.",
-        "analysis": "Both agents compute the same block length, so their blocks start and end in the same rounds. Two different labels give strings that differ at some position before the shorter one ends (the final $0\\,1$ marks the end, and no doubled bit looks like it). In that block one agent explores while the other waits at its start node, so the exploring agent walks onto it. The cost is $O(\\log\\lambda)$ blocks of $O(n)$ rounds, $O(n\\log\\lambda)$ in all. [Dessmark2006Deterministic] reach $O(n+\\log\\lambda)$ on trees even with a delay $\\tau$, which is optimal; on general graphs the best known is $\\tilde O(n^5\\log\\lambda)$ [TaShma2014Deterministic], against a lower bound of $\\Omega(n^2)$.",
+        "analysis": "Both agents compute the same block length, so their blocks start and end in the same rounds. Two different labels give strings that differ at some position before the shorter one ends (the final $0\\,1$ marks the end, and no doubled bit looks like it). In that block one agent explores while the other waits at its start node, so the exploring agent walks onto it. The cost is $O(\\log\\lambda)$ blocks of $O(n)$ rounds, $O(n\\log\\lambda)$ in all. [Dessmark2006Deterministic] reach $O(n+\\log\\lambda)$ on trees even with a delay $\\tau$, which is optimal; on general graphs the best peer-reviewed bound is $\\tilde O(n^5\\log\\lambda)$ [TaShma2014Deterministic] against $\\Omega(n^2)$, while a 2026 preprint narrows the range to between $\\Omega(n^4)$ and $O(n^4\\log n + n^2\\log\\lambda)$ [Pattanayak2026Rendezvous].",
         "why_it_matters": "Turning distinct labels into different move/wait patterns is the basic symmetry-breaking device of deterministic rendezvous."
       },
       {
@@ -139,7 +139,7 @@
       "avoid": []
     }
   ],
-  "history": "Deterministic rendezvous in graphs started with the question of **feasibility and cost polynomial in the graph size and the label length**, for labelled agents that may start at different times [Dessmark2006Deterministic]. The community then removed the dependence on the delay [Kowalski2008Meet], made the algorithms constructive [TaShma2014Deterministic], asked how little **memory** anonymous agents need [Czyzowicz2012Forget] [Fraigniaud2013Delays], and moved to asynchronous agents, where even feasibility in every graph took years [DeMarco2006Asynchronous] [Czyzowicz2012Everywhere] [Dieudonne2015Polynomial]. Pelc's survey records this evolution [Pelc2019Survey]. Node labels are another source of symmetry breaking: on paths with labelled nodes, anonymous agents meet in time proportional to $d$ times the iterated logarithm of a nearby node label [Bourreau2026Optimal].",
+  "history": "Deterministic rendezvous in graphs started with the question of **feasibility and cost polynomial in the graph size and the label length**, for labelled agents that may start at different times [Dessmark2006Deterministic]. The community then removed the dependence on the delay [Kowalski2008Meet], made the algorithms constructive [TaShma2014Deterministic], asked how little **memory** anonymous agents need [Czyzowicz2012Forget] [Fraigniaud2013Delays], and moved to asynchronous agents, where even feasibility in every graph took years [DeMarco2006Asynchronous] [Czyzowicz2012Everywhere] [Dieudonne2015Polynomial]. Pelc's survey records this evolution [Pelc2019Survey]. A 2026 preprint narrows the long-standing gap between $\\Omega(n^2)$ and $\\tilde O(n^5\\log\\lambda)$ on arbitrary graphs to between $\\Omega(n^4 + n^2\\log\\lambda/\\log n)$ and $O(n^4\\log n + n^2\\log\\lambda)$ [Pattanayak2026Rendezvous]. Node labels are another source of symmetry breaking: on paths with labelled nodes, anonymous agents meet in time proportional to $d$ times the iterated logarithm of a nearby node label [Bourreau2026Optimal].",
   "measures": [
     {
       "id": "time",
@@ -233,8 +233,31 @@
         "ids": "unique",
         "timing": "sync"
       },
-      "summary": "Polynomial in $n$ and $\\log \\lambda$ and independent of the delay, but far from the known lower bounds.",
+      "summary": "Almost tight up to a factor $O(\\log n)$ in a 2026 preprint: $O(n^4\\log n + n^2\\log\\lambda)$ against $\\Omega(n^4 + n^2\\log\\lambda/\\log n)$ (peer-reviewed gap: $\\Omega(n^2+\\log\\lambda)$ against $\\tilde O(n^5\\log\\lambda)$).",
       "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "\\Omega(n^4)",
+          "ref": "Pattanayak2026Rendezvous",
+          "bottleneck": "exploration",
+          "preconditions": [
+            "Theorem 1.1: for every $n \\ge 12$ and any two distinct labels, a graph built by joining two two-sheet covers of $K_q$ ($q = \\lfloor n/4\\rfloor$) through edges hidden from each agent's solo walk; $(1-o(1))n^4/1024$ rounds and edge traversals",
+            "holds even with simultaneous start, known $n$ and both labels, entry-port feedback, unbounded memory, and distinct algorithms for the two agents; diameter at most 7 ($(q-1)$-regular when $4 \\mid n$)",
+            "Theorem 4.2 gives the same quartic order when both the diameter and the initial distance are 7; Remark 3.5 gives $\\Omega(m^2)$ on sparse regular graphs with $m$ edges"
+          ],
+          "note": "Preprint. Raises the exponent from 2 [Dessmark2006Deterministic] to 4 by combining the hidden-edge linear-algebra argument of Borodin, Ruzzo and Tompa (1992) on two-sheet covers of $K_q$ with the cover-joining construction of [Dessmark2006Deterministic]."
+        },
+        {
+          "measure": "time",
+          "bound": "\\Omega(n^2\\log\\lambda/\\log n)",
+          "ref": "Pattanayak2026Rendezvous",
+          "bottleneck": "symmetry breaking",
+          "preconditions": [
+            "Theorem 1.2 and Corollary 3.10: for every even $n \\ge 6$ and every label length $b \\ge 3$ (their $b$ is $\\lfloor\\log\\lambda\\rfloor+1$ here), some two labels of length $b$ require $\\Omega(n^2\\log\\lambda/\\log n)$ rounds on graphs of diameter 3 and initial distance 3",
+            "holds even with simultaneous start and known $n$ and label set $\\Lambda$; extends to odd $n \\ge 9$ divisible by 3 (Remark 3.11)"
+          ],
+          "note": "Preprint. Raises the label-dependent lower bound from $\\Omega(n\\log\\lambda)$ on rings [Dessmark2006Deterministic] to $\\Omega(n^2\\log\\lambda/\\log n)$ on arbitrary graphs of even size (or divisible by 3)."
+        },
         {
           "measure": "time",
           "bound": "\\Omega(n^2)",
@@ -278,15 +301,25 @@
         },
         {
           "ref": "TaShma2014Deterministic",
-          "role": "best",
+          "role": "other",
           "time": "\\tilde O(n^5\\log \\lambda)",
-          "note": "Independent of $\\tau$ and needs no backtracking, but not explicit: it relies on universal traversal sequences that are only known to exist. Checked in the paper. ([Xin2007Faster] wrongly says it uses backtracking.)"
+          "note": "Independent of $\\tau$ and needs no backtracking, but not explicit: it relies on universal traversal sequences that are only known to exist. Checked in the paper. ([Xin2007Faster] wrongly says it uses backtracking.) Best peer-reviewed bound, and best bound for agents that do not learn entry ports."
+        },
+        {
+          "ref": "Pattanayak2026Rendezvous",
+          "role": "best",
+          "time": "O(n^4\\log n + n^2\\log\\lambda)",
+          "assumes": [
+            "backtracking: the agent learns the port by which it entered",
+            "memory unbounded; local computation free (exhaustive search)"
+          ],
+          "note": "Preprint. Theorem 1.3 (Algorithm Windows): agents know nothing about the graph or the other label and start with an arbitrary delay; their $b$ is $\\lfloor\\log\\lambda\\rfloor+1$ here. Uses lazy Metropolis random walks derandomized by exhaustive search (Propositions 5.4 and 5.8, Lemmas 5.9–5.11). On connected four-sheet covers of $K_q$ with known $q$, time drops to $O(n^4 + n^2\\log\\lambda)$ (Corollary 1.4, Proposition 6.1). If agents know both $n$ and both labels, the $n^2\\log\\lambda$ term vanishes and $O(n^4\\log n)$ suffices."
         }
       ],
       "optimality": {
         "time": {
-          "status": "gap",
-          "note": "$\\tilde O(n^5\\log \\lambda)$ versus $\\Omega(n^2+\\log \\lambda)$."
+          "status": "near",
+          "note": "$O(n^4\\log n + n^2\\log\\lambda)$ versus $\\Omega(n^4 + n^2\\log\\lambda/\\log n)$ (both from [Pattanayak2026Rendezvous], a preprint): a factor $O(\\log n)$ for even $n$ and $n$ divisible by 3 (and for all $n$ when $\\log\\lambda = O(n^2\\log n)$). The peer-reviewed gap remains $\\tilde O(n^5\\log\\lambda)$ [TaShma2014Deterministic] versus $\\Omega(n^2+\\log\\lambda)$ [Dessmark2006Deterministic]."
         },
         "memory": {
           "status": "unknown",
@@ -294,9 +327,12 @@
         }
       },
       "open": [
-        "Find an optimal-time synchronous rendezvous algorithm for labelled agents in arbitrary graphs (open problem of [Pelc2019Survey])."
+        "Close the $O(\\log n)$ gap between $\\Omega(n^4)$ and $O(n^4\\log n)$ for short labels [Pattanayak2026Rendezvous]; removing the $\\log n$ factor requires edge-universal words of length $O(n^4)$ for dense $\\pi$-symmetric graphs (Proposition 6.2 of [Pattanayak2026Rendezvous]).",
+        "Match $\\tilde O(n^4 + n^2\\log\\lambda)$ without learning entry ports, or with polynomial-time local computation [Pattanayak2026Rendezvous] (open problem of [Pelc2019Survey] for constructive optimal-time rendezvous).",
+        "Close the gap between $\\Omega(n^2\\log\\lambda/\\log n)$ and $O(n^2\\log\\lambda)$ in the label-length term, and extend the lower bound to all $n$ (not only multiples of 2 or 3) [Pattanayak2026Rendezvous].",
+        "What is the minimum time of rendezvous when the initial distance is 4, 5 or 6 [Pattanayak2026Rendezvous]?"
       ],
-      "notes": "$\\ell$ in [TaShma2014Deterministic] is the length of the shorter label, our $\\log \\lambda$; $\\ell$ in [Kowalski2008Meet] is the smaller label itself, our $\\lambda$. Checked against the full texts of [Dessmark2006Deterministic], [Kowalski2008Meet] and [TaShma2014Deterministic]: agents know only their own label, learn the entry port and the degree at each node, and do not notice crossing inside an edge. With **simultaneous** start [Dessmark2006Deterministic] meets in $O(d\\Delta^{d}\\log\\lambda)$ rounds in any graph without knowing $\\Delta$ (Theorem 4.1), optimal when $d$ and $\\Delta$ are bounded.",
+      "notes": "$\\ell$ in [TaShma2014Deterministic] is the length of the shorter label, our $\\log \\lambda$; $\\ell$ in [Kowalski2008Meet] is the smaller label itself, our $\\lambda$. Checked against the full texts of [Dessmark2006Deterministic], [Kowalski2008Meet] and [TaShma2014Deterministic]: agents know only their own label, learn the entry port and the degree at each node, and do not notice crossing inside an edge. With **simultaneous** start [Dessmark2006Deterministic] meets in $O(d\\Delta^{d}\\log\\lambda)$ rounds in any graph without knowing $\\Delta$ (Theorem 4.1), optimal when $d$ and $\\Delta$ are bounded. In [Pattanayak2026Rendezvous] (arXiv v1, preprint), $b = \\lfloor\\log\\lambda\\rfloor+1$ denotes the bit length of the shorter label (written $\\log\\lambda$ here to avoid colliding with memory bits $b$). Checked against the full text of [Pattanayak2026Rendezvous] (model, Theorems 1.1–1.3, 4.2, Corollaries 1.4, 3.4, 3.10, Propositions 6.1–6.2, Section 7).",
       "status": "verified"
     },
     {
@@ -755,7 +791,19 @@
         "ids": "unique"
       },
       "summary": "An adversary controls speeds; agents may meet inside an edge. Feasible everywhere, and at polynomial cost, but with very large exponents.",
-      "lower_bounds": [],
+      "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "\\Omega(n^4)",
+          "ref": "Pattanayak2026Rendezvous",
+          "bottleneck": "exploration",
+          "preconditions": [
+            "Theorem 1.1(b) and Remark 3.7: adversary starts both agents simultaneously at equal speed (one edge per round) on the two-cover graph of Theorem 1.1 so they never meet inside an edge; at least $(1-o(1))n^4/1024$ edge traversals",
+            "holds even when $n$ and both labels are known"
+          ],
+          "note": "Preprint."
+        }
+      ],
       "results": [
         {
           "ref": "DeMarco2006Asynchronous",
@@ -781,8 +829,8 @@
       ],
       "optimality": {
         "time": {
-          "status": "unknown",
-          "note": "No lower bound recorded for general graphs."
+          "status": "gap",
+          "note": "$\\mathrm{poly}(n, \\log\\lambda)$ with a large exponent [Dieudonne2015Polynomial] versus $\\Omega(n^4)$ [Pattanayak2026Rendezvous] (preprint)."
         },
         "memory": {
           "status": "unknown",
@@ -2481,6 +2529,10 @@
     {
       "ref": "Ozsoyeller2012Symmetric",
       "note": "Symmetric rendezvous of two robots in planar environments with and without obstacles. Abstract read."
+    },
+    {
+      "ref": "Georgiou2026Symmetric",
+      "note": "Randomised symmetric rendezvous on the integer line $\\mathbb{Z}$ from initial distance $2d$ by two anonymous agents without common orientation, restricted to oblivious self-distance strategies (next move depends only on distance from own start node). Known $d$: optimal expected time $R_d = \\Theta(d^2)$ (Theorems 12 and 15, separating oblivious strategies from the $\\Theta(d)$ of full-memory strategies), with $R_1 \\approx 6.4671$ proved exact and attained by a level-2 truncated strategy (Theorem 9, using a weak-peek Markov-chain relaxation and symbolic KKT certification) and rigorous finite-support upper bounds below $7.83\\,d^2$ for $d = 2, \\dots, 6$ (Table 1). Unknown $d$: universal infinite-support strategy with expected time $O(d^{2+\\eta})$ for every fixed $\\eta > 0$ (Theorem 13). Read (ISAAC 2026 LIPIcs version)."
     }
   ],
   "simulator": [

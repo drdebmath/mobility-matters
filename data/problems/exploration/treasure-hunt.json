@@ -273,7 +273,19 @@
         "agent-memory": "unbounded"
       },
       "summary": "If the treasure is present from the start, concatenating universal traversal sequences finds it in polynomial time; if it may appear later, explicit solutions need backtracking and take the length of a universal exploration sequence, polynomial with a huge exponent, times a polylogarithmic factor.",
-      "lower_bounds": [],
+      "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "\\Omega(n^4)",
+          "ref": "Pattanayak2026Rendezvous",
+          "bottleneck": "exploration",
+          "preconditions": [
+            "Corollary 3.6: for every $n \\ge 7$ and any deterministic exploration or treasure-hunt algorithm, $(1-o(1))n^4/64$ edge traversals and rounds on a two-sheet cover of $K_q$ ($q = \\lfloor(n-1)/2\\rfloor$) with one hidden edge subdivided by the treasure node",
+            "holds even when $n$ is known, the agent learns entry ports, memory is unbounded, and the treasure is present from the start"
+          ],
+          "note": "Preprint. Adapts the universal-traversal-sequence lower bound of Borodin, Ruzzo and Tompa (1992) to a single agent that learns entry ports."
+        }
+      ],
       "results": [
         {
           "ref": "TaShma2014Deterministic",
@@ -311,8 +323,8 @@
       ],
       "optimality": {
         "time": {
-          "status": "unknown",
-          "note": "No lower bound in terms of $n$ is recorded. The best upper bound exceeds the length $O(n^{\\theta})$ of one ordinary universal exploration sequence by a factor $\\log n\\,(\\log\\log n)^{1+\\varepsilon}$ (preprint) [Xin2026Faster]."
+          "status": "gap",
+          "note": "$O(n^{\\theta}\\log n\\,(\\log\\log n)^{1+\\varepsilon})$ explicit for fixed-degree graphs ($O(n^{2\\theta_3}\\log n\\,(\\log\\log n)^{1+\\varepsilon})$ on general graphs) [Xin2026Faster] (preprint) against $\\Omega(n^4)$ [Pattanayak2026Rendezvous] (preprint), which holds even when $n$ is known and the treasure is present from the start."
         },
         "memory": {
           "status": "unknown",

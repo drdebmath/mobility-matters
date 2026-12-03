@@ -1205,12 +1205,13 @@
       "Romain Cosson",
       "Laurent Massoulié"
     ],
-    "title": "Asynchronous collective tree exploration: a distributed algorithm, and a new lower bound",
+    "title": "Asynchronous Collective Tree Exploration: Communication Meets Randomness",
     "kind": "preprint",
     "venue": "arXiv preprint",
     "year": 2025,
     "arxiv": "2507.15658",
-    "note": "No peer-reviewed version found."
+    "note": "Preprint, not peer reviewed. Retitled in arXiv v2 (24 November 2026; v1 title: 'Asynchronous collective tree exploration: a distributed algorithm, and a new lower bound'); v2 improves the distributed move bound in Theorem 3.1 from $2n+O(k^2 2^k D)$ to $2n+O(k 2^k D)$ using [CT26] while keeping the $O(k/\\log k)$ competitive ratio and $\\Omega(\\log^2 k)$ lower bound. Full text of v2 read.",
+    "read": "arXiv v2 (2026)"
   },
   "Cosson2026Polylog": {
     "authors": [
@@ -7079,14 +7080,25 @@
       "Ryota Eguchi",
       "Yuichi Sudo"
     ],
-    "title": "Recolorable Graph Exploration by an Oblivious Agent with Fewer Colors",
-    "kind": "conference",
-    "venue": "OPODIS 2025 (LIPIcs 361), 32:1–32:15",
-    "year": 2025,
-    "doi": "10.4230/LIPIcs.OPODIS.2025.32",
+    "title": "Recolorable graph exploration by an oblivious agent with fewer colors",
+    "kind": "journal",
+    "venue": "Theoretical Computer Science 1091:116322",
+    "year": 2027,
+    "first_year": 2025,
+    "doi": "10.1016/j.tcs.2026.116322",
     "arxiv": "2505.02789",
-    "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol361-opodis2025/LIPIcs.OPODIS.2025.32/LIPIcs.OPODIS.2025.32.pdf",
-    "note": "Metadata from DataCite and arXiv. Checked against the full text of arXiv v2 (September 2026): model (Section 2), Theorems 1–3, Note 1 and the conclusion. The LIPIcs abstract states the six-colour and φ-free five-colour results; the triangle-free five-colour result and Note 1 are in arXiv v2."
+    "read": "arXiv v2 (2026)",
+    "versions": [
+      {
+        "kind": "conference",
+        "title": "Recolorable Graph Exploration by an Oblivious Agent with Fewer Colors",
+        "venue": "OPODIS 2025 (LIPIcs 361), 32:1–32:15",
+        "year": 2025,
+        "doi": "10.4230/LIPIcs.OPODIS.2025.32",
+        "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol361-opodis2025/LIPIcs.OPODIS.2025.32/LIPIcs.OPODIS.2025.32.pdf"
+      }
+    ],
+    "note": "Journal metadata from Crossref (2 December 2026; journal text not seen). Checked against the full text of arXiv v2 (September 2026): model (Section 2), Theorems 1–3, Note 1 and the conclusion. The OPODIS 2025 LIPIcs abstract states the six-colour and φ-free five-colour results; the triangle-free five-colour result and Note 1 are in arXiv v2."
   },
   "Hiraoka2026Block": {
     "authors": [
@@ -8016,8 +8028,8 @@
     ],
     "title": "Black Hole Search: Dynamics, Distribution, and Emergence",
     "kind": "journal",
-    "venue": "Theoretical Computer Science, article 116323",
-    "year": 2026,
+    "venue": "Theoretical Computer Science 1091:116323",
+    "year": 2027,
     "first_year": 2025,
     "arxiv": "2603.00766",
     "versions": [
@@ -8030,7 +8042,7 @@
         "year": 2026
       }
     ],
-    "note": "Found by the backfill search of 27 October 2026; arXiv v2 (3 March 2026) read in full. Extended version of [Kaur2025Scattered] (SSS 2025), which it calls a preliminary version; it adds the eventually emerging black hole (Section 3). The journal version (Theoretical Computer Science, November 2026) was found on Crossref on 18 November 2026; it was not seen, and the bounds and theorem numbers follow arXiv v2.",
+    "note": "Found by the backfill search of 27 October 2026; arXiv v2 (3 March 2026) read in full. Extended version of [Kaur2025Scattered] (SSS 2025), which it calls a preliminary version; it adds the eventually emerging black hole (Section 3). Journal volume and date (Theoretical Computer Science 1091:116323, 2027) verified on Crossref on 2 December 2026; journal text not seen, and the bounds and theorem numbers follow arXiv v2.",
     "doi": "10.1016/j.tcs.2026.116323",
     "read": "arXiv v2 (2026)"
   },
@@ -9356,15 +9368,24 @@
       "Giuseppe F. Italiano",
       "Partha Sarathi Mandal"
     ],
-    "title": "Black Hole Search in Dynamic Cactus Graph",
-    "kind": "conference",
-    "venue": "WALCOM 2024, LNCS, pp. 288–303",
-    "year": 2024,
+    "title": "Searching for a Black Hole in a Dynamic Cactus",
+    "kind": "journal",
+    "venue": "Journal of Graph Algorithms and Applications 29(2):127–166",
+    "year": 2025,
     "first_year": 2023,
-    "doi": "10.1007/978-981-97-0566-5_21",
+    "doi": "10.7155/jgaa.v29i2.3042",
     "arxiv": "2311.10984",
     "read": "arXiv v1 (2023)",
-    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v1). Venue from Crossref."
+    "versions": [
+      {
+        "kind": "conference",
+        "title": "Black Hole Search in Dynamic Cactus Graph",
+        "venue": "WALCOM 2024, LNCS, pp. 288–303",
+        "year": 2024,
+        "doi": "10.1007/978-981-97-0566-5_21"
+      }
+    ],
+    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v1). Journal version (JGAA 2025) verified on Crossref on 2 December 2026; journal text not seen."
   },
   "Goswami2025Perpetual": {
     "authors": [
@@ -9727,12 +9748,14 @@
       "Alfred M. Bruckstein"
     ],
     "title": "Patrolling Grids with a Bit of Memory",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
-    "year": 2023,
+    "kind": "conference",
+    "venue": "Algorithmic Foundations of Robotics XVI, Volume 2 (WAFR 2024), SPAR, pp. 147–163",
+    "year": 2026,
+    "first_year": 2023,
+    "doi": "10.1007/978-3-032-09970-9_8",
     "arxiv": "2307.09214",
     "read": "arXiv v2",
-    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v2). No published version found in the manifest."
+    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v2). Proceedings version (WAFR 2024 / SPAR, 2026) verified via Crossref on 2 December 2026; proceedings text not seen."
   },
   "Afshani2021Approximation": {
     "authors": [
@@ -9938,13 +9961,14 @@
       "Alessia Di Fonso",
       "Gabriele Di Stefano"
     ],
-    "title": "An optimal algorithm for geodesic mutual visibility on hexagonal grids",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
+    "title": "An Optimal Algorithm for Geodesic Mutual Visibility on Hexagonal Grids",
+    "kind": "conference",
+    "venue": "SSS 2024, LNCS, pp. 161–176",
     "year": 2024,
+    "doi": "10.1007/978-3-031-74498-3_12",
     "arxiv": "2405.13615",
     "read": "arXiv v2",
-    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v2). No published version in the manifest."
+    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v2). Conference version (SSS 2024) verified via Crossref on 2 December 2026; conference text not seen."
   },
   "Cicerone2024Mutual": {
     "authors": [
@@ -10000,12 +10024,14 @@
       "André van Renssen"
     ],
     "title": "Shortest Paths of Mutually Visible Robots",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
-    "year": 2023,
+    "kind": "journal",
+    "venue": "International Journal of Computational Geometry & Applications 35(1–2):41–50",
+    "year": 2025,
+    "first_year": 2023,
+    "doi": "10.1142/S0218195925500050",
     "arxiv": "2309.16901",
     "read": "arXiv v2 (2025)",
-    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v2). No published version in the manifest."
+    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v2). Journal version (IJCGA 2025) verified via Crossref on 2 December 2026; journal text not seen."
   },
   "Dolev2019Neighborhood": {
     "authors": [
@@ -12366,27 +12392,33 @@
     "authors": [
       "Emmanuel Arrighi",
       "Fedor V. Fomin",
-      "Petr Golovach",
+      "Petr A. Golovach",
       "Petra Wolf"
     ],
     "title": "Kernelizing Temporal Exploration Problems",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
+    "kind": "conference",
+    "venue": "IPEC 2023 (LIPIcs 285), 1:1–1:18",
     "year": 2023,
+    "doi": "10.4230/LIPIcs.IPEC.2023.1",
     "arxiv": "2302.10110",
-    "note": "Found by the backfill search of 27 October 2026; abstract read."
+    "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol285-ipec2023/LIPIcs.IPEC.2023.1/LIPIcs.IPEC.2023.1.pdf",
+    "read": "arXiv (2023), abstract only",
+    "note": "Found by the backfill search of 27 October 2026; abstract read. Conference version (IPEC 2023) verified via DataCite on 2 December 2026; conference text not seen."
   },
   "Bodlaender2018Exploring": {
     "authors": [
       "Hans L. Bodlaender",
       "Tom C. van der Zanden"
     ],
-    "title": "On Exploring Temporal Graphs of Small Pathwidth",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
-    "year": 2018,
+    "title": "On exploring always-connected temporal graphs of small pathwidth",
+    "kind": "journal",
+    "venue": "Information Processing Letters 142:68–71",
+    "year": 2019,
+    "first_year": 2018,
+    "doi": "10.1016/j.ipl.2018.10.016",
     "arxiv": "1807.11869",
-    "note": "Found by the backfill search of 27 October 2026; abstract read."
+    "read": "arXiv v1 (2018), abstract only",
+    "note": "Found by the backfill search of 27 October 2026; abstract read. Journal version (IPL 2019) verified via Crossref on 2 December 2026; journal text not seen."
   },
   "Bellitto2023Restless": {
     "authors": [
@@ -12614,12 +12646,25 @@
       "Othon Michail",
       "Andreas Padalkin"
     ],
-    "title": "Collision Detection for Modular Robots -- it is easy to cause collisions and hard to avoid them",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
-    "year": 2023,
+    "title": "Collision detection for modular robots – it is easy to cause collisions and hard to avoid them",
+    "kind": "journal",
+    "venue": "Theoretical Computer Science 1082:116128",
+    "year": 2026,
+    "first_year": 2023,
+    "doi": "10.1016/j.tcs.2026.116128",
     "arxiv": "2305.01015",
-    "note": "Found by the backfill search of 27 October 2026; abstract read."
+    "read": "arXiv v1 (2023), abstract only",
+    "versions": [
+      {
+        "kind": "brief",
+        "title": "Brief Announcement: Collision Detection for Modular Robots - It Is Easy to Cause Collisions and Hard to Avoid Them",
+        "venue": "SAND 2024 (LIPIcs 292), 26:1–26:5",
+        "year": 2024,
+        "doi": "10.4230/LIPIcs.SAND.2024.26",
+        "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol292-sand2024/LIPIcs.SAND.2024.26/LIPIcs.SAND.2024.26.pdf"
+      }
+    ],
+    "note": "Found by the backfill search of 27 October 2026; abstract read. Journal version (TCS 2026) and SAND 2024 brief announcement verified via Crossref and DataCite on 2 December 2026; journal text not seen."
   },
   "Naz2016Distributed": {
     "authors": [
@@ -13916,7 +13961,8 @@
     "venue": "arXiv preprint",
     "year": 2026,
     "arxiv": "2611.16652",
-    "note": "Found by the weekly search of 18 November 2026 and read in full (arXiv v1, 12 November 2026). Preprint, not peer reviewed; no published version found. Proof sketches only for Theorems 2 to 4 (and machine checks on small instances); Section 9 is simulation only."
+    "note": "Found by the weekly search of 18 November 2026 and read in full (arXiv v1, 12 November 2026; checked against arXiv v2, 23 November 2026, where all bounds and theorem statements are unchanged). Preprint, not peer reviewed; no published version found. Proof sketches for Theorems 1 to 4 (with machine checks for Theorem 3); Section 9 is simulation only.",
+    "read": "arXiv v2 (2026)"
   },
   "Dobrev2026Pebbles": {
     "authors": [
@@ -14036,5 +14082,71 @@
     "year": 2026,
     "doi": "10.11159/cist26.124",
     "note": "Found by the weekly search of 18 November 2026; the owner supplied the PDF. Metadata from Crossref, checked against the PDF (8 pages, proofs omitted)."
+  },
+  "Baligacs2026Constant": {
+    "authors": [
+      "Júlia Baligács",
+      "Christian Coester",
+      "Marek Zbysiński"
+    ],
+    "title": "Constant-competitive online graph exploration",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.00170",
+    "note": "Preprint (arXiv v1, 30 November 2026), not peer reviewed. Metadata from arXiv API; full text read (arXiv v1). Includes an AI methodology note."
+  },
+  "Pattanayak2026Rendezvous": {
+    "authors": [
+      "Debasish Pattanayak"
+    ],
+    "title": "Almost Optimal Deterministic Rendezvous in Anonymous Graphs",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2611.37095",
+    "note": "Preprint (arXiv v1, 27 November 2026), not peer reviewed. Metadata from arXiv API; full text read (arXiv v1). Includes an acknowledgement of AI use."
+  },
+  "Bhattacharya2026GrayHole": {
+    "authors": [
+      "Adri Bhattacharya",
+      "Prabhat Kumar Chand",
+      "Partha Sarathi Mandal",
+      "Debasish Pattanayak"
+    ],
+    "title": "A Match Made in Hell: Perpetual Exploration with a Gray Hole and Byzantine Agents",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2611.38443",
+    "note": "Preprint (arXiv v1, 28 November 2026), not peer reviewed. Metadata from arXiv API; full text read (arXiv v1). Includes an acknowledgement of AI use."
+  },
+  "Babicky2026Infinite": {
+    "authors": [
+      "Daniel Babický",
+      "Michal Opler"
+    ],
+    "title": "Exploration of Infinite Triangular and Hexagonal Grids by Synchronous Robots without Chirality",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2611.37760",
+    "note": "Preprint (arXiv v1, 27 November 2026); to appear in SOFSEM 2027 (proceedings not yet registered). Metadata from arXiv API; full text read (arXiv v1)."
+  },
+  "Georgiou2026Symmetric": {
+    "authors": [
+      "Konstantinos Georgiou",
+      "Claude Gravel",
+      "Joey Kapusin",
+      "Lazar Mandic"
+    ],
+    "title": "Oblivious Self-Distance Symmetric Rendezvous on the Integer Line",
+    "kind": "conference",
+    "venue": "ISAAC 2026 (LIPIcs 399), 29:1–29:15",
+    "year": 2026,
+    "doi": "10.4230/LIPIcs.ISAAC.2026.29",
+    "arxiv": "2609.13632",
+    "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol399-isaac2026/LIPIcs.ISAAC.2026.29/LIPIcs.ISAAC.2026.29.pdf",
+    "note": "Metadata from DataCite; full text of the LIPIcs version read. Lists arXiv:2609.13632 as full version. Includes a generative AI declaration."
   }
 }

@@ -102,8 +102,9 @@
     }).join('');
   }
 
-  // Markdown + math + [Key] citations.
-  function md(text) {
+  // Markdown + math + [Key] citations; with tagPreprints, a citation of a preprint carries the preprint badge
+  // (used in the ranked open problems, where a question may rest on a result that is not peer reviewed).
+  function md(text, tagPreprints) {
     if (!text) return '';
     const maths = [];
     let t = String(text)
@@ -112,10 +113,10 @@
     t = t.replace(/\[([A-Z][A-Za-z]*\d{4}[A-Za-z0-9]*)\]/g, (m, key) => state.refs[key] ? `@@C${key}@@` : m);
     let html = typeof marked !== 'undefined' ? marked.parse(t) : mdFallback(t);
     html = html.replace(/@@M(\d+)@@/g, (m, i) => tex(maths[i][0], maths[i][1]));
-    html = html.replace(/@@C([A-Za-z0-9]+)@@/g, (m, key) => citeLink(key));
+    html = html.replace(/@@C([A-Za-z0-9]+)@@/g, (m, key) => citeLink(key) + (tagPreprints ? preprintTag(key) : ''));
     return html;
   }
-  const mdInline = text => stripP(md(text));
+  const mdInline = (text, tagPreprints) => stripP(md(text, tagPreprints));
 
   const STATUS_LABEL = { tight: 'tight', near: 'near-optimal', gap: 'polynomial gap', unknown: 'unknown', impossible: 'impossible' };
   const ROLE_LABEL = { introductory: 'introductory', best: 'current best', other: 'also', disputed: 'disputed proof' };
@@ -680,7 +681,7 @@
         <header><h1>${esc(o.title)}</h1><p class="lead muted">${fmt(o.summary)}</p>
           <div class="chips">${(o.problems || []).map(p => state.problems[p] ? `<a class="chip assume" href="${L('problem', p)}">${esc(state.problems[p].name)}</a>` : '').join('')}</div>
           ${o.status ? `<span class="badge ${esc(o.status)}">${esc(o.status)}</span>` : ''}</header>
-        ${(o.sections || []).map(sct => `<section class="essay-sec" id="sec-${slug(sct.heading)}">${ranked ? `<h2>${esc(sct.heading)}</h2>` : ''}<div class="prose">${md(sct.body)}</div></section>`).join('')}
+        ${(o.sections || []).map(sct => `<section class="essay-sec" id="sec-${slug(sct.heading)}">${ranked ? `<h2>${esc(sct.heading)}</h2>` : ''}<div class="prose">${md(sct.body, ranked)}</div></section>`).join('')}
         ${o.further ? `<section class="essay-sec"><div class="prose"><p><em>Further reading.</em></p>${md(o.further)}</div></section>` : ''}
       </article>${overviewNav(o)}<a href="#" class="to-top" data-jump="top" aria-label="Back to top" title="Back to top">↑</a>`;
   }
@@ -1256,8 +1257,8 @@
   function openPage() {
     const pri = state.index.priorities;
     const top = pri ? `<section class="panel priorities"><h2>The most consequential</h2><p class="small muted">${mdInline(pri.intro)}</p>
-      <ol class="prio">${pri.items.map(it => `<li><h3>${esc(it.title)}</h3><div class="prose">${md(it.question)}</div>
-        <p class="small"><b>Why it matters.</b> ${mdInline(it.why)}</p>
+      <ol class="prio">${pri.items.map(it => `<li><h3>${esc(it.title)}</h3><div class="prose">${md(it.question, true)}</div>
+        <p class="small"><b>Why it matters.</b> ${mdInline(it.why, true)}</p>
         <div class="chips">${(it.settings || []).map(([pid, vid]) => state.problems[pid] && state.problems[pid].nodes && state.problems[pid].nodes[vid] ? `<a class="chip assume" href="${L('problem', pid, vid)}">${esc(state.problems[pid].name)}: ${fmt(state.problems[pid].nodes[vid].variant ? state.problems[pid].nodes[vid].variant.title : vid)}</a>` : (state.problems[pid] ? `<a class="chip assume" href="${L('problem', pid)}">${esc(state.problems[pid].name)}</a>` : '')).join('')}</div></li>`).join('')}</ol>
       ${state.overviews['consequential-open-problems'] ? `<p class="small"><a href="${L('overview', 'consequential-open-problems')}">Read the ranking as an essay →</a></p>` : ''}</section>` : '';
     // broad categories: model, then family (in the order of index.json), then problem

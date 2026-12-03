@@ -124,11 +124,16 @@ def inline(s):
         if before.count("(") > before.count(")"):
             return hold(r"\citealp{%s}" % k)          # already inside parentheses: no second pair
         return hold(r"\citep{%s}" % k)
-    s = CITE_RE.sub(cite, s)
+    def cite_tagged(m):
+        out = cite(m)
+        return out + hold(pretag(m.group(1))) if TAG_PREPRINTS and m.group(1) in REFS and pretag(m.group(1)) else out
+    s = CITE_RE.sub(cite_tagged, s)
     s = esc_plain(s)
     s = emph(s)
     s = re.sub("\x00(\\d+)\x00", lambda m: held[int(m.group(1))], s)
     return merge_cites(s)
+
+TAG_PREPRINTS = False   # set while printing the ranked open problems: citations of preprints get \pretag
 
 def merge_cites(s):
     """Neighbouring citations share one pair of parentheses: (A 2020; B 2021)."""
@@ -959,9 +964,11 @@ def reading_guide():
     return "\n\n".join(out)
 
 def open_questions_appendix():
+    global TAG_PREPRINTS
     out = [r"\chapter{All open questions}\label{app:open}"]
     pri = IDX.get("priorities")
     if pri:
+        TAG_PREPRINTS = True
         out.append(r"\section*{The most consequential}\markright{The most consequential}" + "\n" + inline(pri["intro"]))
         essay = next((o for o in OVERVIEWS if o["id"] == RANKING), None)
         unnumbered = [x for x in (essay or {}).get("sections", []) if not re.match(r"\d", x["heading"])]
@@ -974,6 +981,7 @@ def open_questions_appendix():
         out.append(r"\begin{enumerate}[leftmargin=1.6em,label=\textcolor{accent}{\sffamily\bfseries\arabic*.},itemsep=6pt]" + "\n" + "\n".join(items) + "\n" + r"\end{enumerate}")
         for x in unnumbered[1:]:
             out.append(r"\subsection*{%s}" % esc_plain(x["heading"]) + "\n" + block(x["body"]))
+        TAG_PREPRINTS = False
         out.append(r"\section*{Every open question}\markright{Every open question}")
     out.append("Every open question recorded in the atlas, grouped by model, then by problem family and problem, and ordered along each problem's assumption tree.")
     nopen = lambda p: sum(len(v.get("open", [])) for v in p["variants"])

@@ -455,8 +455,8 @@
         {
           "ref": "Cosson2025Asynchronous",
           "role": "best",
-          "time": "2n+O(k^2 2^k D)",
-          "note": "Introductory and current best; a variant is $O(k/\\log k)$-competitive. Previous distributed algorithms, including that of [Fraigniaud2006Collective], fail here."
+          "time": "2n+O(k 2^k D)",
+          "note": "Introductory and current best (Theorem 3.1 of arXiv v2, improving $2n+O(k^2 2^k D)$ of v1 by using an $O(2^w)$-competitive width-$w$ tree traversal subroutine); a variant is $O(k/\\log k)$-competitive. Previous distributed algorithms, including that of [Fraigniaud2006Collective], fail here."
         }
       ],
       "optimality": {

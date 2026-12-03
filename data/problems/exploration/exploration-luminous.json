@@ -12,9 +12,9 @@
     "kind": "variant of",
     "relation": "The same Look–Compute–Move robots, but each carries a light with a constant number $c$ of colours that acts both as persistent memory (the robot sees its own colour in the next cycle) and as a message (every robot within range reads it); in exchange, robots usually see only within a fixed distance $\\varphi$. An oblivious algorithm is a luminous one with $c = 1$, so algorithms of the parent problem with myopic vision carry over, and lower bounds proved here for any number of colours hold for oblivious robots too [Ooshita2022Ring]."
   },
-  "summary": "Myopic Look–Compute–Move robots with a light of a few colours must visit every node of a ring, grid or torus, and stop or keep visiting; how many robots and colours are needed?",
-  "statement": "$k$ anonymous robots, each with a **light** that shows one of $c$ colours, are placed on an anonymous graph $G=(V,E)$ (a ring, a finite grid, a torus or a triangular grid) in an initial configuration designated by the algorithm (positions and colours). Each robot repeats Look–Compute–Move cycles. **Look:** it sees every node within distance $\\varphi$, with the multiset of colours of the robots on each (so it sees **towers**, nodes with several robots), and its own colour. **Compute:** a deterministic function of this snapshot, the same for all robots, gives a new colour and a destination, its own node or a neighbour; the robot sees no identifiers, no ports, and (without chirality) no orientation. **Move:** it moves there. A fair adversarial scheduler (FSYNC, SSYNC or ASYNC) activates the robots. **Terminating exploration:** every node is visited by some robot and eventually no robot is enabled. **Perpetual exploration:** every node is visited infinitely often. With finite $\\varphi$ no algorithm works from every initial configuration, so each result names its initial configurations; some papers also require *exclusive* executions (no two robots on one node or one edge) or opaque robots, recorded under each result. **Measures:** the number of robots $k$ and the number of colours $c$.",
-  "history": "**Where it started.** Oblivious robots on graphs see every robot and remember nothing, so the configuration itself must record progress; the first question was how many robots explore a ring [Flocchini2013Ring] [Lamani2010Ring] or a grid [Devismes2012Grid]. Datta, Lamani, Larmore and Petit made the robots *myopic*: with visibility $\\varphi = 1$, five robots explore a ring and stop under FSYNC, and no number below $n$ can under SSYNC or ASYNC [Datta2013Local]. Ooshita and Tixeuil then gave each myopic robot the smallest possible light, two colours: three robots then suffice under FSYNC and four under ASYNC, and perpetual exploration needs only two and three [Ooshita2022Ring]. This showed that \"there exist some tasks that myopic luminous robots with small visibility can achieve, but that non-luminous robots with larger visibility cannot\" [Ooshita2022Ring]. The community then traded robots against colours, visibility and chirality: rings with $\\varphi \\ge 2$ [Nagahama2023Ring], perpetual exploration of grids with chirality [Bramas2023Chirality] and without [Rauch2021Chirality], terminating exploration of grids [Nagahama2022Grid], tori [Darwich2023Torus], asynchronous grids [Bramas2026AsyncGrid], and crash faults on rings [Ooshita2024Crash] [Ooshita2025Colors].\n\n**A light is a message and a memory.** Think of a light as a flag that a robot raises on its own mast. It is a *message*: every robot within sight can read it, without being addressed, and the robot that raised it does not know who has read it, so it is a broadcast to the neighbourhood that nobody acknowledges. It *persists*: it stays up until its owner changes it, so a robot that looks much later still reads it, and in ASYNC it may read a flag that is about to change. And it is a *sticky note to oneself*: an oblivious robot forgets everything at the end of a cycle, but in the next cycle it sees its own flag and so recalls $\\log_2 c$ bits. The light models separate the two roles [Flocchini2016Constant]: a flag that only its owner can see is memory without messages (FSTA, an internal light); a flag on the robot's back that only the others can see is a message without memory (FCOM, an external light); a flag that everybody, owner included, can see is both (LUMI, a full light) [Das2016Lights], which is the model of every exploration result here. Two consequences of the picture are worth keeping. First, a LUMI robot's memory is public: whatever it remembers, its neighbours know too. Second, positions are messages as well, and lights were introduced to supplement them [Peleg2005Swarms]; on a graph a myopic robot sees so little that the light is often its only memory, which is why two colours change the number of robots so much [Ooshita2022Ring].",
+  "summary": "Myopic Look–Compute–Move robots with a light of a few colours must visit every node of a ring, grid, torus or infinite grid, and stop or keep visiting; how many robots and colours are needed?",
+  "statement": "$k$ anonymous robots, each with a **light** that shows one of $c$ colours, are placed on an anonymous graph $G=(V,E)$ (a ring, a finite grid, a torus, a triangular grid, or the infinite triangular or hexagonal grid) in an initial configuration designated by the algorithm (positions and colours). Each robot repeats Look–Compute–Move cycles. **Look:** it sees every node within distance $\\varphi$, with the multiset of colours of the robots on each (so it sees **towers**, nodes with several robots), and its own colour. **Compute:** a deterministic function of this snapshot, the same for all robots, gives a new colour and a destination, its own node or a neighbour; the robot sees no identifiers, no ports, and (without chirality) no orientation. **Move:** it moves there. A fair adversarial scheduler (FSYNC, SSYNC or ASYNC) activates the robots. **Terminating exploration:** every node is visited by some robot and eventually no robot is enabled. **Perpetual exploration:** every node is visited infinitely often. **Eventual visit** (on infinite grids): every node is visited by some robot at some time. With finite $\\varphi$ no algorithm works from every initial configuration, so each result names its initial configurations; some papers also require *exclusive* executions (no two robots on one node or one edge) or opaque robots, recorded under each result. **Measures:** the number of robots $k$ and the number of colours $c$.",
+  "history": "**Where it started.** Oblivious robots on graphs see every robot and remember nothing, so the configuration itself must record progress; the first question was how many robots explore a ring [Flocchini2013Ring] [Lamani2010Ring] or a grid [Devismes2012Grid]. Datta, Lamani, Larmore and Petit made the robots *myopic*: with visibility $\\varphi = 1$, five robots explore a ring and stop under FSYNC, and no number below $n$ can under SSYNC or ASYNC [Datta2013Local]. Ooshita and Tixeuil then gave each myopic robot the smallest possible light, two colours: three robots then suffice under FSYNC and four under ASYNC, and perpetual exploration needs only two and three [Ooshita2022Ring]. This showed that \"there exist some tasks that myopic luminous robots with small visibility can achieve, but that non-luminous robots with larger visibility cannot\" [Ooshita2022Ring]. The community then traded robots against colours, visibility and chirality: rings with $\\varphi \\ge 2$ [Nagahama2023Ring], perpetual exploration of grids with chirality [Bramas2023Chirality] and without [Rauch2021Chirality], terminating exploration of grids [Nagahama2022Grid], tori [Darwich2023Torus], asynchronous grids [Bramas2026AsyncGrid], infinite triangular and hexagonal grids [Das2025Infinite] [Babicky2026Infinite], and crash faults on rings [Ooshita2024Crash] [Ooshita2025Colors].\n\n**A light is a message and a memory.** Think of a light as a flag that a robot raises on its own mast. It is a *message*: every robot within sight can read it, without being addressed, and the robot that raised it does not know who has read it, so it is a broadcast to the neighbourhood that nobody acknowledges. It *persists*: it stays up until its owner changes it, so a robot that looks much later still reads it, and in ASYNC it may read a flag that is about to change. And it is a *sticky note to oneself*: an oblivious robot forgets everything at the end of a cycle, but in the next cycle it sees its own flag and so recalls $\\log_2 c$ bits. The light models separate the two roles [Flocchini2016Constant]: a flag that only its owner can see is memory without messages (FSTA, an internal light); a flag on the robot's back that only the others can see is a message without memory (FCOM, an external light); a flag that everybody, owner included, can see is both (LUMI, a full light) [Das2016Lights], which is the model of every exploration result here. Two consequences of the picture are worth keeping. First, a LUMI robot's memory is public: whatever it remembers, its neighbours know too. Second, positions are messages as well, and lights were introduced to supplement them [Peleg2005Swarms]; on a graph a myopic robot sees so little that the light is often its only memory, which is why two colours change the number of robots so much [Ooshita2022Ring].",
   "primer": {
     "intro": "Imagine a circular race track of $n$ squares and a few identical toy robots on it. The track is a **ring**: its squares are its $n$ **nodes**, and two squares side by side are **neighbours**. The robots are **myopic**: each sees only its own node and its two neighbours. They cannot talk, and they are **oblivious**: they forget everything after each cycle. Each robot carries a **light** (think of a small lamp) that can glow in one of two colours, say green (G) or white (W). The light stays on until its owner switches it, and every robot that sees the node, the owner included, sees the colour. Each robot works in **Look–Compute–Move cycles**: **Look** (take a **snapshot** of its own node and its two neighbours, with the robots and light colours on them), **Compute** (decide from that snapshot alone a new colour and whether to move to one neighbour, move to the other, or stay) and **Move**. The nodes have no names and the ring has no left or right, and an **adversary** (an imagined opponent) decides when each robot acts. In the basic version all robots act together in **rounds** (**FSYNC**, fully synchronous): $k$ robots start on neighbouring nodes in a colour pattern chosen by the algorithm (the initial **configuration**), and must visit every node and then all stop. We count the robots $k$ and the colours $c$.",
     "ideas": [
@@ -284,9 +284,16 @@
           "label": "perpetual exploration (visit every node infinitely often)",
           "short": "perpetual",
           "definition": "Every node is visited by at least one robot infinitely often; robots never stop."
+        },
+        {
+          "id": "visit",
+          "level": 2,
+          "label": "eventual visit (every node visited at least once)",
+          "short": "visit",
+          "definition": "Every node is visited by at least one robot at some time; the robots need not stop and need not return. Both terminating and perpetual exploration imply it. On an infinite grid this is the *infinite grid exploration* (IGE) problem [Bramas2021Infinite] [Babicky2026Infinite], where terminating exploration is impossible."
         }
       ],
-      "origin": "Both goals come from the oblivious-robot literature: terminating exploration of rings [Flocchini2013Ring] and grids [Devismes2012Grid], and perpetual (often exclusive) exploration, which models patrolling [Bramas2023Chirality]. Ooshita and Tixeuil studied both for myopic luminous robots [Ooshita2022Ring]. The two goals are incomparable: a terminating algorithm stops, and a perpetual one need never detect that it is done, so the scale puts them side by side above \\\"both\\\". In this literature the impossibility proofs for perpetual exploration show that some node is never visited, which then also rules out terminating exploration [Nagahama2022Grid], and perpetual exploration never needed more robots than terminating exploration."
+      "origin": "Both goals come from the oblivious-robot literature: terminating exploration of rings [Flocchini2013Ring] and grids [Devismes2012Grid], and perpetual (often exclusive) exploration, which models patrolling [Bramas2023Chirality]. Ooshita and Tixeuil studied both for myopic luminous robots [Ooshita2022Ring]. The two goals are incomparable: a terminating algorithm stops, and a perpetual one need never detect that it is done, so the scale puts them side by side above \\\"both\\\". In this literature the impossibility proofs for perpetual exploration show that some node is never visited, which then also rules out terminating exploration [Nagahama2022Grid], and perpetual exploration never needed more robots than terminating exploration. On infinite grids neither goal fits, since no team of finitely many robots can finish and perpetual exploration is a stronger demand, so the papers ask only that every node be visited eventually [Bramas2021Infinite] [Das2025Infinite] [Babicky2026Infinite]; this goal, implied by both others, is the top of the scale."
     },
     {
       "id": "network",
@@ -295,9 +302,9 @@
         {
           "id": "arbitrary",
           "level": 0,
-          "label": "arbitrary connected graph",
+          "label": "arbitrary connected graph (finite or infinite)",
           "short": "any graph",
-          "definition": "A finite, connected, anonymous graph $G=(V,E)$ with $n$ nodes and no port numbers visible to the robots."
+          "definition": "A connected, anonymous graph $G=(V,E)$ in which every node has finite degree, either finite with $n$ nodes or countably infinite, with no port numbers visible to the robots."
         },
         {
           "id": "ring",
@@ -326,9 +333,23 @@
           "label": "rectangle-enclosed triangular grid",
           "short": "triangular grid",
           "definition": "The subgraph of the infinite triangular grid (every node of degree six, every face an equilateral triangle of unit side) induced by the nodes on or inside a rectangle, one pair of whose sides is parallel to a family of grid lines; the lines parallel to those sides are its *columns*. It is anonymous and its dimensions are unknown. Corner nodes have degree two or three and other border nodes degree three, four or five, so the border is seen from within range as on a square grid, but with more cases."
+        },
+        {
+          "id": "infinite-triangular",
+          "level": 1,
+          "label": "infinite triangular grid",
+          "short": "infinite triangular grid",
+          "definition": "The infinite triangular grid: the countably infinite graph whose nodes are the points $x\\,(1,0) + y\\,(\\tfrac12,\\tfrac{\\sqrt3}{2})$ with $x, y \\in \\mathbb{Z}$, two nodes being adjacent when their Euclidean distance is one, so every node has degree six and every face is an equilateral triangle of unit side. It is anonymous and has no border."
+        },
+        {
+          "id": "infinite-hexagonal",
+          "level": 1,
+          "label": "infinite hexagonal grid",
+          "short": "infinite hexagonal grid",
+          "definition": "The infinite hexagonal (honeycomb) grid: the countably infinite planar graph in which every node has degree three and every face is a regular hexagon of unit side. Its nodes form two classes (in [Babicky2026Infinite], *left-facing* and *right-facing*) that no translation of the grid exchanges, so the grid is periodic only up to a pair of nodes, one of each class. It is anonymous and has no border."
         }
       ],
-      "origin": "Rings were the first graphs explored by oblivious robots [Flocchini2013Ring] and by myopic ones [Datta2013Local] [Ooshita2022Ring]. Finite grids followed for myopic luminous robots in perpetual [Bramas2023Chirality] and terminating [Nagahama2022Grid] form, and tori, whose missing border removes the landmark that grid algorithms use to turn, in [Darwich2023Torus]. Das, Goswami, Mondal and Sau explored the rectangle-enclosed triangular grid, noting that square-grid algorithms do not apply directly because its corner and border nodes have other degrees, and motivating it by programmable matter and by sensor coverage [Das2025Triangular]. Infinite grids and 3D grids are studied in papers listed under further reading. This axis replaces the model's topology axis because the torus and the triangular grid are not among the model's values."
+      "origin": "Rings were the first graphs explored by oblivious robots [Flocchini2013Ring] and by myopic ones [Datta2013Local] [Ooshita2022Ring]. Finite grids followed for myopic luminous robots in perpetual [Bramas2023Chirality] and terminating [Nagahama2022Grid] form, and tori, whose missing border removes the landmark that grid algorithms use to turn, in [Darwich2023Torus]. Das, Goswami, Mondal and Sau explored the rectangle-enclosed triangular grid, noting that square-grid algorithms do not apply directly because its corner and border nodes have other degrees, and motivating it by programmable matter and by sensor coverage [Das2025Triangular]. Das and Sau explored the infinite triangular grid with five robots [Das2025Infinite], and Babický and Opler extended to it and to the infinite hexagonal grid the five-robot lower bound that Bramas, Devismes and Lafourcade proved for the infinite square grid [Bramas2021Infinite], with algorithms for both [Babicky2026Infinite]. The infinite square grid and 3D grids are studied in papers listed under further reading. This axis replaces the model's topology axis because the torus and the triangular and hexagonal grids are not among the model's values; its level-0 value admits infinite graphs, so that a lower bound on an infinite grid is a lower bound for arbitrary graphs."
     }
   ],
   "ignore_axes": [
@@ -2331,6 +2352,379 @@
       "open": [],
       "notes": "Proof sketches only (five-page short paper), so the setting stays a draft.",
       "status": "draft"
+    },
+    {
+      "id": "inftri-fsync-visit",
+      "title": "Infinite triangular grid, FSYNC, eventual visit, $\\varphi = 1$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "faults": "none",
+        "goal": "visit",
+        "scheduler": "fsync",
+        "network": "infinite-triangular",
+        "memory": "lights"
+      },
+      "summary": "Four robots never explore the infinite triangular grid; five robots with three fixed colours and $\\varphi = 1$ do.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "5",
+          "ref": "Babicky2026Infinite",
+          "bottleneck": "symmetry breaking",
+          "preconditions": [
+            "at most four robots, any number of colours and any visibility range $\\varphi$ (Theorem 1)",
+            "a single adversary suffices: a robot that sees no other robot is made to move back and forth along one edge, so a group that stays isolated never leaves a strip of finite width",
+            "extends the square-grid argument of [Bramas2021Infinite] (Theorem 3), which needs only that the grid is periodic and that finitely many strips never cover it; given as a proof sketch"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Babicky2026Infinite",
+          "role": "best",
+          "agents": "5",
+          "colours": "3",
+          "assumes": [
+            "fixed colours: no robot ever changes its colour",
+            "collision-free: no two robots ever share a node or swap along an edge",
+            "self-inconsistent robots: the adversary may rotate and mirror each snapshot differently in every round (no compass, no chirality)",
+            "opaque robots: a robot does not see the nodes directly behind another robot",
+            "a designated initial configuration: a leader $L$, a follower $F$ and three beacons $B$"
+          ],
+          "note": "Introductory and current best (algorithm $A^{\\triangle}_3$, Theorem 4, proof in Appendix B.3): the leader–follower pair walks the sides of ever larger triangles and pushes each beacon outward. Well-defined: the execution is unique and uses no ambiguous rule."
+        },
+        {
+          "ref": "Babicky2026Infinite",
+          "role": "other",
+          "agents": "6",
+          "colours": "2",
+          "assumes": [
+            "fixed colours: no robot ever changes its colour",
+            "collision-free: no two robots ever share a node or swap along an edge",
+            "self-inconsistent robots: the adversary may rotate and mirror each snapshot differently in every round (no compass, no chirality)",
+            "opaque robots: a robot does not see the nodes directly behind another robot"
+          ],
+          "note": "Algorithm $A^{\\triangle}_2$ (Theorem 3): one robot more, one colour fewer; well-defined."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Five robots."
+        },
+        "colours": {
+          "status": "unknown",
+          "note": "No colour lower bound; whether one colour suffices with $\\varphi = 1$ is open [Babicky2026Infinite]."
+        }
+      },
+      "open": [
+        "Can oblivious robots of a single colour explore the infinite triangular grid with $\\varphi = 1$ [Babicky2026Infinite]?",
+        "Is there a perpetual version (every node of the infinite triangular grid visited infinitely often), as on the square grid [Bramas2020Poleless] [Babicky2026Infinite]?",
+        "With five robots and $\\varphi = 1$, are three colours necessary?"
+      ],
+      "notes": "Babický and Opler state the problem as infinite grid exploration (IGE): every node is visited at some time, and no reachable configuration may lead to a collision [Babicky2026Infinite]. Their three triangular-grid algorithms never change a colour, so the light is used only as a fixed label; they are recorded here under full lights, the weakest memory value of this axis that provides coloured robots. Preprint (to appear in SOFSEM 2027).",
+      "status": "verified"
+    },
+    {
+      "id": "inftri-fsync-visit-phi2",
+      "title": "Infinite triangular grid, FSYNC, eventual visit, $\\varphi = 2$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "faults": "none",
+        "goal": "visit",
+        "scheduler": "fsync",
+        "network": "infinite-triangular",
+        "memory": "lights",
+        "visibility": "phi-2"
+      },
+      "summary": "Five robots with four fixed colours and $\\varphi = 2$ explore the infinite triangular grid; the $\\varphi = 1$ algorithm with three colours does better.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "5",
+          "ref": "Babicky2026Infinite",
+          "bottleneck": "symmetry breaking",
+          "preconditions": [
+            "at most four robots, any number of colours and any visibility range $\\varphi$ (Theorem 1)",
+            "a single adversary suffices: a robot that sees no other robot is made to move back and forth along one edge, so a group that stays isolated never leaves a strip of finite width",
+            "extends the square-grid argument of [Bramas2021Infinite] (Theorem 3), which needs only that the grid is periodic and that finitely many strips never cover it; given as a proof sketch"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Das2025Infinite",
+          "role": "introductory",
+          "agents": "5",
+          "colours": "4",
+          "assumes": [
+            "fixed colours: no robot ever changes its colour",
+            "no two robots on one node",
+            "no chirality and no axis agreement",
+            "a designated initial configuration of five robots on a node and its neighbours"
+          ],
+          "note": "Algorithm $A^{VRL}_{254}$ (Theorem 1, Lemmas 1–3 of the SSRN text): the robots sweep ever larger triangles $T_i$. No lower bound is given."
+        },
+        {
+          "ref": "Babicky2026Infinite",
+          "role": "best",
+          "agents": "5",
+          "colours": "3",
+          "assumes": [
+            "fixed colours: no robot ever changes its colour",
+            "collision-free: no two robots ever share a node or swap along an edge",
+            "self-inconsistent robots: the adversary may rotate and mirror each snapshot differently in every round (no compass, no chirality)",
+            "opaque robots: a robot does not see the nodes directly behind another robot"
+          ],
+          "note": "The $\\varphi = 1$ algorithm $A^{\\triangle}_3$ (Theorem 4) of the setting below; it improves [Das2025Infinite] in both colours and visibility range."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Five robots."
+        },
+        "colours": {
+          "status": "unknown",
+          "note": "With eight robots one colour suffices (oblivious setting); for five robots no colour lower bound is known."
+        }
+      },
+      "open": [],
+      "notes": "[Das2025Infinite] was read in its SSRN preprint; the five-page ICDCN text was not seen.",
+      "status": "verified"
+    },
+    {
+      "id": "inftri-oblivious-fsync-visit-phi2",
+      "title": "Infinite triangular grid, oblivious, FSYNC, eventual visit, $\\varphi = 2$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "faults": "none",
+        "goal": "visit",
+        "scheduler": "fsync",
+        "network": "infinite-triangular",
+        "memory": "oblivious",
+        "visibility": "phi-2"
+      },
+      "summary": "Eight oblivious robots of one colour with $\\varphi = 2$ explore the infinite triangular grid; four never do.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "5",
+          "ref": "Babicky2026Infinite",
+          "bottleneck": "symmetry breaking",
+          "preconditions": [
+            "at most four robots, any number of colours and any visibility range $\\varphi$ (Theorem 1)",
+            "a single adversary suffices: a robot that sees no other robot is made to move back and forth along one edge, so a group that stays isolated never leaves a strip of finite width",
+            "extends the square-grid argument of [Bramas2021Infinite] (Theorem 3), which needs only that the grid is periodic and that finitely many strips never cover it; given as a proof sketch"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Babicky2026Infinite",
+          "role": "best",
+          "agents": "8",
+          "colours": "1",
+          "assumes": [
+            "collision-free: no two robots ever share a node or swap along an edge",
+            "self-inconsistent robots: the adversary may rotate and mirror each snapshot differently in every round (no compass, no chirality)",
+            "opaque robots: a robot does not see the nodes directly behind another robot",
+            "a designated initial configuration: a moving group of five robots and three beacons"
+          ],
+          "note": "Introductory and current best (algorithm $A^{\\triangle}_1$, Theorems 2 and 8): the moving group follows a triangular spiral; well-defined."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Between five and eight robots."
+        },
+        "colours": {
+          "status": "tight",
+          "note": "One colour."
+        }
+      },
+      "open": [
+        "How many oblivious robots of one colour, between five and eight, explore the infinite triangular grid with $\\varphi = 2$?"
+      ],
+      "notes": "Preprint (to appear in SOFSEM 2027).",
+      "status": "verified"
+    },
+    {
+      "id": "infhex-fsync-visit",
+      "title": "Infinite hexagonal grid, FSYNC, eventual visit, $\\varphi = 1$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "faults": "none",
+        "goal": "visit",
+        "scheduler": "fsync",
+        "network": "infinite-hexagonal",
+        "memory": "lights"
+      },
+      "summary": "Twelve robots with four colours and $\\varphi = 1$ explore the infinite hexagonal grid, but only with an ambiguous rule, which is unavoidable here.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "5",
+          "ref": "Babicky2026Infinite",
+          "bottleneck": "symmetry breaking",
+          "preconditions": [
+            "at most four robots, any number of colours and any visibility range $\\varphi$ (Theorem 1)",
+            "a single adversary suffices: a robot that sees no other robot is made to move back and forth along one edge, so a group that stays isolated never leaves a strip of finite width",
+            "extends the square-grid argument of [Bramas2021Infinite] (Theorem 3), which needs only that the grid is periodic and that finitely many strips never cover it; given as a proof sketch"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Babicky2026Infinite",
+          "role": "best",
+          "agents": "12",
+          "colours": "4",
+          "assumes": [
+            "collision-free: no two robots ever share a node or swap along an edge",
+            "self-inconsistent robots: the adversary may rotate and mirror each snapshot differently in every round (no compass, no chirality)",
+            "opaque robots: a robot does not see the nodes directly behind another robot",
+            "colours change during the execution",
+            "uses ambiguous rules: it explores whatever the adversary chooses"
+          ],
+          "note": "Introductory and current best (algorithm $A^{\\text{hex}}_3$, Theorem 7): a moving group spirals around six beacons."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Between five and twelve robots."
+        },
+        "colours": {
+          "status": "unknown",
+          "note": "No colour lower bound."
+        }
+      },
+      "open": [
+        "How many robots, between five and twelve, explore the infinite hexagonal grid with $\\varphi = 1$? Can three beacons replace six [Babicky2026Infinite]?"
+      ],
+      "notes": "No well-defined algorithm (one with a unique execution from its initial configuration) explores the infinite hexagonal grid with $\\varphi = 1$ without chirality, for any number of robots and colours: some rule must be ambiguous, and the adversary picks its outcome (Lemma 1) [Babicky2026Infinite]. The twelve-robot algorithm therefore explores against every such choice. First exploration results on the infinite hexagonal grid, to the authors' knowledge. Preprint (to appear in SOFSEM 2027).",
+      "status": "verified"
+    },
+    {
+      "id": "infhex-fsync-visit-phi2",
+      "title": "Infinite hexagonal grid, FSYNC, eventual visit, $\\varphi = 2$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "faults": "none",
+        "goal": "visit",
+        "scheduler": "fsync",
+        "network": "infinite-hexagonal",
+        "memory": "lights",
+        "visibility": "phi-2"
+      },
+      "summary": "With $\\varphi = 2$, five robots with three colours explore the infinite hexagonal grid, the fewest possible.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "5",
+          "ref": "Babicky2026Infinite",
+          "bottleneck": "symmetry breaking",
+          "preconditions": [
+            "at most four robots, any number of colours and any visibility range $\\varphi$ (Theorem 1)",
+            "a single adversary suffices: a robot that sees no other robot is made to move back and forth along one edge, so a group that stays isolated never leaves a strip of finite width",
+            "extends the square-grid argument of [Bramas2021Infinite] (Theorem 3), which needs only that the grid is periodic and that finitely many strips never cover it; given as a proof sketch"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Babicky2026Infinite",
+          "role": "best",
+          "agents": "5",
+          "colours": "3",
+          "assumes": [
+            "collision-free: no two robots ever share a node or swap along an edge",
+            "self-inconsistent robots: the adversary may rotate and mirror each snapshot differently in every round (no compass, no chirality)",
+            "opaque robots: a robot does not see the nodes directly behind another robot",
+            "colours change during the execution (leader and beacon swap roles)",
+            "a designated initial configuration: a leader $L$, a follower $F$ and three beacons $B$"
+          ],
+          "note": "Introductory and current best (algorithm $A^{\\text{hex}}_1$, Theorems 5 and 11); well-defined."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Five robots."
+        },
+        "colours": {
+          "status": "unknown",
+          "note": "No colour lower bound for five robots."
+        }
+      },
+      "open": [],
+      "notes": "Preprint (to appear in SOFSEM 2027).",
+      "status": "verified"
+    },
+    {
+      "id": "infhex-oblivious-fsync-visit-phi3",
+      "title": "Infinite hexagonal grid, oblivious, FSYNC, eventual visit, $\\varphi = 3$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "faults": "none",
+        "goal": "visit",
+        "scheduler": "fsync",
+        "network": "infinite-hexagonal",
+        "memory": "oblivious",
+        "visibility": "phi-3"
+      },
+      "summary": "Nine oblivious robots of one colour with $\\varphi = 3$ explore the infinite hexagonal grid.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "5",
+          "ref": "Babicky2026Infinite",
+          "bottleneck": "symmetry breaking",
+          "preconditions": [
+            "at most four robots, any number of colours and any visibility range $\\varphi$ (Theorem 1)",
+            "a single adversary suffices: a robot that sees no other robot is made to move back and forth along one edge, so a group that stays isolated never leaves a strip of finite width",
+            "extends the square-grid argument of [Bramas2021Infinite] (Theorem 3), which needs only that the grid is periodic and that finitely many strips never cover it; given as a proof sketch"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Babicky2026Infinite",
+          "role": "best",
+          "agents": "9",
+          "colours": "1",
+          "assumes": [
+            "collision-free: no two robots ever share a node or swap along an edge",
+            "self-inconsistent robots: the adversary may rotate and mirror each snapshot differently in every round (no compass, no chirality)",
+            "opaque robots: a robot does not see the nodes directly behind another robot",
+            "a designated initial configuration: a moving group of three robots and six beacons"
+          ],
+          "note": "Introductory and current best (algorithm $A^{\\text{hex}}_2$, Theorems 6 and 12); well-defined. The authors remark that a visibility range of two would suffice for the moving group; the theorem is stated for $\\varphi = 3$."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Between five and nine robots."
+        },
+        "colours": {
+          "status": "tight",
+          "note": "One colour."
+        }
+      },
+      "open": [
+        "Do oblivious robots of one colour explore the infinite hexagonal grid with $\\varphi = 2$?"
+      ],
+      "notes": "Preprint (to appear in SOFSEM 2027).",
+      "status": "verified"
     }
   ],
   "figure": {
@@ -3159,10 +3553,6 @@
     {
       "ref": "Altisen2026Synthesizing",
       "note": "Perpetual exploration of a finite grid that contains one obstacle (a missing node or a pole the robots must go around) by two myopic luminous robots with common chirality under FSYNC. A partly automated method starts from two algorithms of [Bramas2023Chirality], synthesises 5 algorithms for visibility 1 with three colours and 115 for visibility 2 with two colours, checks them by simulation on small grids, and proves them for larger grids by induction on the grid size. Read."
-    },
-    {
-      "ref": "Das2025Infinite",
-      "note": "Exploration of the infinite triangular grid (every node is visited) by five FSYNC luminous robots with $\\varphi = 2$, four fixed colours and no chirality or axis agreement, from a fixed initial configuration of five robots on a node and its neighbours; the robots sweep ever larger triangles (Theorem 1, Lemmas 1–3), and the paper reports no lower bound. Read in the SSRN preprint (not peer reviewed); the 5-page ICDCN text was not seen; not placed because the network axis has no infinite triangular grid."
     }
   ]
 }

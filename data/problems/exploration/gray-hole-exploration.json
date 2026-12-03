@@ -1,0 +1,1177 @@
+{
+  "id": "gray-hole-exploration",
+  "model": "mobile-agents-on-graphs",
+  "name": "Perpetual exploration with a gray hole",
+  "derived_from": {
+    "problem": "black-hole-search",
+    "kind": "variant of",
+    "relation": "Black hole search asks the agents to locate a node that destroys every agent that enters it. A gray hole destroys agents only in rounds chosen by an adversary, so it may never reveal itself and cannot always be located; the task becomes perpetual exploration of the safe nodes (of one component of the graph without the gray hole), and locating the gray hole is only a means to it [Bhattacharya2025Perpetual]. A gray hole that is active in every round is a black hole, so an algorithm against a gray hole also works against a black hole, and a lower bound proved with a black hole holds for a gray hole: in some graphs perpetual exploration with a black hole needs $\\Delta+1$ co-located agents, the analogue of the $\\Delta+1$ bound of black hole search [Bhattacharya2025Perpetual] [Dobrev2006Searching]. Algorithms do not carry over the other way: the cautious walk proves a node safe by a safe return, which a gray hole can fake [Bhattacharya2026GrayHole]."
+  },
+  "origin": {
+    "ref": "Goswami2025Perpetual",
+    "year": 2024,
+    "note": "Goswami, Bhattacharya, Das and Mandal posed perpetual exploration of a ring with a Byzantine black hole at OPODIS 2024 [Goswami2025Perpetual]. The gray hole itself is older: Královič and Miklík (SIROCCO 2010) introduced it for periodic data retrieval by asynchronous agents on a ring with whiteboards, and Bampas, Leonardos, Markou, Pagourtzis and Petrolia (Theoretical Computer Science, 2015) showed that four agents are necessary and sufficient there, as reported by [Goswami2025Perpetual] and [Bhattacharya2026GrayHole]; those two papers were not read."
+  },
+  "summary": "A gray hole is a node that destroys the agents on it only in rounds chosen by an adversary, so it may never be found; a team of agents must still visit every safe node infinitely often.",
+  "statement": "A connected graph $G=(V,E)$ with $n$ nodes and maximum degree $\\Delta$, whose edges are numbered locally at each node (these numbers are the **ports**), contains at most one **gray hole** $v_{GH}$; every other node is a **safe node**. Agents move in synchronous **rounds** in every catalogued setting: in each round every agent acts at its node and then stays or crosses one edge. At the beginning of each round an **adversary** decides whether $v_{GH}$ is active. An active gray hole destroys every agent on it and every agent that enters it during the round, leaving no trace; an inactive one behaves like a safe node. In its strongest form, the **Byzantine black hole**, the adversary may also erase what is stored at $v_{GH}$ when it is active (its whiteboard, or the pebbles lying on it); a gray hole that is active in every round is a classical black hole.\\n\\nA team of $k$ agents with distinct identifiers starts at safe nodes, in most settings all at one safe node $s$, the **home**; the agents do not know where $v_{GH}$ is. The task is **perpetual exploration**: every node of the target is visited by some honest agent infinitely often. On a ring the target is the set of the $n-1$ safe nodes. In a general graph $v_{GH}$ may be a cut node, so the target is a connected **component** of the graph obtained by removing $v_{GH}$ and its edges: the component of the home, or, in the weaker task, at least one component. Without a gray hole the whole graph must be explored. Agents interact in one of three ways: **face-to-face** (agents on the same node in the same round exchange messages, and nothing is left on the nodes), with **pebbles** (identical markers that agents carry, drop and pick up), or through **whiteboards** (a memory at every node that the agents on it read and write). With **Byzantine agents**, up to $f$ agents are controlled by the same adversary and may deviate arbitrarily from the algorithm, but cannot forge identifiers; the other agents are **honest agents**, and only their visits count.\\n\\nThe measure is the **team size**: the smallest $k$ (Byzantine agents included) for which some deterministic algorithm achieves perpetual exploration against every adversary, every position of the gray hole and every choice of the Byzantine agents. The memory of an agent is reported where the papers give it. The agents need not report the position of the gray hole: an adversary that never activates it makes it indistinguishable from a safe node.",
+  "primer": {
+    "intro": "Imagine a network of computers in which one computer is unreliable: at moments chosen by an enemy it deletes every travelling program that is on it or arrives there, and at other moments it works normally, so a program can pass it safely and still be deleted there later. A team of such programs must nevertheless keep visiting every reliable computer, again and again, forever, for instance to collect fresh data. We model the network as a graph: computers are **nodes**, cables are **edges**, and each program is an **agent** that crosses one edge at a time. The unreliable node is the **gray hole**; every other node is a **safe node**. Time runs in **rounds**: in each round every agent looks at its node and then stays or crosses one edge. At the start of each round an **adversary** (an imagined opponent who knows the algorithm) decides whether the gray hole is active; if it is, it destroys every agent on it and every agent entering it, and it may erase what is written there. Such a gray hole is called a **Byzantine black hole**. In the basic version the graph is a ring of $n$ nodes (every node has two neighbours, and all agents agree on which way is clockwise), the agents know $n$, have distinct identifiers and all start at one safe node, the **home**, and every node has a **whiteboard** (a small memory on which agents there can read and write notes). The task, **perpetual exploration**, is that every safe node is visited infinitely often by some agent. The question is how many agents are needed. A single safe return no longer proves that a node is safe, so the usual tricks of black hole search do not work.",
+    "ideas": [
+      {
+        "kind": "algorithm",
+        "title": "A pair walks forward, a pebble marks the way, a third agent waits",
+        "variant": "ring-pebbles",
+        "ref": "Goswami2025Perpetual",
+        "idea": "Three agents $a_1, a_2, a_3$ (in increasing order of identifier) start at the home $s$ of a ring whose size $n$ they know, with two **pebbles** (identical markers an agent can carry, drop and pick up).\\n\\n1. $a_3$ waits at $s$. $a_1$ and $a_2$ walk clockwise as a pair, one node at a time.\\n2. One step of the pair: $a_1$ moves to the next node and waits there for three rounds. Meanwhile $a_2$ steps back one node, picks up the pebble the pair left there, carries it to the node the pair has just left, drops it, and moves forward to rejoin $a_1$. So a pebble always lies on the node just behind the pair.\\n3. If $a_2$ arrives and $a_1$ is not there, $a_1$ was destroyed on this node, which is therefore the gray hole. $a_2$ now walks back and forth over the other $n-1$ nodes forever, never entering it.\\n4. If $a_2$ does not arrive in time, it was destroyed on one of the two nodes behind $a_1$. $a_1$ leaves its pebble where it stands and walks on to $s$. $a_3$, seeing $a_1$ come back alone and without its pebble, walks with it back to that pebble; from there the two walk around the ring in opposite directions, each as far as one of the two suspected nodes, and come back to meet. If one of them fails to come back, the survivor knows that the suspected node on that agent's route is the gray hole.\\n5. If a pebble disappears, the node where it lay erased it: that node is the gray hole. If neither $a_1$ nor $a_2$ returns to $s$ in time, $a_3$ walks clockwise to the pebble left behind; the next node is the gray hole.\\n6. If nothing goes wrong, the pair comes back to $s$ and starts the next tour.",
+        "analysis": "While nothing is destroyed, every safe node is visited on every tour. Because the pair moves one node at a time and the pebble marks the last node both agents left, every loss is noticed by a survivor who knows that the gray hole is one particular node, or one of two neighbouring nodes. Goswami, Bhattacharya, Das and Mandal check every case (Theorem 8): the gray hole destroys at most two of the three agents before the last survivor knows its exact position, and from then on that agent walks the other $n-1$ nodes forever [Goswami2025Perpetual]. Two agents never suffice (next idea), so three is optimal. A pebble can be replaced by one bit on a whiteboard, so three agents also suffice with whiteboards (Theorem 10). Face-to-face, two extra agents can play the two pebbles, which gives five agents [Goswami2025Perpetual]; the optimal three agents need a different algorithm [Bhattacharya2026GrayHole] (preprint).",
+        "why_it_matters": "It is the base algorithm of the problem: the scattered-start and face-to-face algorithms of the same paper end by running it once three agents and pebbles are together."
+      },
+      {
+        "kind": "impossibility",
+        "title": "Two agents are never enough",
+        "variant": "ring-whiteboards",
+        "ref": "Goswami2025Perpetual",
+        "idea": "Take a ring with $n \\ge 4$, so that three consecutive nodes $v_1, v_2, v_3$ differ from the home. Let $t$ be the first round in which an agent, say $a_1$, enters $v_2$ from $v_1$. Compare two rings that differ only in the position of the gray hole: in the first it is $v_1$, and the adversary destroys $a_1$ there in round $t-1$; in the second it is $v_2$, and the adversary destroys $a_1$ as it enters in round $t$. The other agent $a_2$ cannot stand on $v_1$ or $v_2$ in these rounds, or the adversary destroys both agents at once in one of the two rings. So $a_2$ was elsewhere, and everything it can read on the whiteboards it visits is the same in both rings.",
+        "analysis": "$a_2$ is now the only agent left, and two neighbouring nodes are still possible positions of the gray hole. To visit the safe one infinitely often it must enter one of them, and the adversary can make whichever it enters first the gray hole and destroy it there. Hence two agents fail on every ring with $n \\ge 4$, even with whiteboards (Theorem 2 and Corollary 3 of [Goswami2025Perpetual]), and so with pebbles or face-to-face as well. Three agents suffice in all three cases when they start together (first idea, and [Bhattacharya2026GrayHole] face-to-face).",
+        "why_it_matters": "The method of two executions that look the same to the survivors but place the gray hole on neighbouring nodes gives every lower bound of the problem; with Byzantine agents imitating the destroyed honest ones it yields $2f+3$ [Bhattacharya2026GrayHole] (preprint)."
+      },
+      {
+        "kind": "algorithm",
+        "title": "Independent groups against Byzantine agents",
+        "variant": "ring-byzantine-f2f",
+        "ref": "Bhattacharya2026GrayHole",
+        "idea": "Up to $f$ agents are **Byzantine agents**: the adversary controls them, they may lie, stay silent or simply disappear, but they cannot use another agent's identifier. The other agents are **honest agents**.\\n\\n1. At the home, the agents sort their identifiers and split into $f+1$ groups of three consecutive identifiers.\\n2. Each group runs, on its own, an algorithm that works for three honest agents (here the three-agent face-to-face algorithm of the same paper), and its members listen only to messages from members of their own group.\\n3. At most $f$ groups contain a Byzantine agent, so at least one group is entirely honest; nobody can pretend to belong to it.",
+        "analysis": "The honest group explores as if it were alone, so $3(f+1) = 3f+3$ agents suffice face-to-face on a ring of known size $n \\ge 4$ (Corollary 2 of [Bhattacharya2026GrayHole], preprint). The same recipe turns any algorithm for $k$ honest agents into one for $k(f+1)$ agents with $f$ Byzantine agents. It is not optimal in general: at least $2f+3$ agents are needed (Theorem 4), and with whiteboards $2f+3$ agents suffice, because an honest agent can count missed returns of $f+1$ distinct agents, among which at least one is honest (Theorem 3).",
+        "why_it_matters": "It is the baseline against which every Byzantine-tolerant bound of the problem is measured, and it shows why unforgeable identifiers matter: without them one Byzantine agent could pose as a member of every group."
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "node",
+      "definition": "an element of $V$; the graph has $n$ nodes",
+      "avoid": [
+        "vertex",
+        "vertices"
+      ]
+    },
+    {
+      "term": "edge",
+      "definition": "an element of $E$, joining two nodes; agents move only along edges",
+      "avoid": [
+        "link",
+        "links"
+      ]
+    },
+    {
+      "term": "port",
+      "definition": "the local number that a node gives to each edge at it",
+      "avoid": []
+    },
+    {
+      "term": "agent",
+      "definition": "a mobile entity that crosses one edge per round; agents have distinct identifiers",
+      "avoid": [
+        "robot",
+        "robots"
+      ]
+    },
+    {
+      "term": "gray hole",
+      "definition": "the one node $v_{GH}$ that, in rounds chosen by the adversary, destroys every agent on it or entering it, and otherwise behaves like a safe node",
+      "avoid": [
+        "malicious host",
+        "faulty node"
+      ]
+    },
+    {
+      "term": "Byzantine black hole",
+      "definition": "a gray hole that, when active, may also erase what is stored on it",
+      "avoid": []
+    },
+    {
+      "term": "safe node",
+      "definition": "a node other than the gray hole",
+      "avoid": []
+    },
+    {
+      "term": "home",
+      "definition": "the safe node $s$ at which the agents start, when they start together",
+      "avoid": [
+        "home base"
+      ]
+    },
+    {
+      "term": "round",
+      "definition": "one synchronous step: every agent acts at its node, then stays or crosses one edge",
+      "avoid": []
+    },
+    {
+      "term": "adversary",
+      "definition": "an imagined opponent that knows the algorithm and decides in each round whether the gray hole is active, and how Byzantine agents behave",
+      "avoid": []
+    },
+    {
+      "term": "perpetual exploration",
+      "definition": "every node of the target (the safe nodes of a ring, or a component of the graph without the gray hole) is visited by some honest agent infinitely often",
+      "avoid": []
+    },
+    {
+      "term": "component",
+      "definition": "a connected component of the graph obtained by removing the gray hole and its edges",
+      "avoid": []
+    },
+    {
+      "term": "face-to-face",
+      "definition": "communication only between agents on the same node in the same round",
+      "avoid": []
+    },
+    {
+      "term": "pebble",
+      "definition": "an identical marker that agents carry, drop on nodes and pick up again",
+      "avoid": [
+        "token",
+        "tokens"
+      ]
+    },
+    {
+      "term": "whiteboard",
+      "definition": "a memory at a node that the agents on that node can read and write",
+      "avoid": []
+    },
+    {
+      "term": "Byzantine agent",
+      "definition": "an agent controlled by the adversary, which may deviate arbitrarily from the algorithm but cannot forge another agent's identifier",
+      "avoid": []
+    },
+    {
+      "term": "honest agent",
+      "definition": "an agent that follows the algorithm",
+      "avoid": []
+    }
+  ],
+  "history": "Královič and Miklík introduced the gray hole for periodic data retrieval by asynchronous agents on a ring with whiteboards, where two agents are not enough and nine suffice, and Bampas, Leonardos, Markou, Pagourtzis and Petrolia showed that four agents are necessary and sufficient, both as reported by [Goswami2025Perpetual] and [Bhattacharya2026GrayHole]. Goswami, Bhattacharya, Das and Mandal turned to synchronous agents on an oriented ring of known size and to the Byzantine black hole, which may also erase its whiteboard or the pebbles on it; they compared whiteboards, pebbles and face-to-face communication, and co-located against scattered starts [Goswami2025Perpetual]. Bhattacharya, Goswami, Bampas and Mandal left the ring for trees and arbitrary graphs, face-to-face and without knowledge of $n$, where the gray hole may disconnect the graph, and separated exploring some component from exploring the component of the home [Bhattacharya2025Perpetual]. Bhattacharya, Chand, Mandal and Pattanayak added up to $f$ Byzantine agents controlled by the same adversary as the gray hole, showed that three agents suffice face-to-face on a ring of known size, and measured the price of not knowing $n$ [Bhattacharya2026GrayHole] (preprint).",
+  "measures": [
+    {
+      "id": "agents",
+      "name": "Agents",
+      "description": "team size: the number of agents needed, Byzantine agents included"
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "description": "bits of memory per agent, where the paper states it"
+    }
+  ],
+  "ignore_axes": [
+    "count",
+    "ids",
+    "algorithm",
+    "node-memory",
+    "node-ids",
+    "communication"
+  ],
+  "axis_order": [
+    "dynamics",
+    "direction",
+    "timing",
+    "hole",
+    "faults",
+    "knowledge",
+    "topology",
+    "target",
+    "marking",
+    "initial"
+  ],
+  "axes": [
+    {
+      "id": "hole",
+      "name": "Gray hole",
+      "values": [
+        {
+          "id": "byzantine",
+          "level": 0,
+          "label": "Byzantine black hole: active in rounds chosen by the adversary, and may erase what is stored on it",
+          "short": "Byzantine black hole",
+          "definition": "One node $v_{GH} \\ne s$ (fixed, unknown to the agents) is the gray hole. At the beginning of every round the adversary decides whether $v_{GH}$ is active. If it is, it destroys every agent on it at the start of the round and every agent that enters it during the round (for Byzantine agents, at the adversary's choice), and the adversary may in addition erase the information stored at $v_{GH}$: its whiteboard, or the pebbles lying there [Goswami2025Perpetual]. If it is not, $v_{GH}$ behaves like a safe node. Face-to-face nothing is stored at a node, and this value coincides with the next one."
+        },
+        {
+          "id": "gray-erasing",
+          "level": 1,
+          "label": "gray hole that erases its whiteboard whenever it is active",
+          "short": "erasing gray hole",
+          "definition": "As the Byzantine black hole, except that the adversary has no choice about the whiteboard: every activation of $v_{GH}$ erases it [Bhattacharya2026GrayHole]. Records on safe nodes persist."
+        },
+        {
+          "id": "black-hole",
+          "level": 2,
+          "label": "classical black hole: active in every round",
+          "short": "black hole",
+          "definition": "$v_{GH}$ is active in every round: it destroys every agent that enters it [Bhattacharya2025Perpetual]."
+        }
+      ],
+      "origin": "Královič and Miklík introduced the gray hole, a node that may destroy any agent at any time but otherwise behaves like a safe node, for periodic data retrieval on rings (SIROCCO 2010), with stronger variants that also alter whiteboards or break the FIFO order of links, and Bampas et al. sharpened their bounds (2015), both as reported by [Goswami2025Perpetual] and [Bhattacharya2026GrayHole]; these gray holes never erase. Goswami, Bhattacharya, Das and Mandal call a gray hole whose adversary may also erase the data on it, but not alter it, a **Byzantine black hole**, a node that \\\"may or may not kill any incoming agent\\\", which models black holes that are not \\\"so simple\\\" [Goswami2025Perpetual]. Bhattacharya, Chand, Mandal and Pattanayak use the special case that erases at every activation, which models a node that \\\"fails only from time to time\\\" [Bhattacharya2026GrayHole]. The top of the scale is the classical black hole of [Dobrev2006Searching], under which Bhattacharya, Goswami, Bampas and Mandal prove the analogue of its $\\Delta+1$ bound [Bhattacharya2025Perpetual]. A gray hole that never erases is a further level-1 value that no catalogued setting uses yet."
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge of $n$",
+      "values": [
+        {
+          "id": "unknown",
+          "level": 0,
+          "label": "the agents know neither $n$ nor a bound on it",
+          "short": "$n$ unknown",
+          "definition": "The agents know neither $n$ nor any upper bound on $n$; an algorithm must work on every graph of the class (on rings, every $n \\ge 3$)."
+        },
+        {
+          "id": "n",
+          "level": 1,
+          "label": "the agents know $n$",
+          "short": "knows $n$",
+          "definition": "Every agent knows the number $n$ of nodes from the start."
+        }
+      ],
+      "origin": "Goswami, Bhattacharya, Das and Mandal assume that the agents know $n$, so that an agent that has found one safe neighbour of the gray hole can walk $n-2$ edges away from it and turn [Goswami2025Perpetual]. Bhattacharya, Goswami, Bampas and Mandal drop this knowledge on trees and arbitrary graphs and note that their lower bounds hold even when $n$ is known [Bhattacharya2025Perpetual]. On rings, Bhattacharya, Chand, Mandal and Pattanayak measure its price: without $n$ an agent cannot count the edges to the other side of the gray hole, and five agents instead of three are needed face-to-face [Bhattacharya2026GrayHole] (preprint). In black hole search, asynchronous agents that do not know $n$ cannot solve the problem at all [Dobrev2006Searching]."
+    },
+    {
+      "id": "target",
+      "name": "Component to explore",
+      "values": [
+        {
+          "id": "home",
+          "level": 0,
+          "label": "the component of the home",
+          "short": "home component",
+          "definition": "Let $G - v_{GH}$ be the graph without $v_{GH}$ and its edges. Every node of the component of $G - v_{GH}$ that contains the home $s$ is visited infinitely often (PerpExploration-BBH-Home of [Bhattacharya2025Perpetual]); without a gray hole, every node of $G$. On a ring this is the set of all safe nodes."
+        },
+        {
+          "id": "any",
+          "level": 1,
+          "label": "at least one component",
+          "short": "some component",
+          "definition": "Every node of at least one component of $G - v_{GH}$ is visited infinitely often (PerpExploration-BBH of [Bhattacharya2025Perpetual]); without a gray hole, every node of $G$."
+        }
+      ],
+      "origin": "If the gray hole is a cut node and the agents start together, it can block access to the other side by acting as a black hole, so the whole safe part cannot always be explored. Bhattacharya, Goswami, Bampas and Mandal therefore ask for one component, or for the component of the home, which matters when \\\"the starting vertex serves as a central base\\\", for instance to collect data or to recharge; the two tasks coincide when the gray hole is not a cut node, in particular on rings [Bhattacharya2025Perpetual]. In trees the home component costs two more agents: six instead of four [Bhattacharya2025Perpetual]."
+    },
+    {
+      "id": "marking",
+      "name": "Communication and marking",
+      "values": [
+        {
+          "id": "none",
+          "level": 0,
+          "label": "face-to-face communication only",
+          "short": "face-to-face",
+          "definition": "Nothing can be left at a node. Agents on the same node in the same round see each other's identifiers and exchange messages; agents crossing the same edge in opposite directions do not meet [Goswami2025Perpetual] [Bhattacharya2026GrayHole]."
+        },
+        {
+          "id": "tokens",
+          "level": 1,
+          "label": "pebbles that agents carry and drop",
+          "short": "pebbles",
+          "definition": "Agents carry identical pebbles, which they drop on nodes and pick up again; an agent sees the number of pebbles on its node and the identifiers of the agents there. The number of pebbles is stated with each result [Goswami2025Perpetual]."
+        },
+        {
+          "id": "whiteboards",
+          "level": 2,
+          "label": "whiteboards at the nodes",
+          "short": "whiteboards",
+          "definition": "Every node has a whiteboard that the agents on it read and write, one at a time. The papers differ in the details, which are stated with each result: in [Goswami2025Perpetual] whiteboards have $O(\\log n)$ bits (a constant number for co-located agents) and can be overwritten, and agents also see the identifiers of the agents on their node; in [Bhattacharya2026GrayHole] whiteboards are unbounded and append-only (a record carries its writer's identifier and cannot be erased or altered by agents), and agents cannot sense one another, even on the same node."
+        }
+      ],
+      "origin": "The first black hole search papers gave every node a whiteboard [Dobrev2006Searching], and weaker mechanisms followed: identical tokens (pebbles) [Flocchini2012PingPong] and face-to-face communication. Goswami, Bhattacharya, Das and Mandal compare the three for the Byzantine black hole, call face-to-face and pebbles weaker than whiteboards, and observe that the pebble model \\\"can be easily simulated\\\" with whiteboards [Goswami2025Perpetual]; Bhattacharya, Goswami, Bampas and Mandal rank face-to-face weakest and whiteboards strongest [Bhattacharya2025Perpetual]. A Byzantine black hole may erase the whiteboard or the pebbles on it, so a missing mark identifies it [Goswami2025Perpetual]. With Byzantine agents, Bhattacharya, Chand, Mandal and Pattanayak use append-only whiteboards whose records carry authenticated identifiers, so that a Byzantine agent can lie only under its own name [Bhattacharya2026GrayHole] (preprint)."
+    }
+  ],
+  "variants": [
+    {
+      "id": "ring-whiteboards",
+      "title": "Ring, whiteboards, co-located agents, known $n$",
+      "standard": true,
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "n",
+        "topology": "ring",
+        "marking": "whiteboards",
+        "initial": "rooted"
+      },
+      "summary": "Three co-located synchronous agents are necessary and sufficient on a ring with whiteboards.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "3",
+          "ref": "Goswami2025Perpetual",
+          "bottleneck": "indistinguishable gray hole positions",
+          "preconditions": [
+            "Theorem 2 and Corollary 3: two agents fail",
+            "$n \\ge 4$ (three consecutive possible positions of the gray hole)",
+            "holds with whiteboards, hence also with pebbles"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Goswami2025Perpetual",
+          "role": "best",
+          "agents": "3",
+          "memory": "O(\\log n)",
+          "assumes": [
+            "oriented ring",
+            "$n$ known",
+            "whiteboards of constant size",
+            "agents see the identifiers of the agents on their node"
+          ],
+          "note": "Introductory and current best (Theorem 10): the pebble algorithm PerpExplore-Coloc-Pbl with each pebble replaced by one bit on a whiteboard."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Three agents."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [],
+      "notes": "Checked against the full text of [Goswami2025Perpetual] (arXiv v2). For asynchronous agents with whiteboards and a gray hole that never erases, four agents are necessary and sufficient (Bampas et al., 2015, as reported by [Goswami2025Perpetual]); synchrony saves one agent even against the stronger Byzantine black hole. Bhattacharya, Chand, Mandal and Pattanayak obtain three agents again with append-only whiteboards and an erasing gray hole, as the case $f = 0$ of their bound $2f+3$ [Bhattacharya2026GrayHole] (preprint).",
+      "status": "verified"
+    },
+    {
+      "id": "ring-whiteboards-scattered",
+      "title": "Ring, whiteboards, any start, known $n$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "n",
+        "topology": "ring",
+        "marking": "whiteboards",
+        "initial": "arbitrary"
+      },
+      "summary": "With whiteboards, three synchronous agents are necessary and sufficient on a ring wherever they start.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "3",
+          "ref": "Goswami2025Perpetual",
+          "bottleneck": "indistinguishable gray hole positions",
+          "preconditions": [
+            "Theorem 2 and Corollary 3: two agents fail, whatever their start",
+            "$n \\ge 4$"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Goswami2025Perpetual",
+          "role": "best",
+          "agents": "3",
+          "memory": "O(\\log n)",
+          "assumes": [
+            "oriented ring",
+            "$n$ known",
+            "whiteboards of $O(\\log n)$ bits"
+          ],
+          "note": "Introductory and current best (Theorem 13): algorithm PerpExplore-Scat-Whitbrd for three agents on distinct nodes, modified for two starting nodes, and Theorem 10 for co-located agents. After a loss the two survivors gather at a node they know is safe and search with a cautious walk guided by the direction marks of the lost agent."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Three agents, as for co-located agents."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [],
+      "notes": "Checked against the full text of [Goswami2025Perpetual] (arXiv v2). Every starting node is safe.",
+      "status": "verified"
+    },
+    {
+      "id": "ring-pebbles",
+      "title": "Ring, pebbles, co-located agents, known $n$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "n",
+        "topology": "ring",
+        "marking": "tokens",
+        "initial": "rooted"
+      },
+      "summary": "Three co-located agents with two pebbles are necessary and sufficient on a ring.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "3",
+          "ref": "Goswami2025Perpetual",
+          "bottleneck": "indistinguishable gray hole positions",
+          "preconditions": [
+            "Corollary 4: two agents fail even with $O(\\log n)$ pebbles each",
+            "$n \\ge 4$",
+            "follows from the whiteboard bound (Theorem 2)"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Goswami2025Perpetual",
+          "role": "best",
+          "agents": "3",
+          "memory": "O(\\log n)",
+          "assumes": [
+            "oriented ring",
+            "$n$ known",
+            "two pebbles at the home",
+            "agents see the identifiers of the agents on their node"
+          ],
+          "note": "Introductory and current best (Theorems 7 and 8, algorithm PerpExplore-Coloc-Pbl)."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Three agents."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [],
+      "notes": "Checked against the full text of [Goswami2025Perpetual] (arXiv v2). The Byzantine black hole may destroy a pebble lying on it; a pebble that disappears identifies the gray hole.",
+      "status": "verified"
+    },
+    {
+      "id": "ring-pebbles-scattered",
+      "title": "Ring, pebbles, any start, known $n$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "n",
+        "topology": "ring",
+        "marking": "tokens",
+        "initial": "arbitrary"
+      },
+      "summary": "Scattered agents with one pebble each need four agents on a ring, one more than co-located ones.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "4",
+          "ref": "Goswami2025Perpetual",
+          "bottleneck": "indistinguishable gray hole positions",
+          "preconditions": [
+            "Theorem 5 and Corollary 6: three agents with one pebble each fail",
+            "the three agents start on nodes at equal, large distances",
+            "the agent that is destroyed first cannot carry its pebble, and the other two cannot tell which of three consecutive nodes destroyed it"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Goswami2025Perpetual",
+          "role": "best",
+          "agents": "4",
+          "memory": "O(\\log n)",
+          "assumes": [
+            "oriented ring",
+            "$n$ known",
+            "one pebble per agent"
+          ],
+          "note": "Introductory and current best (Theorems 11 and 12, algorithm PerpExplore-Scat-Pbl): after a loss the three survivors gather and run the co-located algorithm; starts on fewer nodes are handled by Remark 20."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Four agents."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [],
+      "notes": "Checked against the full text of [Goswami2025Perpetual] (arXiv v2). With whiteboards three scattered agents suffice, so here the communication mechanism costs one agent.",
+      "status": "verified"
+    },
+    {
+      "id": "ring-f2f",
+      "title": "Ring, face-to-face, co-located agents, known $n$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "n",
+        "topology": "ring",
+        "marking": "none",
+        "initial": "rooted"
+      },
+      "summary": "Face-to-face, three co-located agents are necessary and sufficient on a ring of known size $n \\ge 4$ (preprint), after five and four agents.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "3",
+          "ref": "Goswami2025Perpetual",
+          "bottleneck": "indistinguishable gray hole positions",
+          "preconditions": [
+            "stated for face-to-face in Table 1 and proved with whiteboards (Theorem 2)",
+            "$n \\ge 4$"
+          ]
+        },
+        {
+          "measure": "agents",
+          "bound": "3",
+          "ref": "Bhattacharya2026GrayHole",
+          "bottleneck": "indistinguishable gray hole positions",
+          "preconditions": [
+            "Theorem 4 with $f = 0$: two agents fail face-to-face",
+            "$n \\ge 4$, $n$ known",
+            "a direct face-to-face proof: agents outside the two candidate nodes see the same agents and hear the same messages in both executions"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Goswami2025Perpetual",
+          "role": "introductory",
+          "agents": "5",
+          "memory": "O(\\log n)",
+          "assumes": [
+            "oriented ring",
+            "$n$ known"
+          ],
+          "note": "Theorem 9: two extra agents play the two pebbles of PerpExplore-Coloc-Pbl."
+        },
+        {
+          "ref": "Bhattacharya2025Perpetual",
+          "role": "other",
+          "agents": "4",
+          "assumes": [
+            "$n$ known"
+          ],
+          "note": "Remark 9: the four-agent path algorithm moves around the ring; a survivor that knows the gray hole and $n$ then explores the safe nodes. The paper asks whether three agents suffice."
+        },
+        {
+          "ref": "Bhattacharya2026GrayHole",
+          "role": "best",
+          "agents": "3",
+          "assumes": [
+            "$n$ known",
+            "$n \\ge 4$",
+            "unbounded memory",
+            "works on unoriented rings too"
+          ],
+          "note": "Theorem 5 (preprint): before a missed meeting every step of the schedule lasts $n$ rounds, so the agent that notices a missing partner has time to walk around the ring, avoiding the suspected nodes, and warn the third agent before it moves."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Three agents for $n \\ge 4$ (the upper bound is a preprint); two agents for $n = 3$ (Proposition 2 of [Bhattacharya2026GrayHole] with $f = 0$)."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [
+        "With face-to-face communication and agents that start scattered, no bound is known; Goswami et al. leave it open [Goswami2025Perpetual]."
+      ],
+      "notes": "Checked against the full texts of [Goswami2025Perpetual] (arXiv v2), [Bhattacharya2025Perpetual] (arXiv v1) and [Bhattacharya2026GrayHole] (arXiv v1, preprint). Face-to-face nothing is stored at a node, so the Byzantine black hole of [Goswami2025Perpetual] and the gray hole of [Bhattacharya2026GrayHole] coincide. The question of [Bhattacharya2025Perpetual] whether three agents suffice is answered by [Bhattacharya2026GrayHole], not yet peer reviewed.",
+      "status": "verified"
+    },
+    {
+      "id": "ring-f2f-unknown",
+      "title": "Ring, face-to-face, co-located agents, $n$ unknown",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "unknown",
+        "topology": "ring",
+        "marking": "none",
+        "initial": "rooted"
+      },
+      "summary": "Without knowledge of $n$, five face-to-face agents are necessary and sufficient on a ring, two more than when $n$ is known (preprint).",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "5",
+          "ref": "Bhattacharya2026GrayHole",
+          "bottleneck": "indistinguishable ring sizes",
+          "preconditions": [
+            "Theorem 6: four honest agents fail",
+            "the attack of the known-size bound is repeated far from the home, with two possible ring sizes instead of two possible nodes",
+            "holds even if the agents know a lower bound $n_0$ on $n$"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2026GrayHole",
+          "role": "best",
+          "agents": "5",
+          "assumes": [
+            "unbounded memory",
+            "works on unoriented rings too"
+          ],
+          "note": "Introductory and current best (Theorem 7, Corollary 4; preprint): three agents form a tight chain whose every forward departure is watched by a partner; a survivor that has passed the gray hole walks on to the home and learns $n$, otherwise it returns to the home, where two agents wait to repeat the chain from the other side."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Five agents (preprint)."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [],
+      "notes": "Checked against the full text of [Bhattacharya2026GrayHole] (arXiv v1, preprint). Running the four-agent path algorithm of [Bhattacharya2025Perpetual] once in each direction gives eight agents, as observed in [Bhattacharya2026GrayHole].",
+      "status": "verified"
+    },
+    {
+      "id": "ring-whiteboards-unknown",
+      "title": "Ring, append-only whiteboards, erasing gray hole, $n$ unknown",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "gray-erasing",
+        "faults": "none",
+        "knowledge": "unknown",
+        "topology": "ring",
+        "marking": "whiteboards",
+        "initial": "rooted"
+      },
+      "summary": "Without knowledge of $n$, four or five agents with append-only whiteboards are needed on a ring (preprint).",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "4",
+          "ref": "Bhattacharya2026GrayHole",
+          "bottleneck": "indistinguishable ring sizes",
+          "preconditions": [
+            "Theorem 2 with $f = 0$: three agents fail",
+            "holds even if the agents know a lower bound $n_0$ on $n$"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2026GrayHole",
+          "role": "best",
+          "agents": "5",
+          "assumes": [
+            "append-only unbounded whiteboards",
+            "agents cannot sense each other",
+            "unbounded memory"
+          ],
+          "note": "Corollary 1 with $f = 0$ (preprint): the known-size algorithm is run once in each direction; an agent coming from the other side learns $n$ from one of its own records."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Four or five agents (preprint)."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [
+        "Do four agents suffice when $n$ is unknown, with whiteboards and no Byzantine agents?"
+      ],
+      "notes": "Checked against the full text of [Bhattacharya2026GrayHole] (arXiv v1, preprint); this setting is the case $f = 0$ of its Theorem 2 and Corollary 1.",
+      "status": "verified"
+    },
+    {
+      "id": "ring-byzantine-whiteboards",
+      "title": "Ring, Byzantine agents, append-only whiteboards, known $n$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "gray-erasing",
+        "faults": "weak-byzantine",
+        "knowledge": "n",
+        "topology": "ring",
+        "marking": "whiteboards",
+        "initial": "rooted"
+      },
+      "summary": "With up to $f$ Byzantine agents and append-only whiteboards, $2f+3$ agents are necessary and sufficient on a ring of known size $n \\ge 4$ (preprint).",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "2f+3",
+          "ref": "Bhattacharya2026GrayHole",
+          "bottleneck": "Byzantine agents imitate destroyed ones",
+          "preconditions": [
+            "Theorem 1: $2f+2$ agents fail",
+            "$n \\ge 4$, $n$ known",
+            "two executions with the gray hole on neighbouring nodes; an agent that is destroyed in one execution is a Byzantine agent that stops acting in the other"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2026GrayHole",
+          "role": "best",
+          "agents": "2f+3",
+          "assumes": [
+            "append-only unbounded whiteboards with authenticated records",
+            "agents cannot sense each other",
+            "agents know $f$, the team size and all identifiers",
+            "unbounded memory"
+          ],
+          "note": "Introductory and current best (Theorem 3, Algorithm 2; preprint): agents leave the home one at a time on trips of growing length; missed returns count only when $f+1$ distinct agents miss the same trip, and an honest agent that finds one of its own records missing has found the gray hole. The gray hole destroys at most $f+2$ honest agents."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "$2f+3$ for $n \\ge 4$; $2f+2$ for $n = 3$ (Proposition 1) (preprint)."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [
+        "Does the bound $2f+3$ hold with whiteboards of bounded size? The append-only records are used in the proof (Remark 1 of [Bhattacharya2026GrayHole])."
+      ],
+      "notes": "Checked against the full text of [Bhattacharya2026GrayHole] (arXiv v1, preprint). The Byzantine agents are weakly Byzantine and are controlled by the adversary that controls the gray hole; the gray hole destroys them only if the adversary wishes. Independent groups of three honest agents running the algorithm of [Goswami2025Perpetual] would give $3f+3$.",
+      "status": "verified"
+    },
+    {
+      "id": "ring-byzantine-whiteboards-unknown",
+      "title": "Ring, Byzantine agents, append-only whiteboards, $n$ unknown",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "gray-erasing",
+        "faults": "weak-byzantine",
+        "knowledge": "unknown",
+        "topology": "ring",
+        "marking": "whiteboards",
+        "initial": "rooted"
+      },
+      "summary": "Without knowledge of $n$, between $3f+4$ and $3f+5$ agents are needed with whiteboards and $f$ Byzantine agents (preprint).",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "3f+4",
+          "ref": "Bhattacharya2026GrayHole",
+          "bottleneck": "indistinguishable ring sizes",
+          "preconditions": [
+            "Theorem 2: $3f+3$ agents fail",
+            "holds even if the agents know a lower bound $n_0$ on $n$"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2026GrayHole",
+          "role": "best",
+          "agents": "3f+5",
+          "assumes": [
+            "append-only unbounded whiteboards with authenticated records",
+            "agents cannot sense each other",
+            "agents know $f$, the team size and all identifiers",
+            "unbounded memory"
+          ],
+          "note": "Introductory and current best (Corollary 1, Algorithm 3; preprint): the known-size algorithm is run once in each direction. Independent groups of five honest agents would give $5f+5$."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "$3f+4$ against $3f+5$: one agent apart (preprint)."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [
+        "Are $3f+4$ agents enough when $n$ is unknown, with whiteboards and $f$ Byzantine agents?"
+      ],
+      "notes": "Checked against the full text of [Bhattacharya2026GrayHole] (arXiv v1, preprint). Not knowing $n$ costs at least $f+1$ agents compared with the known-size bound $2f+3$ for $n \\ge 4$.",
+      "status": "verified"
+    },
+    {
+      "id": "ring-byzantine-f2f",
+      "title": "Ring, Byzantine agents, face-to-face, known $n$",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "weak-byzantine",
+        "knowledge": "n",
+        "topology": "ring",
+        "marking": "none",
+        "initial": "rooted"
+      },
+      "summary": "Face-to-face with up to $f$ Byzantine agents, between $2f+3$ and $3f+3$ agents are needed on a ring of known size $n \\ge 4$ (preprint).",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "2f+3",
+          "ref": "Bhattacharya2026GrayHole",
+          "bottleneck": "Byzantine agents imitate destroyed ones",
+          "preconditions": [
+            "Theorem 4: $2f+2$ agents fail",
+            "$n \\ge 4$, $n$ known",
+            "the whiteboard construction, refined so that agents outside the two candidate nodes see the same agents and hear the same messages"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2026GrayHole",
+          "role": "best",
+          "agents": "3f+3",
+          "assumes": [
+            "agents know $f$, the team size and all identifiers",
+            "unbounded memory"
+          ],
+          "note": "Introductory and current best (Corollary 2; preprint): $f+1$ independent groups of three, each running the three-agent algorithm of Theorem 5. On rings with $n \\in \\{4, 5\\}$, $\\lceil 5(f+1)/2 \\rceil$ agents suffice, and five agents are necessary and sufficient for $f = 1$ (Corollary 3)."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "$\\Theta(f)$: $2f+3$ against $3f+3$, a factor $3/2$ in the leading term; tight for $f = 0$ (three agents), for $f = 1$ when $n \\in \\{4,5\\}$, and for $n = 3$ ($2f+2$, Proposition 2) (preprint)."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [
+        "How many agents are needed face-to-face on a ring of known size $n \\ge 6$ with $f \\ge 1$ Byzantine agents: closer to $2f+3$, which suffices with whiteboards, or to $3f+3$?"
+      ],
+      "notes": "Checked against the full text of [Bhattacharya2026GrayHole] (arXiv v1, preprint). Face-to-face, a Byzantine agent may also lie in messages or stay silent; every agent on a node hears every message sent there, so a Byzantine agent cannot tell different things to different agents on one node.",
+      "status": "verified"
+    },
+    {
+      "id": "ring-byzantine-f2f-unknown",
+      "title": "Ring, Byzantine agents, face-to-face, $n$ unknown",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "weak-byzantine",
+        "knowledge": "unknown",
+        "topology": "ring",
+        "marking": "none",
+        "initial": "rooted"
+      },
+      "summary": "Face-to-face without knowledge of $n$, between $\\max\\{5, 3f+4\\}$ and $5f+5$ agents are needed with $f$ Byzantine agents (preprint).",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "\\max\\{5, 3f+4\\}",
+          "ref": "Bhattacharya2026GrayHole",
+          "bottleneck": "indistinguishable ring sizes",
+          "preconditions": [
+            "Theorem 8: $3f+3$ agents fail; Theorem 6: four honest agents fail",
+            "holds even if the agents know a lower bound $n_0$ on $n$"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2026GrayHole",
+          "role": "best",
+          "agents": "5f+5",
+          "assumes": [
+            "agents know $f$, the team size and all identifiers",
+            "unbounded memory"
+          ],
+          "note": "Introductory and current best (Corollary 5; preprint): $f+1$ independent groups of five running the algorithm of Theorem 7."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "$\\Theta(f)$: $\\max\\{5, 3f+4\\}$ against $5f+5$, a factor $5/3$ in the leading term; tight for $f = 0$ (five agents) (preprint)."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [
+        "Close the gap between $\\max\\{5, 3f+4\\}$ and $5f+5$ agents face-to-face on rings of unknown size with $f \\ge 1$ Byzantine agents."
+      ],
+      "notes": "Checked against the full text of [Bhattacharya2026GrayHole] (arXiv v1, preprint).",
+      "status": "verified"
+    },
+    {
+      "id": "tree-any",
+      "title": "Trees, face-to-face, some component",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "unknown",
+        "topology": "tree",
+        "target": "any",
+        "marking": "none",
+        "initial": "rooted"
+      },
+      "summary": "In trees, four co-located face-to-face agents are necessary and sufficient to explore some component forever, without knowing $n$.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "4",
+          "ref": "Bhattacharya2025Perpetual",
+          "bottleneck": "indistinguishable gray hole positions",
+          "preconditions": [
+            "Theorem 6: three agents fail",
+            "paths with $n \\ge 9$ nodes",
+            "holds even if the agents know $n$"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2025Perpetual",
+          "role": "best",
+          "agents": "4",
+          "memory": "O(n\\log\\Delta)",
+          "assumes": [
+            "$n$ unknown"
+          ],
+          "note": "Introductory and current best (Theorem 4 for paths; Corollary 37 for trees): the home-component algorithm without its two waiting agents. Once the gray hole destroys an agent, a survivor knows its position and explores the component it is in."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Four agents."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [],
+      "notes": "Checked against the full text of [Bhattacharya2025Perpetual] (arXiv v1, with the appendices). The lower bound is proved on paths, which are trees, so it holds for trees.",
+      "status": "verified"
+    },
+    {
+      "id": "tree-home",
+      "title": "Trees, face-to-face, component of the home",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "unknown",
+        "topology": "tree",
+        "target": "home",
+        "marking": "none",
+        "initial": "rooted"
+      },
+      "summary": "In trees, six co-located face-to-face agents are necessary and sufficient to explore the component of the home forever, without knowing $n$.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "6",
+          "ref": "Bhattacharya2025Perpetual",
+          "bottleneck": "indistinguishable gray hole positions",
+          "preconditions": [
+            "Theorem 7: five agents fail",
+            "paths with $n \\ge 145$ nodes",
+            "holds even if the agents know $n$",
+            "some agent must wait at the home until news of the first loss can arrive, or all agents can be trapped in the wrong component"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2025Perpetual",
+          "role": "best",
+          "agents": "6",
+          "memory": "O(n\\log\\Delta)",
+          "assumes": [
+            "$n$ unknown"
+          ],
+          "note": "Introductory and current best (Theorem 5 for paths, algorithm Path_PerpExplore-BBH-Home; Theorem 36 for trees): a group of four agents translates a pattern along the tree in the order of an increasing depth-first search, while two agents wait at the home."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "Six agents."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [],
+      "notes": "Checked against the full text of [Bhattacharya2025Perpetual] (arXiv v1, with the appendices). Exploring the component of the home costs two more agents than exploring some component.",
+      "status": "verified"
+    },
+    {
+      "id": "graph-home",
+      "title": "Arbitrary graphs, face-to-face, component of the home",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "byzantine",
+        "faults": "none",
+        "knowledge": "unknown",
+        "topology": "arbitrary",
+        "target": "home",
+        "marking": "none",
+        "initial": "rooted"
+      },
+      "summary": "In arbitrary graphs without knowledge of the graph, $3\\Delta+3$ co-located face-to-face agents suffice to explore the component of the home, and $2\\Delta-1$ are necessary even for some component.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "2\\Delta-1",
+          "ref": "Bhattacharya2025Perpetual",
+          "bottleneck": "adversarial port labelling",
+          "preconditions": [
+            "Theorem 10: $2\\Delta-2$ agents fail",
+            "every $\\Delta \\ge 4$",
+            "proved for some component, hence for the component of the home",
+            "the graph, and its size, are built by the adversary as the algorithm runs: needs that the agents do not know $n$"
+          ]
+        },
+        {
+          "measure": "agents",
+          "bound": "\\Delta+1",
+          "ref": "Bhattacharya2025Perpetual",
+          "bottleneck": "agents lost in the black hole",
+          "preconditions": [
+            "Theorem 66: $\\Delta$ agents fail even when the gray hole is active in every round",
+            "every $\\Delta \\ge 4$",
+            "holds even if the agents know $n$"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2025Perpetual",
+          "role": "best",
+          "agents": "3\\Delta+3",
+          "memory": "O(n\\Delta\\log n)",
+          "assumes": [
+            "$n$ unknown"
+          ],
+          "note": "Introductory and current best (Theorem 12, algorithm Graph_PerpExplore-BBH-Home): a group builds a map by BFS-Tree-Construction; after a loss, agents settle as anchors on the neighbours of the gray hole in the home component and block the edges into it, losing at most two agents per neighbour. Remark 65: $O(n^3\\Delta^2)$ rounds to anchor every port."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "$\\Theta(\\Delta)$: $2\\Delta-1$ against $3\\Delta+3$, a factor $3/2$ in the leading term."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [
+        "Close the gap between $2\\Delta-1$ and $3\\Delta+3$ agents in arbitrary graphs, face-to-face and without knowledge of the graph.",
+        "Does exploring some component need fewer agents than exploring the component of the home in arbitrary graphs, as in trees (four against six)?",
+        "How many agents are needed in arbitrary graphs when the agents know $n$, or a map? The lower bound $2\\Delta-1$ needs that $n$ is unknown."
+      ],
+      "notes": "Checked against the full text of [Bhattacharya2025Perpetual] (arXiv v1, with the appendices). The authors note that it is the first study of a variant of the black hole in arbitrary networks without knowledge of the topology.",
+      "status": "verified"
+    },
+    {
+      "id": "graph-black-hole",
+      "title": "Arbitrary graphs, classical black hole, face-to-face",
+      "assumptions": {
+        "dynamics": "static",
+        "direction": "undirected",
+        "timing": "sync",
+        "hole": "black-hole",
+        "faults": "none",
+        "knowledge": "unknown",
+        "topology": "arbitrary",
+        "target": "home",
+        "marking": "none",
+        "initial": "rooted"
+      },
+      "summary": "If the gray hole is active in every round, perpetual exploration needs $\\Delta+1$ co-located agents in some graphs, and $\\Delta+2$ suffice.",
+      "lower_bounds": [
+        {
+          "measure": "agents",
+          "bound": "\\Delta+1",
+          "ref": "Bhattacharya2025Perpetual",
+          "bottleneck": "agents lost in the black hole",
+          "preconditions": [
+            "Theorem 66: $\\Delta$ agents fail",
+            "every $\\Delta \\ge 4$; a graph whose black hole is joined to $\\Delta$ nodes of degree 4 and is not a cut node",
+            "the agents do not know the port labelling; holds even if they know $n$",
+            "proved for some component, hence for the component of the home"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Bhattacharya2025Perpetual",
+          "role": "best",
+          "agents": "\\Delta+2",
+          "assumes": [
+            "$n$ unknown"
+          ],
+          "note": "Introductory and current best, sketched in Remark 67, not proved as a theorem: one agent stays at the home as a marker, an explorer enters every new node first while the others wait (a cautious walk), and a lost explorer marks its port as leading to the black hole; at most $\\Delta$ agents are lost."
+        }
+      ],
+      "optimality": {
+        "agents": {
+          "status": "tight",
+          "note": "$\\Delta+1$ against $\\Delta+2$: one agent apart; the upper bound is only sketched."
+        },
+        "memory": {
+          "status": "unknown",
+          "note": "No lower bound on memory is recorded."
+        }
+      },
+      "open": [
+        "Are $\\Delta+1$ agents enough for perpetual exploration with a classical black hole, face-to-face, without knowledge of the graph?"
+      ],
+      "notes": "Checked against the full text of [Bhattacharya2025Perpetual] (arXiv v1, Appendix H). The authors present the bound $\\Delta+1$ as the analogue of the bound $\\Delta+1$ for black hole search by asynchronous agents [Dobrev2006Searching].",
+      "status": "verified"
+    }
+  ]
+}

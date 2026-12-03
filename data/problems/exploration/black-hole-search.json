@@ -2974,20 +2974,12 @@
       "note": "Safe exploration of temporally connected dynamic graphs that contain any number of black holes, unknown to the agents: semi-synchronous agents start on arbitrary safe nodes, nodes have whiteboards, and every safe node must be visited (perpetually, or at least once with termination) while at least one agent survives. Without knowledge of the graph, every algorithm loses one agent per port that leads to a black hole, and no algorithm can mark exactly the ports that lead to black holes, even with synchronous agents of unbounded memory (Theorem 4). With $2\\eta' + \\sum_{x \\in B}\\deg(x) + 1$ agents, where $B$ is the set of black holes and $\\eta'$ the number of transient edges between safe nodes, oblivious anonymous agents explore perpetually with whiteboards of $O(\\Delta)$ bits (Theorem 11), and agents with identifiers and $O(n\\log n)$ bits of memory that know the number of safe nodes explore and terminate (Theorem 16). The algorithms combine a rotor-router with cautious walk. Preprint; read."
     },
     {
-      "ref": "Bhattacharya2025Perpetual",
-      "note": "Perpetual exploration with a Byzantine black hole: in each round the adversary decides whether the black hole destroys the agents on it and those entering it, so it may never be detected. Co-located synchronous agents with distinct identifiers and face-to-face communication, without knowledge of $n$, must visit infinitely often every node of one component of the graph without the black hole, or of the component of the home base. On paths and trees, 4 agents (any component) and 6 agents (component of the home base) are necessary and sufficient (Theorems 4 to 7 and 36, Corollary 37; the lower bounds hold even when $n$ is known). In arbitrary graphs, $2\\Delta-1$ agents are necessary when $\\Delta \\ge 4$ (Theorem 10) and $3\\Delta+3$ agents with $O(n\\Delta\\log n)$ bits each suffice for the component of the home base (Theorem 12). If the black hole destroys agents in every round, perpetual exploration needs $\\Delta+1$ agents (Theorem 66) and $\\Delta+2$ suffice (Remark 67). Read (arXiv v1)."
-    },
-    {
       "ref": "Bhattacharya2024Hole",
       "note": "Dynamic oriented $n \\times m$ tori ($3 \\le n \\le m$) in which every row ring and column ring is 1-interval connected; synchronous agents with identifiers that know $n$ and $m$, a whiteboard of $O(1)$ bits at each port. Co-located: $n+1$ agents cannot locate the black hole (Theorem 1), $n+c$ agents with $c \\ge 2$ need $\\Omega(m\\log n)$ rounds (Theorem 3), $n+3$ agents take $O(nm^{1.5})$ rounds and $n+4$ agents $O(nm)$ (Theorems 7, 8). Scattered: $n+2$ agents cannot (Theorem 4), $n+c$ agents with $c \\ge 3$ need $\\Omega(nm)$ rounds (Theorem 5), $n+6$ agents take $O(nm^{1.5})$ rounds and $n+7$ agents $O(nm)$ (Theorems 9, 10). Read (arXiv v1)."
     },
     {
       "ref": "Bhattacharya2024Black",
       "note": "Dynamic cactus graphs (every edge on at most one cycle) that stay connected, with whiteboards and co-located synchronous agents with identifiers. With at most one edge missing per round, 2 agents cannot locate the black hole, 3 agents need $\\Omega(n^{1.5})$ moves and rounds and use $O(n^2)$, and 4 agents need $\\Omega(n)$. With at most $c$ edges missing (their $k$), $c+1$ agents cannot, and $2c+3$ agents use $O(cn)$ rounds and $O(c^2n)$ moves (Theorems 9 to 11). Read (arXiv v1)."
-    },
-    {
-      "ref": "Goswami2025Perpetual",
-      "note": "Perpetual exploration of an oriented ring with a Byzantine black hole (it may let agents pass, destroy them, or erase what is written on it), by synchronous agents with identifiers that know $n$. Co-located: 3 agents are necessary and sufficient with pebbles or with whiteboards, and 5 suffice face-to-face; scattered: 4 agents with pebbles and 3 with whiteboards are necessary and sufficient (Table 1). Extended to trees and arbitrary graphs in [Bhattacharya2025Perpetual]. Read (arXiv v2)."
     },
     {
       "ref": "Dobrev2023Asynchronous",

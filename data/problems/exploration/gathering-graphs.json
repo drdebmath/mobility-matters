@@ -222,7 +222,20 @@
         "faults": "none"
       },
       "summary": "Labelled agents gather even without talking; with many agents gathering with detection takes $O(n^3)$ rounds.",
-      "lower_bounds": [],
+      "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "\\Omega(n^4/k^4)",
+          "ref": "Pattanayak2026Rendezvous",
+          "bottleneck": "exploration",
+          "preconditions": [
+            "Corollary 3.8: for $k \\ge 2$ and $n \\ge 6k$, $k$ two-sheet covers of $K_q$ ($q = \\lfloor n/(2k)\\rfloor$) joined into a ring through hidden edges; no two agents meet for $\\binom{q}{2}\\binom{q-1}{2}-1$ rounds",
+            "holds even with simultaneous start and known $n$, $k$ and all labels",
+            "for any algorithm that gathers every team of $k \\ge 2$ agents, Theorem 1.1 and Remark 3.7 give $\\Omega(n^4)$ rounds (on $k=2$)"
+          ],
+          "note": "Preprint."
+        }
+      ],
       "results": [
         {
           "ref": "Bouchard2023Chatter",
@@ -239,12 +252,23 @@
             "$n$ known"
           ],
           "note": "Gathering with detection."
+        },
+        {
+          "ref": "Pattanayak2026Rendezvous",
+          "role": "other",
+          "time": "O(n^4\\log n + n^2\\log\\lambda)",
+          "assumes": [
+            "agents at the same node can exchange states (reduction of [Kowalski2008Meet], Lemma 2.1)",
+            "without termination detection",
+            "backtracking: agents learn entry ports; memory unbounded; local computation free"
+          ],
+          "note": "Preprint. Remark 5.13: running Algorithm Windows (Theorem 1.3) and following the smallest label on meeting gathers any team of $k \\ge 2$ agents with arbitrary start delays and unknown $n$, where $\\lambda$ is the smallest label (their $b$ is $\\lfloor\\log\\lambda\\rfloor+1$ here)."
         }
       ],
       "optimality": {
         "time": {
-          "status": "unknown",
-          "note": "No lower bound recorded."
+          "status": "gap",
+          "note": "$O(n^4\\log n + n^2\\log\\lambda)$ for every team size without detection [Pattanayak2026Rendezvous] (preprint) and $O(n^3)$ for $k > n/2$ with detection and known $n$ [Molla2023Fast], versus $\\Omega(n^4/k^4)$ for a $k$-agent team and $\\Omega(n^4)$ for algorithms that also gather two agents [Pattanayak2026Rendezvous] (preprint)."
         },
         "team": {
           "status": "unknown",
@@ -252,7 +276,8 @@
         }
       },
       "open": [
-        "Gathering without communication when no bound on $n$ is known."
+        "Gathering without communication when no bound on $n$ is known.",
+        "How does the minimum gathering time depend on the team size $k$, between $\\Omega(n^4/k^4)$ and $O(n^4\\log n + n^2\\log\\lambda)$ (with $O(n^3)$ for $k > n/2$ and known $n$) [Pattanayak2026Rendezvous]?"
       ],
       "notes": "Two-agent gathering is rendezvous. Look–Compute–Move robots on graphs, starting with rings [Klasing2008Ring], are treated in the problem *Gathering by oblivious robots on graphs*.",
       "status": "verified"

@@ -3,6 +3,75 @@
 What changed in each version of the atlas, newest first. Versions are dated; the website
 footer and the book's title page show the current one.
 
+## 2026-12-03 — Constant-competitive online exploration, near-optimal rendezvous, gray holes
+
+### New problems
+
+- **Perpetual exploration with a gray hole** (exploration). Agents must visit the safe part of a
+  graph forever although one node may destroy the agents on it, let them pass, or erase what is
+  written there, so it may never be located (Goswami et al.; Bhattacharya et al.; a preprint by
+  Bhattacharya, Chand, Mandal and Pattanayak; 15 settings on rings, trees and arbitrary graphs,
+  with face-to-face meetings, pebbles or whiteboards, known or unknown $n$, and up to $f$
+  Byzantine agents). The three papers moved here from the further reading of black hole search.
+
+### New settings and results
+
+- **Exploration with lights: infinite grids.** The network axis gains the infinite triangular and
+  infinite hexagonal grids, and the goal axis an *eventual visit* goal (every node visited at
+  least once). Six settings: four robots never explore either grid, whatever their colours and
+  visibility; on the triangular grid five robots with three fixed colours and $\varphi = 1$
+  suffice (a preprint by Babický and Opler, improving Das and Sau's five robots with four
+  colours and $\varphi = 2$), and eight oblivious robots with $\varphi = 2$; on the hexagonal
+  grid five robots with three colours and $\varphi = 2$, nine oblivious robots with
+  $\varphi = 3$, and twelve robots with $\varphi = 1$, where an ambiguous rule is unavoidable.
+
+- **Online graph exploration.** A preprint by Baligács, Coester and Zbysiński gives a
+  deterministic constant-competitive algorithm for arbitrary weighted graphs, resolving the
+  open question of Kalyanasundaram and Pruhs (1994). The algorithm pairs Blocking with
+  scale-dependent clusters organised into cluster paths; the competitive ratio on general
+  graphs is now constant on both sides (at least 4 against $O(1)$), with the exact constant
+  open.
+  The problem page now puts the 2026 results of Baligács and coauthors in perspective: how
+  the bounds moved, what the new separation property adds to Blocking, the size of the
+  constant the proof gives (at most 72 576, against 4 below and 16 on planar graphs), and
+  which bounds are peer reviewed.
+- **Rendezvous, gathering, treasure hunt and exploration.** A preprint by Pattanayak narrows
+  the gap for deterministic synchronous rendezvous of two labelled agents in arbitrary
+  anonymous graphs from $\Omega(n^2)$ vs $\tilde O(n^5\log\lambda)$ to
+  $\Omega(n^4 + n^2\log\lambda/\log n)$ vs $O(n^4\log n + n^2\log\lambda)$ (using
+  entry-port feedback and exhaustive search; within $O(\log n)$ for even $n$ and $n$
+  divisible by 3). The same construction gives $\Omega(n^4)$ edge traversals for
+  asynchronous rendezvous, $\Omega(n^4/k^4)$ rounds (and $O(n^4\log n + n^2\log\lambda)$
+  without detection) for gathering $k$ labelled agents, and $\Omega(n^4)$ moves (against
+  $O(N^4\log N)$ with unbounded memory) for single-agent exploration and treasure hunt. The
+  ranked open problem on rendezvous is updated accordingly and keeps its rank.
+- **Asynchronous collective tree exploration.** In arXiv v2 of Cosson and Massoulié
+  (retitled *Asynchronous Collective Tree Exploration: Communication Meets Randomness*),
+  the distributed whiteboard move bound improves from $2n + O(k^2 2^k D)$ to
+  $2n + O(k 2^k D)$.
+
+### Site and book
+
+- In the ranked open problems (open-questions page, the ranking essay and the book), a
+  citation of a preprint carries the *preprint* tag, and a question that a preprint has
+  advanced states the original question and its peer-reviewed bounds first, then the
+  preprint result in a paragraph of its own (collective tree exploration, rendezvous).
+
+### References
+
+- **New further reading (read in full).**
+  - **Rendezvous.** Georgiou, Gravel, Kapusin and Mandic (ISAAC 2026): randomised symmetric
+    rendezvous on the integer line by oblivious self-distance strategies ($R_d = \Theta(d^2)$
+    for known $d$, exact $R_1 \approx 6.4671$, and $O(d^{2+\eta})$ for unknown $d$).
+- **Published versions.** Nine references upgraded to their published journal or conference
+  versions (from Crossref and DataCite; texts not compared against the preprints read):
+  Takahashi et al. (Theoretical Computer Science 1091, 2027), Kaur et al. (volume 1091,
+  2027), Bhattacharya, Italiano and Mandal (JGAA 29(2), 2025), Gupta et al. (Theoretical
+  Computer Science 1082, 2026; SAND 2024 brief), Alsaedi, Gudmundsson and van Renssen
+  (IJCGA 35, 2025), Bodlaender and van der Zanden (IPL 142, 2019), Arrighi et al. (IPEC
+  2023), Badri et al. (SSS 2024), and Amir, Rabinovich and Bruckstein (WAFR 2024 / SPAR,
+  2026). Checked arXiv v2 of Kim, Kong and Choi (results unchanged).
+
 ## 2026-11-24 — Open questions by category
 
 ### Site and book
