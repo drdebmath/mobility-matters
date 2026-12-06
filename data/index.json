@@ -205,7 +205,7 @@
     ],
     "title": "Mobility Matters: A Living Survey of Open Problems on Autonomous Agents, Robots and Particles",
     "year": 2026,
-    "version": "2026-12-03",
+    "version": "2026-12-06",
     "url": "https://debasishpattanayak.com/mobility-matters/",
     "pdf": "mobility-matters.pdf"
   },
@@ -466,5 +466,11 @@
       "embed": false,
       "about": "Algorithm Divide of Dobrev, Flocchini, Prencipe and Santoro: two co-located agents search an oriented ring for a black hole with cautious walks. This page has no compact embedded mode, so it is shown whole. Each case below fixes the ring size and the hole; the run is the simulator's, not a proof."
     }
-  }
+  },
+  "community": [
+    {
+      "name": "Moving and Computing (MAC)",
+      "url": "https://sbrinz.di.unipi.it/MAC/MovingAndComputing/index.html"
+    }
+  ]
 }

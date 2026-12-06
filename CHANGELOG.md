@@ -3,6 +3,18 @@
 What changed in each version of the atlas, newest first. Versions are dated; the website
 footer and the book's title page show the current one.
 
+## 2026-12-06 — Simulators on the home page
+
+### Site and book
+
+- **Watch the algorithms run.** The home page lists the five simulators with the problems that embed
+  them, and can start one case of each in the page. Problems with a simulator carry a ▶ in the model
+  trees; a link from the home page opens the problem at its simulator. The book's reading guide and
+  the plain landing page list the same simulators.
+- **Loading screen.** While the data loads, the page shows a progress bar with the number of files
+  fetched; pages that arrive already rendered show a thin bar at the top of the window.
+- The atlas links [Moving and Computing (MAC)](https://sbrinz.di.unipi.it/MAC/MovingAndComputing/index.html), the meeting of its research community.
+
 ## 2026-12-03 — Constant-competitive online exploration, near-optimal rendezvous, gray holes
 
 ### New problems

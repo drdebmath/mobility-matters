@@ -122,16 +122,28 @@
   const ROLE_LABEL = { introductory: 'introductory', best: 'current best', other: 'also', disputed: 'disputed proof' };
 
   /* ---------- data ---------- */
-  async function loadJSON(path) {
+  // Loading screen: the bar in the page shell (`.loader`, shown until the first render) and the thin bar at
+  // the top of the window (`#loadbar`, also on prerendered pages) follow the files fetched so far.
+  const loading = { started: 0, done: 0 };
+  function loadProgress(finished) {
+    try {
+      const bar = document.getElementById('loadbar'); if (!bar || !bar.style) return;
+      const frac = finished ? 1 : loading.started ? loading.done / Math.max(loading.started, 12) : 0;
+      document.documentElement.style.setProperty('--load', (Math.max(.04, frac) * 100).toFixed(1) + '%');
+      const c = document.querySelector('[data-load-count]');
+      if (c && loading.started > 1) c.textContent = `${loading.done} of ${loading.started} files`;
+      if (finished) bar.classList.add('done');
+    } catch (e) {}
+  }
+  async function fetchCounted(path) {
+    loading.started++; loadProgress();
     const r = await fetch(path, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
-    return r.json();
+    loading.done++; loadProgress();
+    return r;
   }
-  async function loadText(path) {
-    const r = await fetch(path, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
-    return r.text();
-  }
+  const loadJSON = async path => (await fetchCounted(path)).json();
+  const loadText = async path => (await fetchCounted(path)).text();
 
   // every problem file lives in the folder of its family: data/problems/<family>/<id>.json
   function problemFolder(idx, pid) {
@@ -164,7 +176,7 @@
     const ft = document.getElementById('footer-text');
     const ver = (idx.citation || {}).version;
     if (ft) ft.innerHTML = `${esc(idx.title)}${ver ? ` · last updated <time datetime="${esc(ver)}">${esc(longDate(ver))}</time>` : ''}${idx.owner ? ' · maintained by ' + (idx.owner_url ? `<a href="${esc(idx.owner_url)}" rel="noopener">${esc(idx.owner)}</a>` : esc(idx.owner)) : ''}${idx.license ? ' · ' + (idx.license_url ? `<a href="${esc(idx.license_url)}" rel="noopener">${esc(idx.license)}</a>` : esc(idx.license)) : ''}
-      <div class="foot-links">${idx.repo ? `<a href="${esc(issueUrl('new-result.yml', {}))}" rel="noopener">Suggest a result</a> · <a href="${esc(issueUrl('error.yml', {}))}" rel="noopener">Report an error</a> · <a href="${esc(issueUrl('new-problem.yml', {}))}" rel="noopener">Suggest a problem</a> · ` : ''}<a href="about.html">About</a> · <a href="${L('acknowledgements')}">Acknowledgements</a>${changelogLink('Changelog') ? ` · ${changelogLink('Changelog')}` : ''}${idx.repo ? ` · <a href="${esc(idx.repo)}" rel="noopener">Source</a>` : ''}</div>`;
+      <div class="foot-links">${idx.repo ? `<a href="${esc(issueUrl('new-result.yml', {}))}" rel="noopener">Suggest a result</a> · <a href="${esc(issueUrl('error.yml', {}))}" rel="noopener">Report an error</a> · <a href="${esc(issueUrl('new-problem.yml', {}))}" rel="noopener">Suggest a problem</a> · ` : ''}<a href="about.html">About</a> · ${(idx.community || []).map(c => `<a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a> · `).join('')}<a href="${L('acknowledgements')}">Acknowledgements</a>${changelogLink('Changelog') ? ` · ${changelogLink('Changelog')}` : ''}${idx.repo ? ` · <a href="${esc(idx.repo)}" rel="noopener">Source</a>` : ''}</div>`;
     if (idx.repo) { const l = document.getElementById('repo-link'); l.href = idx.repo; l.hidden = false; }
   }
 
@@ -456,6 +468,9 @@
     const nVar = probsAll.reduce((n, p) => n + p.variants.length, 0);
     const nOpen = probsAll.reduce((n, p) => n + p.variants.reduce((k, v) => k + (v.open || []).length, 0), 0);
     const nRefs = Object.keys(state.refs).length;
+    const sims = simulatorSites();
+    const nSim = sims.reduce((n, g) => n + g.cases.length, 0);
+    const hasSim = new Set(sims.flatMap(g => g.cases.map(x => x.p.id)));
     const modelCard = (mid, i) => {
       const m = state.models[mid];
       const probs = probsAll.filter(p => p.model === mid);
@@ -465,7 +480,7 @@
       const famHtml = fams.map(({ f, ps }) => {
         const ids = inFam(ps);
         const roots = ps.filter(p => !parentOf(p) || !ids.has(parentOf(p).id));
-        const walk = (p, d) => [`<a class="plink${d ? ' derived' : ''}" href="${L('problem', p.id)}" title="${esc(p.summary.replace(/\$/g, ''))}">${esc(p.name)}</a>`]
+        const walk = (p, d) => [`<a class="plink${d ? ' derived' : ''}${hasSim.has(p.id) ? ' has-sim' : ''}" href="${L('problem', p.id)}" title="${esc(p.summary.replace(/\$/g, ''))}${hasSim.has(p.id) ? ' (with a simulator)' : ''}">${esc(p.name)}</a>`]
           .concat(derivedOf(p).filter(q => ids.has(q.id)).flatMap(q => walk(q, d + 1)));
         return `<div class="mfam"><h4>${esc(f.name)}</h4><div class="plinks">${roots.flatMap(r => walk(r, 0)).join('')}</div></div>`;
       }).join('');
@@ -490,14 +505,15 @@
           ${idx.subtitle ? `<p class="subtitle">${esc(idx.subtitle)}</p>` : ''}
           <p class="tagline">${esc(idx.tagline)}</p>
           ${idx.owner ? `<p class="maintainer">Maintained by ${idx.owner_url ? `<a href="${esc(idx.owner_url)}" rel="author">${esc(idx.owner)}</a>` : esc(idx.owner)}</p>` : ''}
-          <div class="hh-links"><a class="btn" href="${L('explore')}">Explore by assumptions</a><a class="btn" href="${L('open')}">Open questions</a><a class="btn ghost" href="${L('timeline')}">Timeline</a><a class="btn ghost" href="${L('references')}">References</a><a class="btn ghost" href="${esc((idx.citation || {}).pdf || 'mobility-matters.pdf')}">PDF</a></div>
+          <div class="hh-links"><a class="btn" href="${L('explore')}">Explore by assumptions</a><a class="btn" href="${L('open')}">Open questions</a>${nSim ? `<a class="btn ghost" href="${L()}" data-jump="simulators">Simulators</a>` : ''}<a class="btn ghost" href="${L('timeline')}">Timeline</a><a class="btn ghost" href="${L('references')}">References</a><a class="btn ghost" href="${esc((idx.citation || {}).pdf || 'mobility-matters.pdf')}">PDF</a></div>
+          ${communityLine()}
           ${(idx.citation || {}).version ? `<p class="updated"><span class="updated-tag">Last updated</span> <time datetime="${esc(idx.citation.version)}">${esc(longDate(idx.citation.version))}</time>${changelogLink('what changed') ? ` · ${changelogLink('what changed')}` : ''}</p>` : ''}
           ${aiNote('sub')}
         </div>
         <figure class="hh-fig">${HERO_FIG}<figcaption>A problem is a graph of settings. The root assumes nothing; each edge adds an assumption; the colour of a setting says how close its bounds are.</figcaption></figure>
       </section>
       <section class="hh-glance" aria-label="At a glance">
-        <div class="glance-nums"><div><b>${probsAll.length}</b><span>problems</span></div><div><b>${nVar}</b><span>settings</span></div><div><b>${nOpen}</b><span>open questions</span></div><div><b>${nRefs}</b><span>papers</span></div></div>
+        <div class="glance-nums"><div><b>${probsAll.length}</b><span>problems</span></div><div><b>${nVar}</b><span>settings</span></div><div><b>${nOpen}</b><span>open questions</span></div><div><b>${nRefs}</b><span>papers</span></div>${nSim ? `<div><b>${nSim}</b><span>simulations</span></div>` : ''}</div>
         <div class="glance-bar"><span class="eyebrow">How close the bounds are</span>
           ${statusBar(statusTally(probsAll), true)}
           <p class="small muted">One count per setting and measure: the best upper bound against the best lower bound.</p></div>
@@ -507,11 +523,78 @@
       </section>
       ${homeSwitch('logical')}
       <div class="mrows">${idx.models.map(modelCard).join('')}</div>
+      ${simulatorsHome(sims)}
       ${prio.length ? `<div class="section-title"><h2>Most consequential open questions</h2><a class="small" href="${L('open')}">All ${nPrio} ranked, and every open question →</a></div>
       <ol class="hprio">${prio.map((it, i) => `<li><a href="${L('open')}"><span class="num">${pad2(i + 1)}</span><span><b>${fmt(it.title)}</b><small>${(it.problems || []).map(id => state.problems[id]).filter(Boolean).map(q => esc(q.name)).join(' · ')}</small></span></a></li>`).join('')}</ol>` : ''}
       ${ovs.length ? `<div class="section-title"><h2>Perspectives</h2><span class="muted small">Essays that connect problems across models, in reading order</span></div>
       <div class="ovgrid">${ovs.map((o, i) => `<a class="ovitem" href="${L('overview', o.id)}"><span class="num">${pad2(i + 1)}</span><h4>${esc(o.title)}</h4><p>${fmt(o.summary)}</p></a>`).join('')}</div>` : ''}`;
   }
+
+  // The community the atlas belongs to (`index.community`: [{name, url, note}]), named under the maintainer.
+  const communityLine = () => (state.index.community || []).map(c => `<p class="community">Community: <a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a></p>`).join('');
+
+  // The simulators by site (entries of `index.simulators` that share a repository are pages of one site),
+  // each with the cases that problems embed: [{key, name, pages: [S], repo, cases: [{p, c, i}]}].
+  function simulatorSites() {
+    const idx = state.index, groups = new Map();
+    idx.problems.map(id => state.problems[id]).filter(Boolean).forEach(p => (p.simulator || []).forEach((c, i) => {
+      const S = simOf(c); if (!S.url) return;
+      const key = S.repo || S.url;
+      if (!groups.has(key)) groups.set(key, { key, repo: S.repo, pages: [], cases: [] });
+      const g = groups.get(key);
+      if (!g.pages.some(x => x.url === S.url)) g.pages.push(S);
+      g.cases.push({ p, c, i });
+    }));
+    const mi = g => Math.min(...g.cases.map(x => idx.models.indexOf(x.p.model)));
+    return [...groups.values()].sort((a, b) => mi(a) - mi(b) || b.cases.length - a.cases.length).map(g => Object.assign(g, { name: g.pages.length === 1 ? g.pages[0].name : (g.repo || '').replace(/\/+$/, '').split('/').pop().replace(/([a-z])([A-Z])/g, '$1 $2') }));
+  }
+  // Home: one card per simulator site, with the problems that run on it; "Run one here" loads a case below the cards.
+  function simulatorsHome(sims) {
+    if (!sims.length) return '';
+    const idx = state.index;
+    const nCases = sims.reduce((n, g) => n + g.cases.length, 0);
+    const nProbs = new Set(sims.flatMap(g => g.cases.map(x => x.p.id))).size;
+    const first = s => { const m = /^.*?[.!?](?=\s|$)/.exec(s || ''); return m ? m[0] : (s || ''); };
+    const card = g => {
+      const byProb = new Map(); g.cases.forEach(x => { if (!byProb.has(x.p.id)) byProb.set(x.p.id, []); byProb.get(x.p.id).push(x); });
+      const mids = [...new Set(g.cases.map(x => x.p.model))];
+      const run = g.cases.find(x => simOf(x.c).embed !== false);
+      return `<article class="simcard m${idx.models.indexOf(mids[0]) % 4}">
+        <header><span class="simcard-icons" aria-hidden="true">${mids.map(m => MODEL_ICON[m] ? `<span class="micon m${idx.models.indexOf(m) % 4}">${MODEL_ICON[m]}</span>` : '').join('')}</span>
+          <div><span class="eyebrow">${mids.map(m => esc((state.models[m] || {}).name || m)).join(' · ')}</span><h3>${esc(g.name)}</h3></div></header>
+        <p class="simcard-about">${g.pages.length === 1 ? mdInline(first(g.pages[0].about)) : `${g.pages.length} pages: ${g.pages.map(S => `<a href="${esc(S.url)}" rel="noopener">${esc(S.name)}</a>`).join(', ')}.`}</p>
+        <div class="plinks">${[...byProb.values()].map(xs => `<a class="plink has-sim" href="${L('problem', xs[0].p.id)}" data-goto="simulator" title="${esc(xs.map(x => x.c.title).join('; '))}">${esc(xs[0].p.name)}${xs.length > 1 ? ` <span class="muted">${xs.length}</span>` : ''}</a>`).join('')}</div>
+        <footer>${run ? `<button type="button" class="simrun" data-home-sim="${esc(run.p.id)}:${run.i}">▶ Run one here</button>` : ''}${g.pages.length === 1 ? `<a class="small" href="${esc(g.pages[0].url)}" rel="noopener">Open ↗</a>` : ''}${g.repo ? `<a class="small" href="${esc(g.repo)}" rel="noopener">Source</a>` : ''}</footer>
+      </article>`;
+    };
+    return `<section class="home-sims" id="sec-simulators">
+      <div class="section-title"><h2>Watch the algorithms run</h2><span class="muted small">${nCases} cases on ${nProbs} problems, in the browser</span></div>
+      <p class="hs-intro">Problems marked <span class="plink has-sim demo">like this</span> embed a simulator on their page: an algorithm of the literature started from a fixed instance. A run illustrates the algorithm; it is never evidence for a bound.</p>
+      <div class="simgrid">${sims.map(card).join('')}</div>
+      <div class="simstage" id="home-simstage" hidden></div>
+    </section>`;
+  }
+  if (document.addEventListener) document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-home-sim]');
+    if (b) {
+      const [pid, i] = b.dataset.homeSim.split(':'), p = state.problems[pid], c = p && (p.simulator || [])[+i], stage = document.getElementById('home-simstage');
+      if (!c || !stage) return;
+      const S = simOf(c);
+      stage.innerHTML = `<p><b>${esc(S.name || 'Simulator')}: ${fmt(c.title)}.</b> ${mdInline(c.note || '')} <a class="small" href="${L('problem', p.id)}" data-goto="simulator">All cases of ${esc(p.name)} →</a> <button type="button" class="simclose small" data-home-sim-close>Close</button></p>
+        <iframe class="simframe" title="${esc(S.name || 'Simulator')}: ${esc(c.title)}" src="${esc(simSrc(c, true))}"></iframe>`;
+      stage.hidden = false;
+      document.querySelectorAll('[data-home-sim]').forEach(x => x.classList.toggle('on', x === b));
+      stage.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-home-sim-close]')) {
+      const stage = document.getElementById('home-simstage'); if (stage) { stage.innerHTML = ''; stage.hidden = true; }
+      document.querySelectorAll('[data-home-sim].on').forEach(x => x.classList.remove('on'));
+      return;
+    }
+    // a link that should land on a section of the page it opens (the simulator of a problem)
+    const g = e.target.closest && e.target.closest('a[data-goto]'); if (g) state.goto = g.dataset.goto;
+  });
 
   // Home page drawings: a problem as a graph of settings, and one glyph per model.
   const HERO_FIG = (() => {
@@ -1739,6 +1822,7 @@
       if (el && window.innerWidth > 900) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70));
       else window.scrollTo(0, 0);
     } else window.scrollTo(0, 0);
+    if (state.goto) { const el = document.getElementById('sec-' + state.goto); state.goto = null; if (el) el.scrollIntoView({ block: 'start' }); }
     const t = state.index && state.index.title ? state.index.title : 'Catalogue';
     const h1 = app.querySelector('h1');
     document.title = h1 && parts.length ? `${h1.textContent} · ${t}` : t;
@@ -1800,8 +1884,8 @@
       links.forEach(a => a.classList.toggle('on', a === cur));
     });
   }, { passive: true });
-  loadAll().then(render).catch(e => {
-    console.error(e);
+  loadAll().then(() => { loadProgress(true); return render(); }).catch(e => {
+    console.error(e); loadProgress(true);
     app.innerHTML = `<div class="error"><b>Could not load the catalogue data.</b><br>${esc(e.message)}<br><br>Serve the folder over HTTP, e.g. <code>python3 -m http.server 8765</code>, then open <code>http://localhost:8765</code>.</div>`;
   });
 })();

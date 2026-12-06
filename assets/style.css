@@ -1047,3 +1047,44 @@ details.statement + .panel, details.statement + section { border-top: 0; padding
 
 .home-hero .maintainer { font-family: var(--sans); font-size: .92rem; color: var(--muted); margin: -.6rem 0 1.4rem; }
 .home-hero .maintainer a { color: var(--fg); font-weight: 500; }
+
+/* ---------- home: simulators and community ---------- */
+.home-hero .community { font-family: var(--sans); font-size: .84rem; color: var(--muted); max-width: 52ch; margin: -.2rem 0 1rem; line-height: 1.45; }
+.hh-glance .glance-nums { grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr)); }
+.plink.has-sim::after { content: "▶"; font-size: .58em; margin-left: .4em; vertical-align: .12em; color: var(--mc, var(--accent)); }
+.plink.demo { cursor: default; }
+.home-sims { margin: 0 0 2.8rem; }
+.hs-intro { max-width: var(--measure); margin: .2rem 0 1rem; color: var(--muted); font-size: .95rem; }
+.simgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.simcard { --mc: var(--accent); display: flex; flex-direction: column; gap: .7rem; padding: 1.1rem 1.2rem 1rem; background: var(--bg-elev); border: 1px solid var(--line); border-top: 3px solid var(--mc); border-radius: var(--radius); min-width: 0; }
+.simcard.m0, .simcard .micon.m0 { --mc: var(--m0); } .simcard.m1, .simcard .micon.m1 { --mc: var(--m1); }
+.simcard.m2, .simcard .micon.m2 { --mc: var(--m2); } .simcard.m3, .simcard .micon.m3 { --mc: var(--m3); }
+.simcard header { display: flex; align-items: center; gap: .7rem; }
+.simcard-icons { display: flex; flex: none; gap: .2rem; }
+.simcard .micon { width: 2.2rem; height: 2.2rem; color: var(--mc); }
+.simcard .eyebrow { display: block; margin: 0 0 .1rem; }
+.simcard h3 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
+.simcard-about { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.simcard footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-top: auto; padding-top: .3rem; font-family: var(--sans); }
+.simrun { font: inherit; font-family: var(--sans); font-size: .84rem; padding: .32rem .8rem; border-radius: 6px; border: 1px solid var(--mc); background: transparent; color: var(--mc); cursor: pointer; }
+.simrun:hover, .simrun.on { background: var(--mc); color: var(--bg); }
+.simstage { margin-top: 1rem; padding: 1rem 1.2rem 1.2rem; background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); }
+.simstage p { max-width: var(--measure); margin: 0 0 .7rem; }
+.simclose { font: inherit; font-family: var(--sans); font-size: .8rem; padding: .1rem .5rem; margin-left: .4rem; border-radius: 4px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; }
+
+/* ---------- loading screen ---------- */
+.loadbar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100; pointer-events: none; transition: opacity .4s .2s; }
+.loadbar i { display: block; height: 100%; width: var(--load, 4%); background: var(--accent); transition: width .25s ease-out; }
+.loadbar.done { opacity: 0; }
+.loader { display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: 18vh 0 22vh; text-align: center; }
+.loader svg { width: 120px; height: 84px; }
+.loader svg path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.loader svg circle { fill: var(--accent); animation: loader-pulse 1.5s ease-in-out infinite; }
+.loader svg circle:nth-of-type(2), .loader svg circle:nth-of-type(3), .loader svg circle:nth-of-type(4) { animation-delay: .25s; }
+.loader svg circle:nth-of-type(5), .loader svg circle:nth-of-type(6) { animation-delay: .5s; }
+@keyframes loader-pulse { 0%, 100% { opacity: .22; } 40% { opacity: 1; } }
+.loader-title { font-family: var(--serif); font-size: 1.35rem; margin: .4rem 0 0; }
+.loader-bar { width: min(18rem, 70vw); height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.loader-bar i { display: block; height: 100%; width: var(--load, 4%); background: var(--accent); border-radius: 2px; transition: width .25s ease-out; }
+.loader-count { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin: 0; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .loader svg circle { animation: none; opacity: .7; } .loadbar i, .loader-bar i { transition: none; } }

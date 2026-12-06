@@ -66,6 +66,8 @@ def main():
                 if p and p["model"] == mid:
                     s.append(f"- [{p['name']}]({site}problem/{pid}/): {one_line(p.get('summary'))} ({len(p['variants'])} settings; family: {f['name']})")
         s.append("")
+    if idx.get("community"):
+        s += ["## Community", ""] + [f"- [{c['name']}]({c['url']})" for c in idx["community"]] + [""]
     (out / "llms.txt").write_text("\n".join(s), encoding="utf-8")
 
     # ---- llms-full.txt

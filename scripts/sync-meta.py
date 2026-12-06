@@ -59,6 +59,32 @@ def bibtex(idx):
     return "@misc{" + key + ",\n" + ",\n".join(f"  {k} = {{{v}}}" for k, v in fields) + "\n}"
 
 
+def simulators_html(idx, probs):
+    """The simulators and the problems whose pages embed a case of each."""
+    sims, default = idx.get("simulators") or {}, idx.get("simulator") or {}
+    used = {}
+    for p in probs.values():
+        for c in p.get("simulator", []):
+            S = sims.get(c.get("simulator")) or default
+            if S.get("url"):
+                used.setdefault(S["url"], (S, []))[1].append(p)
+    if not used:
+        return ""
+    rows = []
+    for S, ps in used.values():
+        seen = list({p["id"]: p for p in ps}.values())
+        links = ", ".join(f'<a href="problem/{E(p["id"])}/">{E(p["name"])}</a>' for p in seen)
+        rows.append(f'<li><a href="{E(S["url"])}">{E(S["name"])}</a> (<a href="{E(S.get("repo", ""))}">source</a>): {links}</li>')
+    return "<h2>Simulators</h2><p>These problems embed a simulator on their page. A run illustrates an algorithm; it is never evidence for a bound.</p><ul>" + "".join(rows) + "</ul>"
+
+
+def community_html(idx):
+    cs = idx.get("community") or []
+    if not cs:
+        return ""
+    return "<h2>Community</h2>" + "".join(f'<p><a href="{E(c["url"])}">{E(c["name"])}</a></p>' for c in cs)
+
+
 def about(idx):
     c = idx["citation"]
     url = c["url"].rstrip("/") + "/"
@@ -109,6 +135,8 @@ def about(idx):
   <p>{E(plain(idx.get("abstract", "")))}</p>
   <h2>Contents</h2>
   {"".join(sections)}
+  {simulators_html(idx, probs)}
+  {community_html(idx)}
   <h2>How to cite</h2>
   <p>{E(cite)}</p>
   <pre>{E(bibtex(idx))}</pre>

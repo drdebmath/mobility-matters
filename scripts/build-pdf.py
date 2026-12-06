@@ -945,6 +945,23 @@ def acknowledgements():
         out.append(r"\section*{How to contribute}" + "\n" + r"Corrections, new results and missing problems are welcome as GitHub issues at \url{%s/issues}; every submission is checked against the full text of the paper, and accepted contributions are acknowledged here." % repo)
     return "\n\n".join(out)
 
+def simulators_guide():
+    """The simulators and the problems that carry a case of each (the home page's simulator cards)."""
+    sims, default = IDX.get("simulators") or {}, IDX.get("simulator") or {}
+    used = {}
+    for p in PROBLEMS.values():
+        for c in p.get("simulator", []):
+            S = sims.get(c.get("simulator")) or default
+            if S.get("url"):
+                used.setdefault(S["url"], (S, {}))[1][p["id"]] = p
+    if not used:
+        return []
+    url = lambda u: u.replace("%", r"\%").replace("#", r"\#")
+    n = sum(len(p.get("simulator", [])) for p in PROBLEMS.values())
+    items = "\n".join(r"\item \href{%s}{%s}: %s." % (url(S["url"]), inline(S["name"]), ", ".join(inline(p["name"]) for p in ps.values())) for S, ps in used.values())
+    return [r"\paragraph{Simulators.} On the website, %d cases on %d problems run in the page: an algorithm of the literature started from a fixed instance. Here each case is a link in the problem's section. A run illustrates the algorithm; it is never evidence for a bound." % (n, len({pid for _, ps in used.values() for pid in ps}))
+            + "\n" + r"\begin{itemize}\setlength\itemsep{0pt}" + "\n" + items + "\n" + r"\end{itemize}"]
+
 def reading_guide():
     all_v = [(p, v) for p in PROBLEMS.values() for v in p["variants"]]
     count = lambda st: sum(1 for p, v in all_v for m in p["measures"] if status_of(v, m["id"]) == st)
@@ -961,6 +978,9 @@ def reading_guide():
            r"\paragraph{Citations.} A paper is cited by its journal version, else by its full conference version, else by a brief announcement or short paper, else by its preprint. The bibliography lists the other versions with their links, the year of first appearance (which dates the paper in the timeline) and, where it differs, the version that was read.",
            r"\paragraph{Order of the book.} Part~\ref{part:models} opens with the notation (Chapter~\ref{ch:notation}), then introduces the four models and their assumption axes: where each assumption comes from, why the community studies it, and its formal definition. Part~\ref{part:perspectives} reads across problems and models. The remaining parts give the problems, one part per model and one chapter per family, each problem with its statement, assumption tree and every catalogued setting. The appendices collect the open questions, starting with the most consequential, an alphabetical index of every assumption with its definition, the timeline and the bibliography.",
            r"\paragraph{Two orders.} The parts arrange problems logically, by model and family; Appendix~\ref{app:timeline} lists the same material chronologically."]
+    out += simulators_guide()
+    for c in IDX.get("community") or []:
+        out.append(r"\paragraph{Community.} \href{%s}{%s}." % (c["url"].replace("%", r"\%").replace("#", r"\#"), inline(c["name"])))
     return "\n\n".join(out)
 
 def open_questions_appendix():

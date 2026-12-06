@@ -25,6 +25,12 @@ best result, how far apart they are, and what is still open. It currently covers
   simple algorithm with its analysis, and the main impossibility, for newcomers.
 - **Perspectives.** Essays that connect problems across models.
 - **Explore and search.** Pick a model and assumptions to see what is known there.
+- **Simulators.** Many problem pages embed a run of an algorithm from the literature
+  ([LCMmodel](https://github.com/drdebmath/LCMmodel), [CCMModel](https://github.com/drdebmath/CCMModel),
+  [MobileAutomata](https://github.com/drdebmath/MobileAutomata), [SILBOT](https://github.com/drdebmath/SILBOT),
+  [BlackHoleSearch](https://github.com/drdebmath/BlackHoleSearch)); the home page lists them.
+
+**Community:** [Moving and Computing (MAC)](https://sbrinz.di.unipi.it/MAC/MovingAndComputing/index.html)
 
 ## Contributing
 

@@ -465,6 +465,20 @@ says which rule runs and under which scheduler and visibility, with a citation o
 the rule is that paper's. A run is an illustration, never evidence for a bound. Check a new
 case in a real browser (headless browsers do not start the simulator's worker).
 
+**On the home page.** `simulatorSites()` in `assets/app.js` groups the entries of `index.simulators`
+by `repo` (entries that share a repository are pages of one site) and the home page shows one card per
+site under *Watch the algorithms run*: the models and problems that use it, and *Run one here*, which
+loads the site's first embeddable case below the cards. Problems with a case carry a ▶ in the model
+trees, and a link with `data-goto="simulator"` opens a problem page at its simulator. `about.html`
+and the book's reading guide list the same simulators and problems.
+
+## Community
+
+`data/index.json` carries `community: [{name, url}]`: the research community the atlas belongs to
+(Moving and Computing, MAC; by the owner's word all four models are its subject). It is shown as a
+plain link under the maintainer on the home page, in the footer, in `about.html`, `llms.txt`, the
+README and the book's reading guide.
+
 ## Further reading
 
 A problem may list `further: [{ref, note}]`: papers found on the problem that are not
