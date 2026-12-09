@@ -1,0 +1,356 @@
+{
+  "id": "black-hole-search-amoebots",
+  "model": "programmable-matter",
+  "name": "Black hole search by particles",
+  "origin": {
+    "ref": "DiLuna2026Proximity",
+    "year": 2026,
+    "note": "Di Luna, Navarra and Piselli pose black hole search for programmable matter and state that, to the best of their knowledge, theirs is the first work on it [DiLuna2026Proximity] (a preprint). Black hole search itself was introduced for agents on graphs by Dobrev, Flocchini, Prencipe and Santoro [Dobrev2007Ring] [Dobrev2006Searching]."
+  },
+  "related": [
+    {
+      "problem": "black-hole-search",
+      "relation": "On graphs, agents with memory locate the black hole with whiteboards, tokens or synchrony. Particles are oblivious and silent: three particles with two colours cannot locate it exactly, and the task is relaxed to a candidate set of nodes [DiLuna2026Proximity]."
+    }
+  ],
+  "summary": "Particles in a convex area of the triangular lattice must find the black hole, a node that destroys every particle that moves onto it, exactly or up to a small candidate set, while at least one particle survives.",
+  "statement": "A convex **area** of the triangular lattice has $N$ nodes. One of them is the **black hole**: a particle that moves onto it is destroyed and leaves no trace. The area is enclosed by **boundary** nodes, which particles see and cannot occupy. $n$ **contracted** particles start inside the area in a connected **configuration**, all with the same **colour**; they know neither the area nor the position of the black hole. **Exact location**: from some time on, at least one particle survives, no particle moves or changes colour, and the surviving particles have identified the node that is the black hole. **Proximity**: the same, except that every surviving particle $p$ computes a **candidate set**, a smallest set of nodes that $p$ sees and that are neighbours of surviving particles, and the black hole belongs to the candidate set of every surviving particle. Measured: the number $n$ of particles, the number of colours, and the time in **rounds**.",
+  "primer": {
+    "intro": "Picture a dark room with one open trapdoor in the floor. A few scouts must find the trapdoor so that a later team can avoid it, and a scout that steps on it is gone without a sound. The floor is a piece of the **triangular lattice**: the graph whose **nodes** are the corners of a tiling of the plane by equal triangles; each node is joined by an edge to six others, its **neighbours**. The piece is a convex **area** with $N$ nodes, enclosed by **boundary** nodes that nobody can enter. A **particle** occupies one node. It moves in two actions: an **expansion** into an empty neighbour, after which it occupies both nodes, and a contraction into the new node; a particle on one node is **contracted**. A scheduler decides when each particle acts; one turn of a particle is an **activation**. The particles are **silent** (they send no messages) and **oblivious** (they keep no memory between activations): at each activation a particle sees the nodes up to two edges away and decides from that view alone. Each particle shows a **colour** that the others see and that it cannot see itself. All particles share **chirality**: they agree on which way is clockwise. One node of the area is the **black hole**; a particle that moves onto it is destroyed and leaves no trace. The **configuration** is the set of nodes the particles occupy. The basic version: three particles with two colours must stop, with at least one of them alive, and every survivor must name a **candidate set**, a few nodes next to the survivors, one of which is the black hole. Time is counted in **rounds**: a round is an interval in which every particle is activated at least once.",
+    "ideas": [
+      {
+        "kind": "algorithm",
+        "title": "A line of three sweeps the area row by row",
+        "variant": "proximity",
+        "ref": "DiLuna2026Proximity",
+        "idea": "Di Luna, Navarra and Piselli [DiLuna2026Proximity] use three particles and two colours, B (body) and H (head). A row is a straight line of nodes of the area.\n\n1. The particles form a short line. The particle at one end takes colour H and shows which way the line is going; the particle at the other end keeps colour B.\n2. The line advances along a row. Apart from special cases the middle particle starts each step, and a particle moves into an empty node only after the particle behind it has made an expansion towards it (a push), so the three stay together.\n3. When the head reaches the boundary, the line turns onto the next row: clockwise at one end of a row, counter-clockwise at the other. No particle remembers which turn is due. The middle particle shows it: it takes colour H when it sees the head turn clockwise and colour B when it sees the head turn counter-clockwise.\n4. The search ends when the head moves onto the black hole and is destroyed. The two particles left see that the head is gone and never move again. The black hole is one of at most five nodes next to them, and these nodes are their candidate set.",
+        "analysis": "The rows are swept one after the other, so every node of the area is entered unless the black hole is met first. In a triangular area the line may reach a corner and start a new sweep from there, at most three times; areas with four, five or six sides are easier. The authors count that a node is visited at most three times and that visiting a node takes at most 6 rounds, so the search takes at most $18N$ rounds. No algorithm can do better than about $N$ rounds, because the black hole may be the last node entered. Why a candidate set and not one node: the two survivors keep no memory, so they must read the answer from what they see. If they stand on a line away from the boundary, the black hole is one of the two nodes that continue their line. If one of them is next to the boundary there are three candidates, and if both are, five.",
+        "why_it_matters": "A colour that the others see replaces both memory and messages. Three particles and two colours are enough, and neither number can be lowered: two particles with two colours fail, and so do three particles with one colour (Corollary 2 of [DiLuna2026Proximity])."
+      },
+      {
+        "kind": "impossibility",
+        "title": "Two particles cannot say where the other one was lost",
+        "variant": "exact",
+        "ref": "DiLuna2026Proximity",
+        "idea": "Let two particles search, with as many colours as they like. To find the black hole, one of them must move onto it. The survivor is then alone: it is oblivious, it cannot see its own colour, and it sees no other particle, so its view holds no trace of what happened. The only way out would be a rule under which a particle enters a node that was never visited always in the same fixed direction, so that the survivor could tell where its partner went. Under such a rule a row can only be swept from one side, and the way back must lead over nodes already known to be safe. Two particles that start in the middle of the area sweep part of a row and then have no safe way back.",
+        "analysis": "So two particles cannot locate the black hole exactly, whatever the number of colours, even if they agree on all six directions of the triangular lattice (Theorem 1 of [DiLuna2026Proximity]). With three particles two survive and can show each other a colour. Still, three particles with two colours cannot locate the black hole exactly (Theorem 4): to end with one known node they would have to advance in one fixed formation, and a fixed formation that bounces off the boundary of a large triangular area ends in a loop that never visits the nodes near the centre. The paper gives these proofs as sketches.",
+        "why_it_matters": "It explains why the task is relaxed: with three particles and two colours the exact node cannot be named, and a candidate set of at most five nodes can."
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "particle",
+      "definition": "an anonymous computing unit of constant size that occupies one node of the triangular lattice, or one node and the edge towards a neighbour while it moves",
+      "avoid": [
+        "robot",
+        "agent"
+      ]
+    },
+    {
+      "term": "triangular lattice",
+      "definition": "the infinite graph $G_\\Delta$ whose nodes are the corners of a tiling of the plane by equilateral triangles; every node has six neighbours",
+      "avoid": [
+        "grid"
+      ]
+    },
+    {
+      "term": "node",
+      "definition": "a point of the triangular lattice; it is empty, occupied by a particle, or a boundary node",
+      "avoid": [
+        "spot",
+        "vertex"
+      ]
+    },
+    {
+      "term": "neighbour",
+      "definition": "two nodes are neighbours when an edge of the triangular lattice joins them",
+      "avoid": [
+        "adjacent",
+        "touching"
+      ]
+    },
+    {
+      "term": "area",
+      "definition": "the nodes inside a convex polygon drawn on the triangular lattice; $N$ is their number",
+      "avoid": [
+        "region"
+      ]
+    },
+    {
+      "term": "boundary",
+      "definition": "the nodes that enclose the area; a particle sees them and cannot occupy them",
+      "avoid": [
+        "border",
+        "wall"
+      ]
+    },
+    {
+      "term": "black hole",
+      "definition": "the one node of the area that destroys every particle that moves onto it, without leaving a trace"
+    },
+    {
+      "term": "expansion",
+      "definition": "the action in which a contracted particle extends towards a neighbour; it is then committed to move there"
+    },
+    {
+      "term": "contracted",
+      "definition": "occupying a single node"
+    },
+    {
+      "term": "configuration",
+      "definition": "the set of nodes occupied by the particles, with their colours"
+    },
+    {
+      "term": "colour",
+      "definition": "the value of a particle's light, one of a constant number; the other particles in view see it and the particle itself does not",
+      "avoid": [
+        "color"
+      ]
+    },
+    {
+      "term": "candidate set",
+      "definition": "a smallest set of nodes that a surviving particle sees, all neighbours of surviving particles, that surely contains the black hole"
+    },
+    {
+      "term": "oblivious",
+      "definition": "keeping no state between activations: a particle decides from its current view only"
+    },
+    {
+      "term": "silent",
+      "definition": "sending no messages: a particle learns only what it sees"
+    },
+    {
+      "term": "activation",
+      "definition": "one turn of a particle, chosen by the scheduler: it looks, computes, and may change its colour and start or finish one move"
+    },
+    {
+      "term": "chirality",
+      "definition": "agreement of all particles on the clockwise direction"
+    },
+    {
+      "term": "round",
+      "definition": "an interval of time in which every particle is activated at least once (an asynchronous round)"
+    }
+  ],
+  "history": "Black hole search was posed for agents on graphs, where the black hole is found with whiteboards, tokens or synchrony [Dobrev2007Ring] [Dobrev2006Searching]. Di Luna, Navarra and Piselli move the question to programmable matter in SILBOT, the model of silent, oblivious particles of D'Angelo, D'Emidio, Das, Navarra and Prencipe [DAngelo2020Silent], used before for leader election, line formation, scattering and coating [Navarra2025Scattering] [Navarra2023Coating]. They add two things to SILBOT: chirality, and a light whose colour only the other particles see, as in the FCOM model of robots in the plane [Flocchini2016Constant]. With three particles and two colours exact location is impossible, so they define the proximity task and solve it with exactly these numbers in $\\Theta(N)$ rounds [DiLuna2026Proximity]. The paper is a preprint, and its impossibility proofs are sketches.",
+  "measures": [
+    {
+      "id": "particles",
+      "name": "Particles",
+      "description": "number $n$ of particles needed"
+    },
+    {
+      "id": "colours",
+      "name": "Colours",
+      "description": "number of colours of each light; one colour means no usable light"
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "description": "asynchronous rounds until the particles stop"
+    }
+  ],
+  "ignore_axes": [
+    "shape",
+    "connectivity"
+  ],
+  "axis_order": [
+    "goal",
+    "lights",
+    "memory",
+    "scheduler",
+    "communication",
+    "orientation",
+    "algorithm"
+  ],
+  "axes": [
+    {
+      "id": "goal",
+      "name": "Goal",
+      "values": [
+        {
+          "id": "exact",
+          "level": 0,
+          "label": "exact location",
+          "short": "exact",
+          "definition": "From some time on at least one particle is alive, no particle moves or changes colour, and the surviving particles have identified the one node that is the black hole."
+        },
+        {
+          "id": "proximity",
+          "level": 1,
+          "label": "proximity: a candidate set",
+          "short": "proximity",
+          "definition": "From some time on at least one particle is alive and no particle moves or changes colour. Let $S$ be the set of nodes at distance 1 from the surviving particles. Every surviving particle $p$ identifies a candidate set $S_p$, a size-minimal subset of $S$ within its 2-hop view, and the black hole belongs to every $S_p$ (Definition 2 of [DiLuna2026Proximity]). An algorithm for exact location solves it."
+        }
+      ],
+      "origin": "Exact location is the classical requirement of black hole search: at least one agent survives and knows where the black hole is [Dobrev2007Ring] [Dobrev2006Searching]. Di Luna, Navarra and Piselli introduce Proximity Black Hole Search after proving that three particles with two colours cannot locate the black hole exactly; they argue that the relaxed task is still useful, because a dangerous set of bounded size next to the survivors can be avoided by a later team [DiLuna2026Proximity]."
+    },
+    {
+      "id": "lights",
+      "name": "Lights",
+      "values": [
+        {
+          "id": "none",
+          "level": 0,
+          "label": "no light",
+          "short": "no light",
+          "definition": "Particles show no colour. A particle sees, for every node within two hops, only whether it is empty, occupied by a contracted or by an expanded particle, or a boundary node. Equivalent to a light with one colour."
+        },
+        {
+          "id": "external",
+          "level": 1,
+          "label": "a light the others see (FCOM)",
+          "short": "external light",
+          "definition": "Each particle has a light with a constant number of colours. The particles that have it within their 2-hop view see its colour; the particle itself does not, and it keeps no other state. A particle may change its colour and expand in the same activation, and no particle sees it between the two actions."
+        }
+      ],
+      "origin": "FCOM is the model of robots in the plane with a light that only the other robots see, introduced by Flocchini, Santoro, Viglietta and Yamashita [Flocchini2016Constant]. Di Luna, Navarra and Piselli adapt it to SILBOT, reading the light as the capability of programmable matter to change its physical colour: the particles stay silent, \"but still an implicit [communication] is given by the taken color (and movements)\" [DiLuna2026Proximity]."
+    }
+  ],
+  "variants": [
+    {
+      "id": "exact",
+      "title": "Exact location",
+      "assumptions": {
+        "goal": "exact",
+        "lights": "external",
+        "memory": "oblivious",
+        "scheduler": "weak",
+        "orientation": "chirality"
+      },
+      "summary": "Silent oblivious particles with chirality cannot locate the black hole exactly with two particles, or with three particles and at most two colours; no algorithm is known.",
+      "lower_bounds": [
+        {
+          "measure": "particles",
+          "bound": "3",
+          "ref": "DiLuna2026Proximity",
+          "bottleneck": "oblivious survivor",
+          "preconditions": [
+            "Theorem 1: two particles fail with any number of colours",
+            "holds even when the particles agree on all six directions",
+            "the lone survivor keeps no state, cannot see its own colour and sees no other particle",
+            "the proof is a sketch"
+          ]
+        },
+        {
+          "measure": "colours",
+          "bound": "3",
+          "ref": "DiLuna2026Proximity",
+          "bottleneck": "exploration in a fixed formation",
+          "preconditions": [
+            "Theorems 3 and 4: three particles with one colour, and three particles with two colours, fail",
+            "three particles with chirality; nothing is proved for four or more particles",
+            "Theorem 4 uses a triangular area so wide that the particles mostly see no boundary",
+            "the proofs are sketches"
+          ]
+        }
+      ],
+      "results": [],
+      "optimality": {
+        "particles": {
+          "status": "unknown",
+          "note": "At least three (Theorem 1). No algorithm is known for any number of particles."
+        },
+        "colours": {
+          "status": "unknown",
+          "note": "At least three colours for three particles (Theorems 3 and 4). No algorithm is known for any number of colours."
+        },
+        "time": {
+          "status": "unknown",
+          "note": "No algorithm."
+        }
+      },
+      "open": [
+        "Which numbers of particles and colours, which visibility range or how much memory allow exact location of the black hole? [DiLuna2026Proximity] leave this open and ask for the gap between unavoidable ambiguity and exact location."
+      ],
+      "notes": "Checked against the full text of [DiLuna2026Proximity] (arXiv v1, a preprint). Model (Section II): SILBOT particles, contracted or expanded, with the commitment property (an expanded particle must complete its move), non-atomic operations under a fair adversarial scheduler, and a 2-hop view; added to SILBOT are chirality and the light. Theorem 1 also covers particles that share a full orientation. Theorem 2 and Corollary 1: three particles that start as a triangle of mutual neighbours with no boundary in view cannot even explore the area, whatever the number of colours. Theorems 1 to 4 are argued informally.",
+      "status": "verified"
+    },
+    {
+      "id": "proximity",
+      "title": "Proximity",
+      "standard": true,
+      "assumptions": {
+        "goal": "proximity",
+        "lights": "external",
+        "memory": "oblivious",
+        "scheduler": "weak",
+        "orientation": "chirality"
+      },
+      "summary": "Three particles with two colours confine the black hole to at most five nodes in $\\Theta(N)$ rounds; two particles with two colours, or three with one colour, cannot.",
+      "lower_bounds": [
+        {
+          "measure": "particles",
+          "bound": "3",
+          "ref": "DiLuna2026Proximity",
+          "bottleneck": "exploration in a fixed formation",
+          "preconditions": [
+            "Corollary 2: two particles with two colours fail",
+            "stated for two colours only; two particles with more colours are not treated for this goal",
+            "chirality",
+            "follows from the exploration argument in the proof of Theorem 4, a sketch"
+          ]
+        },
+        {
+          "measure": "colours",
+          "bound": "2",
+          "ref": "DiLuna2026Proximity",
+          "bottleneck": "exploration in a fixed formation",
+          "preconditions": [
+            "Corollary 2: three particles with one colour fail",
+            "stated for three particles only",
+            "chirality",
+            "follows from the exploration argument in the proof of Theorem 4, a sketch"
+          ]
+        },
+        {
+          "measure": "time",
+          "bound": "\\Omega(N)",
+          "ref": "DiLuna2026Proximity",
+          "bottleneck": "exploration of the area",
+          "preconditions": [
+            "every node of the area must be visited before the black hole is surely met (proof of Theorem 5)"
+          ],
+          "note": "The paper states the bound in one sentence, for its own algorithm's setting."
+        }
+      ],
+      "results": [
+        {
+          "ref": "DiLuna2026Proximity",
+          "role": "best",
+          "particles": "3",
+          "colours": "2",
+          "time": "\\Theta(N)",
+          "assumes": [
+            "chirality",
+            "2-hop view",
+            "a convex area with room for three particles along each side",
+            "a connected initial configuration other than three mutual neighbours that see no boundary"
+          ],
+          "note": "Introductory and current best (Theorem 5, algorithm OPBHS): at most $18N$ rounds; the two survivors end with a candidate set of at most five nodes."
+        }
+      ],
+      "optimality": {
+        "particles": {
+          "status": "tight",
+          "note": "Three, with two colours: two particles with two colours fail (Corollary 2). Two particles with more colours are not treated."
+        },
+        "colours": {
+          "status": "tight",
+          "note": "Two, with three particles: three particles with one colour fail (Corollary 2). More particles with one colour are not treated."
+        },
+        "time": {
+          "status": "tight",
+          "note": "$\\Theta(N)$: at most $18N$ rounds, and every node must be visited."
+        }
+      },
+      "open": [
+        "Proximity black hole search in areas that are not convex [DiLuna2026Proximity].",
+        "Can two particles with three or more colours, or four or more particles with one colour, solve the proximity task? Corollary 2 of [DiLuna2026Proximity] excludes only two particles with two colours and three particles with one colour; the question is the atlas's, not the paper's."
+      ],
+      "notes": "Checked against the full text of [DiLuna2026Proximity] (arXiv v1, a preprint); Lemmas 1 to 6, on which Theorem 5 rests, were read in their statements only. The authors call the pair (3 particles, 2 colours) Pareto optimal: neither number can be lowered while the other is kept. The algorithm does not start from three mutual neighbours that see no boundary, which is unsolvable for any number of colours (Theorem 2, Corollary 1). The paper counts epochs and defines an epoch as the minimal interval in which every particle completes an activation; an upper bound in such epochs is also an upper bound in rounds as defined here. Its $n$ is the number $N$ of nodes of the area here, and its $k$ is the number $n$ of particles.",
+      "status": "verified"
+    }
+  ]
+}

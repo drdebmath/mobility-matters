@@ -669,6 +669,14 @@
         "where": [
           "hybrid-maintenance"
         ]
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of nodes of the area that the particles search",
+        "where": [
+          "black-hole-search-amoebots"
+        ],
+        "papers_write": "$n$ in the paper that poses the problem, whose $k$ is the number of particles"
       }
     ]
   }

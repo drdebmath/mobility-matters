@@ -58,6 +58,7 @@
     "segment-search",
     "partitioning-plane",
     "scattering-amoebots",
+    "black-hole-search-amoebots",
     "separation-amoebots",
     "alignment-amoebots",
     "bridging-amoebots",
@@ -168,7 +169,7 @@
     {
       "id": "programmable-matter",
       "name": "Self-organising particle systems",
-      "summary": "Leader election, shape formation, coating, scattering, stochastic tasks (compression, separation, alignment, bridging), energy distribution, hybrid and centralised reconfiguration.",
+      "summary": "Leader election, shape formation, coating, scattering, black hole search, stochastic tasks (compression, separation, alignment, bridging), energy distribution, hybrid and centralised reconfiguration.",
       "problems": [
         "leader-election-amoebots",
         "shape-formation-amoebots",
@@ -176,6 +177,7 @@
         "compression-amoebots",
         "convex-hull-amoebots",
         "scattering-amoebots",
+        "black-hole-search-amoebots",
         "separation-amoebots",
         "alignment-amoebots",
         "bridging-amoebots",
@@ -205,7 +207,7 @@
     ],
     "title": "Mobility Matters: A Living Survey of Open Problems on Autonomous Agents, Robots and Particles",
     "year": 2026,
-    "version": "2026-12-06",
+    "version": "2026-12-09",
     "url": "https://debasishpattanayak.com/mobility-matters/",
     "pdf": "mobility-matters.pdf"
   },

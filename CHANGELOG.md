@@ -3,6 +3,32 @@
 What changed in each version of the atlas, newest first. Versions are dated; the website
 footer and the book's title page show the current one.
 
+## 2026-12-09 — Black hole search by particles
+
+### New problems
+
+- **Black hole search by particles** (programmable matter). Particles in a convex area of the
+  triangular lattice must find a node that destroys every particle that moves onto it (Di Luna,
+  Navarra and Piselli, a preprint; two settings). Silent, oblivious particles with chirality
+  and a light that only the others see cannot locate the black hole exactly with two
+  particles, or with three particles and at most two colours. Three particles with two colours
+  confine it to at most five nodes in $\Theta(N)$ rounds, $N$ being the number of nodes of the
+  area, and neither two particles with two colours nor three particles with one colour can.
+
+### References
+
+- **New further reading (read in full).**
+  - **Rendezvous.** Du (a preprint): in symmetric rendezvous on the complete graph $K_n$, the
+    Anderson–Weber strategy is not asymptotically optimal; the least expected meeting day
+    $M_n$ satisfies $0.8115 \le \liminf M_n/n \le \limsup M_n/n \le 0.8285$, and
+    $3.5200 \le M_4 < 3.5622$ (computer-assisted bounds).
+  - **Centralised transformations.** Kostitsyna, Liedtke and Scheideler (Theoretical Computer
+    Science 1085, 2026): a distributed algorithm by which sliding squares with one leader form
+    a rhombus in $O(n^2)$ synchronous rounds.
+- **Published version.** Adamson, *Exploring Temporal Graphs with Frequent and Regular Edges*,
+  is now cited by its journal version (Information Processing Letters, 2026; from Crossref,
+  text not compared with the preprint read).
+
 ## 2026-12-06 — Simulators on the home page
 
 ### Site and book

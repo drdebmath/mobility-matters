@@ -7966,10 +7966,13 @@
       "Duncan Adamson"
     ],
     "title": "Exploring Temporal Graphs with Frequent and Regular Edges",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
-    "year": 2025,
+    "kind": "journal",
+    "venue": "Information Processing Letters, article 106680",
+    "year": 2026,
+    "first_year": 2025,
+    "doi": "10.1016/j.ipl.2026.106680",
     "arxiv": "2505.14046",
+    "read": "arXiv v1 (2025)",
     "versions": [
       {
         "kind": "preprint",
@@ -7984,7 +7987,7 @@
         "doi": "10.2139/ssrn.5783511"
       }
     ],
-    "note": "Preprint (arXiv v1, 20 May 2025), not peer reviewed; Crossref lists two SSRN preprints of the same title (September and November 2025, not read) and no published version (checked 27 October 2026). Found by the backfill search of 27 October 2026; full text read (arXiv v1)."
+    "note": "Preprint (arXiv v1, 20 May 2025), not peer reviewed; Crossref lists two SSRN preprints of the same title (September and November 2025, not read) (checked 27 October 2026). Found by the backfill search of 27 October 2026; full text read (arXiv v1). Journal version (Information Processing Letters, registered in Crossref on 3 December 2026, no volume assigned yet) found on 9 December 2026; journal text not seen."
   },
   "Adamson2025WordRepresentable": {
     "authors": [
@@ -14148,5 +14151,54 @@
     "arxiv": "2609.13632",
     "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol399-isaac2026/LIPIcs.ISAAC.2026.29/LIPIcs.ISAAC.2026.29.pdf",
     "note": "Metadata from DataCite; full text of the LIPIcs version read. Lists arXiv:2609.13632 as full version. Includes a generative AI declaration."
+  },
+  "DiLuna2026Proximity": {
+    "authors": [
+      "Giuseppe Antonio Di Luna",
+      "Alfredo Navarra",
+      "Francesco Piselli"
+    ],
+    "title": "Optimal Proximity Black Hole Search with Programmable Matter",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2611.12170",
+    "note": "Preprint (v1, 9 November 2026), not peer reviewed. Found by the weekly discovery run of 11 November 2026; full text read (model section, Theorems 1–5, Corollaries 1–2; Lemmas 1–6 in their statements)."
+  },
+  "Kostitsyna2026Rhombus": {
+    "authors": [
+      "Irina Kostitsyna",
+      "David Liedtke",
+      "Christian Scheideler"
+    ],
+    "title": "Distributed rhombus formation of sliding squares",
+    "kind": "journal",
+    "venue": "Theoretical Computer Science 1085:116196",
+    "year": 2026,
+    "first_year": 2025,
+    "doi": "10.1016/j.tcs.2026.116196",
+    "arxiv": "2508.09638",
+    "versions": [
+      {
+        "kind": "conference",
+        "venue": "SSS 2025 (invited paper), LNCS, pp. 325–342",
+        "year": 2025,
+        "doi": "10.1007/978-3-032-11127-2_26",
+        "title": "Invited Paper: Distributed Rhombus Formation of Sliding Squares"
+      }
+    ],
+    "read": "arXiv v2 (2025)",
+    "note": "Found by the weekly discovery run of 11 November 2026 (Crossref); added on 9 December 2026. The journal version was not seen; arXiv v2 (12 September 2025) read: model section, contributions, Theorem 13 and the sequential lower bound that follows it. Metadata of both versions from Crossref."
+  },
+  "Du2026Anderson": {
+    "authors": [
+      "Donglei Du"
+    ],
+    "title": "Anderson–Weber is not asymptotically optimal for symmetric rendezvous on complete graphs",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.11388",
+    "note": "Preprint (v1, 7 December 2026, math.OC), not peer reviewed. Found by the arXiv phrase sweep of 9 December 2026; full text read (Sections 1 to 14 and Appendix A). The numerical endpoints rest on certificates in a companion archive, which was not downloaded and not re-run."
   }
 }

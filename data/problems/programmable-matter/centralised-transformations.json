@@ -1372,6 +1372,10 @@
     {
       "ref": "Bassil2024ASAPs",
       "note": "Self-reconfiguration of porous modular structures with a centralised max-flow planner for module paths and asynchronous execution. Abstract read."
+    },
+    {
+      "ref": "Kostitsyna2026Rhombus",
+      "note": "A distributed algorithm for sliding squares with the unmodified move set: modules are finite automata that see and talk to adjacent modules only, share chirality and are activated in synchronous rounds; from any side-connected shape with one leader they form a rhombus around the leader in $O(n^2)$ rounds while side-connectivity is preserved in every round (Theorem 13 of arXiv v2), which is optimal for algorithms that fill the target one cell at a time. Two parallel variants are evaluated only by simulation. arXiv v2 read; the journal version was not seen."
     }
   ]
 }

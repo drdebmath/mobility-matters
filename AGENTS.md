@@ -628,8 +628,15 @@ Mac, so publisher pages open to the institute can be read, and it never commits)
    reviews the report and the patch and applies it (`patch -p1`).
 
 Candidates are marked as seen only after a successful agent run
-(`discover.py --record`). A launchd job in `scripts/launchd/` runs it every Monday
-at 09:00; `updates/` is git-ignored.
+(`discover.py --record`). `updates/` is git-ignored.
+
+**Schedule: every Wednesday.** The update is weekly and its day is Wednesday (the runs of
+11 and 18 November, 2 and 9 December 2026 were Wednesdays). When the owner says "do an
+update", it means this update, run interactively in this repository: `discover.py`, the open
+issues, the direct sweeps listed at the top of the last `updates/<date>/REPORT.md`, then
+steps 1 to 7 of `scripts/weekly-update.md`, with the changes left in the working tree for the
+owner to review and commit. The launchd job in `scripts/launchd/` is set to Wednesday 09:00
+for the unattended variant; it is not installed on the owner's Mac (checked 9 December 2026).
 
 ## Contributing, acknowledgements and releases
 
