@@ -235,7 +235,8 @@
       "assumptions": {
         "memory": "oblivious",
         "scheduler": "weak",
-        "orientation": "chirality"
+        "orientation": "chirality",
+        "connectivity": "may-disconnect"
       },
       "statement": "The target shape is a line.",
       "summary": "Silent oblivious particles cannot form a line if they share only chirality.",
