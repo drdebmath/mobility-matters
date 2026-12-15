@@ -481,8 +481,13 @@
       "id": "limited",
       "title": "Limited visibility",
       "assumptions": {
+        "visibility": "limited",
         "opacity": "transparent",
         "faults": "none",
+        "scheduler": "fsync",
+        "movement": "rigid",
+        "frames": "chirality",
+        "memory": "oblivious",
         "body": "point"
       },
       "summary": "With limited visibility, oblivious robots form a pattern under the usual symmetry condition if they start within diameter 1; the general case is open.",
@@ -512,7 +517,7 @@
       "open": [
         "Arbitrary pattern formation by oblivious robots with limited visibility from a general (connected) initial configuration [Hahn2024Large]."
       ],
-      "notes": "",
+      "notes": "The model is the one of [Hahn2024Large] (p. 2): \"We consider the fully-synchronous (Fsync) time model\"; robots are \"oblivious (have no memory)\"; each local coordinate system \"might be arbitrarily rotated and translated\" (no reflection, so the robots share handedness); robots \"have a limited viewing range\"; moves are rigid, since \"oblivious robots with non-rigid moves cannot always form P\" and the open question is stated \"(and rigid movements)\".",
       "status": "verified"
     },
     {
