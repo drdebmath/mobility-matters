@@ -48,6 +48,7 @@
     "compression-amoebots",
     "convex-hull-amoebots",
     "patrolling",
+    "symmetric-rendezvous-search",
     "decontamination",
     "oblivious-exploration",
     "exploration-luminous",
@@ -59,6 +60,7 @@
     "partitioning-plane",
     "scattering-amoebots",
     "black-hole-search-amoebots",
+    "consensus-amoebots",
     "separation-amoebots",
     "alignment-amoebots",
     "bridging-amoebots",
@@ -156,22 +158,24 @@
     {
       "id": "search-evacuation",
       "name": "Search, evacuation and patrolling",
-      "summary": "Find a target, or get every robot out through an exit, at an unknown point of a known continuous domain. Evacuation builds on linear search (the cow-path problem).",
+      "summary": "Find a target, or get every robot out through an exit, at an unknown point of a known continuous domain. Evacuation builds on linear search (the cow-path problem). Symmetric rendezvous search asks two identical robots to find each other.",
       "problems": [
         "linear-search",
         "moving-target-search",
         "evacuation",
         "chauffeuring",
         "segment-search",
-        "patrolling"
+        "patrolling",
+        "symmetric-rendezvous-search"
       ]
     },
     {
       "id": "programmable-matter",
       "name": "Self-organising particle systems",
-      "summary": "Leader election, shape formation, coating, scattering, black hole search, stochastic tasks (compression, separation, alignment, bridging), energy distribution, hybrid and centralised reconfiguration.",
+      "summary": "Leader election, consensus, shape formation, coating, scattering, black hole search, stochastic tasks (compression, separation, alignment, bridging), energy distribution, hybrid and centralised reconfiguration.",
       "problems": [
         "leader-election-amoebots",
+        "consensus-amoebots",
         "shape-formation-amoebots",
         "coating-amoebots",
         "compression-amoebots",
@@ -207,7 +211,7 @@
     ],
     "title": "Mobility Matters: A Living Survey of Open Problems on Autonomous Agents, Robots and Particles",
     "year": 2026,
-    "version": "2026-12-09",
+    "version": "2026-12-16",
     "url": "https://debasishpattanayak.com/mobility-matters/",
     "pdf": "mobility-matters.pdf"
   },

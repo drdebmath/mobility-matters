@@ -949,11 +949,11 @@
         }
       },
       "open": [
-        "Can $k \\le n$ agents disperse on an **unoriented** grid in $O(\\sqrt k)$ rounds with **local** communication? On oriented grids $O(\\sqrt k)$ rounds are reached with local communication [Kumar2026Grid] (preprint), and with global communication by [Kshemkalyani2020Grids] (as reported); asked in [Banerjee2025OrientedGridsFT], and for unoriented grids in [Kumar2026Grid].",
+        "Can $k \\le n$ agents disperse on an **unoriented** grid in $O(\\sqrt k)$ rounds with **local** communication? On oriented grids $O(\\sqrt k)$ rounds are reached with local communication [Kumar2026Grid], and with global communication by [Kshemkalyani2020Grids] (as reported); asked in [Banerjee2025OrientedGridsFT], and for unoriented grids in [Kumar2026Grid].",
         "A lower bound in terms of $k$ for $k = o(\\sqrt n)$ with $O(\\log n)$ memory on unoriented grids [Banerjee2024UnorientedGrids].",
         "Unoriented grids with no knowledge of $n$ and with faults, matching the fault-free bounds [Banerjee2024UnorientedGrids]."
       ],
-      "notes": "With global communication $O(\\sqrt k)$ rounds were known on grids, against $O(\\min(k,\\sqrt n))$ with local communication [Kshemkalyani2020Grids]. On oriented grids Kumar, Molla, Pattanayak and Pramanick reach $O(\\sqrt k)$ rounds with local communication [Kumar2026Grid] (preprint), so there global communication is no longer known to help; on unoriented grids the question is open. **Orientation of [Kshemkalyani2020Grids].** The arXiv version (1812.05352v3) says \"robots do not have access to a consistent compass to determine which direction to follow to reach boundary nodes\", and its port labels at different nodes are uncorrelated; the result is placed here on that text. Banerjee, Kumar and Molla [Banerjee2024UnorientedGrids] [Banerjee2025OrientedGridsFT] and Kumar et al. [Kumar2026Grid] describe the same setting as an oriented (\"planar\") grid. The WALCOM 2020 text was not checked. If it assumes an oriented grid, the result belongs to *Oriented grids*, where [Kumar2026Grid] supersedes it, and the best result here is $O(\\sqrt n)$ rounds with $O(\\log n)$ bits [Banerjee2024UnorientedGrids]. Rectangular $x\\times y$ grids with $x, y$ known: $O(\\min(k, \\max(x,y)))$ rounds with $\\Theta(\\log k)$ bits (arXiv version of [Kshemkalyani2020Grids]).",
+      "notes": "With global communication $O(\\sqrt k)$ rounds were known on grids, against $O(\\min(k,\\sqrt n))$ with local communication [Kshemkalyani2020Grids]. On oriented grids Kumar, Molla, Pattanayak and Pramanick reach $O(\\sqrt k)$ rounds with local communication [Kumar2026Grid], so there global communication is no longer known to help; on unoriented grids the question is open. **Orientation of [Kshemkalyani2020Grids].** The arXiv version (1812.05352v3) says \"robots do not have access to a consistent compass to determine which direction to follow to reach boundary nodes\", and its port labels at different nodes are uncorrelated; the result is placed here on that text. Banerjee, Kumar and Molla [Banerjee2024UnorientedGrids] [Banerjee2025OrientedGridsFT] and Kumar et al. [Kumar2026Grid] describe the same setting as an oriented (\"planar\") grid. The WALCOM 2020 text was not checked. If it assumes an oriented grid, the result belongs to *Oriented grids*, where [Kumar2026Grid] supersedes it, and the best result here is $O(\\sqrt n)$ rounds with $O(\\log n)$ bits [Banerjee2024UnorientedGrids]. Rectangular $x\\times y$ grids with $x, y$ known: $O(\\min(k, \\max(x,y)))$ rounds with $\\Theta(\\log k)$ bits (arXiv version of [Kshemkalyani2020Grids]).",
       "status": "verified"
     },
     {
@@ -1011,7 +1011,7 @@
       "optimality": {
         "time": {
           "status": "tight",
-          "note": "$\\Theta(\\sqrt k)$ for every $k \\le n$ [Kumar2026Grid] (preprint; proofs not independently checked, see notes). On unoriented grids a gap remains."
+          "note": "$\\Theta(\\sqrt k)$ for every $k \\le n$ [Kumar2026Grid] (proofs not independently checked, see notes). On unoriented grids a gap remains."
         },
         "memory": {
           "status": "tight",
@@ -1023,7 +1023,7 @@
         "$O(\\sqrt k)$ rounds on oriented grids with asynchronous agents, or on the oriented torus [Kumar2026Grid].",
         "Dispersion in $O(\\sqrt k)$ rounds on oriented grids with explicit termination: every agent knows when it may stop (see notes)."
       ],
-      "notes": "Kshemkalyani, Molla and Sharma left a gap between $O(\\min(k,\\sqrt n))$ rounds with local communication and $O(\\sqrt k)$ rounds with global communication [Kshemkalyani2020Grids]; Banerjee, Kumar and Molla asked again whether local communication suffices [Banerjee2025OrientedGridsFT]. Kumar, Molla, Pattanayak and Pramanick answer it on oriented grids: $O(\\sqrt k)$ rounds and $O(\\log k)$ bits [Kumar2026Grid] (arXiv preprint, v1, October 2026, not peer reviewed). Earlier grid algorithms gather the agents at the boundary or at a corner and spread from there; Spread–Reverse–Collect starts each sweep where its agents are and reflects it at the boundary, so no knowledge of $n$ is needed. [Kshemkalyani2020Grids] is placed on unoriented grids (see that setting for the dispute about its orientation); its algorithm carries over here, and so do the crash-tolerant $O(\\sqrt n)$ algorithms for oriented grids [Banerjee2024UnorientedGrids] [Banerjee2025OrientedGridsFT]. **Not independently checked.** The model, theorem statements and algorithm were read in full, but the proofs were not checked step by step, and three points need care. (1) Theorem 2 bounds the number of rounds in which each agent is active and concludes $T(k) = O(\\sqrt k)$; a settled agent can be recruited again by a later Collect, so the step from active rounds to total time needs an argument along the chain of recruiters, which is not written out. (2) The proof of Lemma 7 assumes that same-labelled settled agents stay in place during the next Spread, while Section 3.5 lets a Collect un-settle every settled agent of equal or lower label that it reaches. (3) Theorem 3 says every agent terminates, but the paper does not say how a settled agent, which may be recruited again, knows that it may stop, and on the infinite grid no whole-grid sweep happens; the result is read here as reaching a dispersed configuration that no agent leaves afterwards. The infinite-grid claim (Section 5) has no separate proof.",
+      "notes": "Kshemkalyani, Molla and Sharma left a gap between $O(\\min(k,\\sqrt n))$ rounds with local communication and $O(\\sqrt k)$ rounds with global communication [Kshemkalyani2020Grids]; Banerjee, Kumar and Molla asked again whether local communication suffices [Banerjee2025OrientedGridsFT]. Kumar, Molla, Pattanayak and Pramanick answer it on oriented grids: $O(\\sqrt k)$ rounds and $O(\\log k)$ bits [Kumar2026Grid] (ICDCN 2027; read in the arXiv version, v1, October 2026). Earlier grid algorithms gather the agents at the boundary or at a corner and spread from there; Spread–Reverse–Collect starts each sweep where its agents are and reflects it at the boundary, so no knowledge of $n$ is needed. [Kshemkalyani2020Grids] is placed on unoriented grids (see that setting for the dispute about its orientation); its algorithm carries over here, and so do the crash-tolerant $O(\\sqrt n)$ algorithms for oriented grids [Banerjee2024UnorientedGrids] [Banerjee2025OrientedGridsFT]. **Not independently checked.** The model, theorem statements and algorithm were read in full, but the proofs were not checked step by step, and three points need care. (1) Theorem 2 bounds the number of rounds in which each agent is active and concludes $T(k) = O(\\sqrt k)$; a settled agent can be recruited again by a later Collect, so the step from active rounds to total time needs an argument along the chain of recruiters, which is not written out. (2) The proof of Lemma 7 assumes that same-labelled settled agents stay in place during the next Spread, while Section 3.5 lets a Collect un-settle every settled agent of equal or lower label that it reaches. (3) Theorem 3 says every agent terminates, but the paper does not say how a settled agent, which may be recruited again, knows that it may stop, and on the infinite grid no whole-grid sweep happens; the result is read here as reaching a dispersed configuration that no agent leaves afterwards. The infinite-grid claim (Section 5) has no separate proof.",
       "status": "verified"
     },
     {
@@ -1743,7 +1743,7 @@
       "optimality": {
         "time": {
           "status": "gap",
-          "note": "$\\Theta(\\sqrt n)$ for $k = \\Omega(n)$; for $k = o(n)$, $O(\\sqrt n)$ versus $\\Omega(\\sqrt k)$, a factor $\\sqrt{n/k}$. Without faults $O(\\sqrt k)$ is known on oriented grids [Kumar2026Grid] (preprint)."
+          "note": "$\\Theta(\\sqrt n)$ for $k = \\Omega(n)$; for $k = o(n)$, $O(\\sqrt n)$ versus $\\Omega(\\sqrt k)$, a factor $\\sqrt{n/k}$. Without faults $O(\\sqrt k)$ is known on oriented grids [Kumar2026Grid]."
         },
         "memory": {
           "status": "tight",
@@ -1751,7 +1751,7 @@
         }
       },
       "open": [
-        "Crash-tolerant dispersion in $O(\\sqrt k)$ rounds on oriented grids for $k = o(n)$; the fault-free case is solved by [Kumar2026Grid] (preprint), which names fault tolerance as future work."
+        "Crash-tolerant dispersion in $O(\\sqrt k)$ rounds on oriented grids for $k = o(n)$; the fault-free case is solved by [Kumar2026Grid], which names fault tolerance as future work."
       ],
       "status": "verified"
     },

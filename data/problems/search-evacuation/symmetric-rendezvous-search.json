@@ -1,0 +1,382 @@
+{
+  "id": "symmetric-rendezvous-search",
+  "model": "search-in-geometric-domains",
+  "name": "Symmetric rendezvous search",
+  "origin": {
+    "ref": "Anderson1990Rendezvous",
+    "year": 1990,
+    "note": "Alpern proposed the problem in a talk in Vienna in 1976, as the telephone problem, as recalled by [Cembrano2026Faster] and [Weber2012Three]. Anderson and Weber gave the first analysis, on $n$ discrete locations, and proposed the strategy now named after them [Anderson1990Rendezvous] (not read here; cited as reported by [Cembrano2026Asymptotics] and [Du2026Anderson])."
+  },
+  "related": [
+    {
+      "problem": "rendezvous",
+      "relation": "Both ask two mobile entities to meet. *Rendezvous* is deterministic: agents in a graph break symmetry with labels or with the graph, and time is a worst case. Here the two robots are identical, must use the same randomised strategy, and time is an expectation; this line of work comes from operations research and the theory of search games [Alpern2003Theory]."
+    }
+  ],
+  "summary": "Two identical robots that share no labels and no sense of direction use the same randomised strategy to meet as soon as possible, on $n$ locations, on a line or on a circle; the least expected meeting time is known exactly only in a few small cases.",
+  "statement": "Two **robots** must meet. They are identical: both follow the same randomised **strategy** and draw their random choices independently. They share no labels, no orientation and no random source, cannot communicate, and observe only whether they have met. Unless the setting says otherwise, a strategy may use the robot's whole private history. **Locations**: there are $n$ locations, which each robot labels privately; the two labellings differ by a uniformly random permutation. At each step $t = 1, 2, \\dots$ each robot visits one location, and the robots meet when they visit the same location at the same step. **Line**: the robots start at distance $L$ on a line, know $L$, move at speed at most 1 and do not know on which side the other one is; they meet when their positions coincide. **Circle**: the robots start at independent uniformly random points of a circle of circumference $C$ with no marked point, have no common orientation and move at speed at most 1; a meeting includes a crossing. **Time** is the expected **meeting time**, minimised over strategies; the value is an infimum.",
+  "primer": {
+    "intro": "Two friends agreed to meet at the Mozart Café, and on arrival they learn that the city has $n$ cafés of that name; each day each of them can visit one. This is Alpern's picture, as recalled by [Dani2016Codes]. If one friend could promise to wait while the other searched, they would meet within $n$ days. Here the two are **robots** that cannot agree on roles in advance: they follow the same **strategy**, a rule that may flip coins, and each robot flips its own coins. A rule without coins fails: two identical robots in the same situation do the same thing, and with some probability they chase each other forever. The robots also share no names for the places: each gives the cafés its own private **labelling**, and the two labellings are unrelated. The quantity to minimise is the expected **meeting time**, the average time until both are at the same place at the same time. The same question is asked on a line, where the robots start a known distance $L$ apart but neither knows on which side the other is, and on a circle with no marked point and no agreed direction. Strategies may use **memory**: a robot remembers its own past moves and coin flips, and that it has not yet met the other.",
+    "ideas": [
+      {
+        "kind": "algorithm",
+        "title": "Wait or tour, and a better opening",
+        "variant": "locations",
+        "ref": "Cembrano2026Asymptotics",
+        "idea": "The strategy of Anderson and Weber [Anderson1990Rendezvous], as Cembrano, Fischer and Klimm describe it [Cembrano2026Asymptotics]:\n\n1. The location where a robot starts is its **home**.\n2. Time is divided into blocks of $n-1$ steps. In each block, independently of the other blocks, the robot stays at home for the whole block with probability $\\theta$, and otherwise visits the other $n-1$ locations in a uniformly random order (a **tour**).\n3. When one robot waits while the other tours, they meet within the block, as in the asymmetric strategy where one waits and one searches.\n\nCembrano, Fischer and Klimm change only the first two blocks. Each robot splits its other locations privately into a small set $A$, a fraction $\\delta$ of them, and the rest $B$. A robot that tours in the first block visits $B$ and then $A$; one that tours in the second block visits $A$ and then $B$. A robot that has chosen to wait in the first block and tour in the second instead, with probability $1/3$, moves its short tour of $A$ to the end of the first block and waits for the same time in the second (their Table 1). After the two blocks both robots continue as Anderson and Weber.",
+        "analysis": "With the best $\\theta \\approx 0.2475$, Anderson and Weber's strategy meets after $c\\,n + o(n)$ steps on average, with $c = \\bigl(e^{-1} + \\sqrt{(1-e^{-1})(3-e^{-1})}\\bigr)/2 \\approx 0.8289$; Lemma 2 of [Cembrano2026Asymptotics] proves this claim of Anderson and Weber also when $\\theta$ may depend on $n$. Against an opponent that waits and then tours, the changed opening finds the waiting opponent before the end of the first block; against an opponent that tours and then waits, it loses some meetings. At first order in $\\delta$ the gain exceeds the loss, so for small $\\delta$ the coefficient of $n$ falls below $c$ (Theorem 1). The paper gives no numerical value of the improvement.",
+        "why_it_matters": "Anderson and Weber conjectured that $c$ is the best possible coefficient. The authors state, without proof in this paper, that their strategy is asymptotically optimal among strategies that visit all locations whenever they move, so an improvement must leave that class, as this opening does. Du found an improvement independently, with a certified coefficient below $0.8285$ [Du2026Anderson]. Both are preprints."
+      },
+      {
+        "kind": "lower-bound",
+        "title": "One chance in $n$ per step",
+        "variant": "locations",
+        "ref": "Dani2016Codes",
+        "idea": "Fix any strategy for each robot. At each step each robot visits one location in its own labels. Because the two labellings differ by a uniformly random permutation, the two visited locations are the same one with probability exactly $1/n$, whatever the strategies. So the probability of having met by step $t$ is at most $t/n$. The expected meeting time is the sum over $t$ of the probability of not having met by step $t$, so it is at least $\\sum_{t \\ge 0} (1 - t/n)^+$, about $n/2$ [Dani2016Codes].",
+        "analysis": "This bound holds even when the robots use different strategies, and one robot waiting while the other tours attains it, so it says nothing about symmetry. Dani, Hayes, Moore and Russell count more carefully which pairs of labels two strategies have tested, and show that robots using the same strategy need at least $0.6389\\,n - o(n)$ steps on average. Du keeps more of this information, uses that the two private histories are independent samples of one law, and checks the resulting finite problem by computer, which gives at least $0.8115\\,n - o(n)$ [Du2026Anderson] (a preprint).",
+        "why_it_matters": "Symmetry costs a constant factor: roles assigned in advance give about $n/2$, while a common strategy needs between $0.8115\\,n$ and $0.8285\\,n$ for large $n$."
+      },
+      {
+        "kind": "algorithm",
+        "title": "A strategy of mean six on the line",
+        "variant": "line",
+        "ref": "Alpern2026Line",
+        "idea": "Put the robots at $0$ and $2$, so $L = 2$. Each robot repeats the four unit moves right, left, left, right, measured in its own orientation, and before each block of four moves it flips a fair coin, privately, to decide whether to mirror the block. In each of the four combinations of mirrorings the robots meet at time 1 or at time 3, each with probability $1/4$, or are back at their starting points after the four moves [Alpern2026Line].",
+        "analysis": "The mean $m$ satisfies $m = 1/4 + 3/4 + (4+m)/2$, so $m = 6$. The best strategies are much subtler. Han, Du, Vera and Zuluaga showed that robots may restrict themselves to unit-speed walks that turn only at integer times, and found $4.1520 < V < 4.2574$ for the optimal value $V$ at $L = 2$ [Han2008Improved] (as reported by [Alpern2026Line]). Alpern, Du, Han and Leone prove that every optimal strategy turns only at integer times (Theorem 2.2) and enclose $V$ between $4.2504196$ and $4.2506745$ with a computer-assisted proof (Theorem 1.2).",
+        "why_it_matters": "Han and coauthors conjectured $V = 17/4$ in 2008. The new lower bound $V > 4.25$ refutes it."
+      },
+      {
+        "kind": "algorithm",
+        "title": "Coin-half-tour is not optimal on the circle",
+        "variant": "circle",
+        "ref": "Du2026Circle",
+        "idea": "Coin-half-tour: each robot picks a direction by a fair coin, walks half the circle, and repeats with a fresh coin. Its expected meeting time is $3C/4$. Its optimality was conjectured by Alpern, as documented by Anderson and Weber in 1990 (according to [Du2026Circle]). Du compares strategies through one formula. On a circle of circumference 1, for fixed paths $f$ and $g$ of the two robots, each measured from the robot's start in its own orientation, the probability of no meeting by time $t$ is $1 - \\tfrac12 \\sum_{\\sigma = \\pm 1} \\min\\{1, \\operatorname{osc}_{[0,t]}(f + \\sigma g)\\}$, where $\\operatorname{osc}$ is the largest minus the smallest value of a path (Lemma 2.1). The random starting points and orientations are averaged out.",
+        "analysis": "Among strategies that repeat one fixed trajectory in fresh fair directions, coin-half-tour is the unique best (Theorem 3.2). Mixing in nearby trajectories helps: for $0 \\le \\varepsilon \\le 1/4$ there are strategies at total-variation distance $\\varepsilon$ from coin-half-tour with mean $C(3/4 - 5\\varepsilon^2/64)$ (Theorem 3.3), and a mixture of eight trajectories has mean $979C/1336 < 3C/4$ (Proposition 4.4). A renewal strategy on 8,615 trajectories reaches $0.723635\\,C$, and no strategy is below $0.657242\\,C$ (Theorem 1.1, computer-assisted).",
+        "why_it_matters": "Coin-half-tour is optimal in a zero-sum search game on the circle, where a searcher looks for a mobile hider, so the conjecture was natural. In the cooperative game with a common strategy it fails."
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "robot",
+      "definition": "one of the two identical searchers; it moves, remembers its own past if the setting allows, and detects only whether it has met the other robot",
+      "avoid": [
+        "agent"
+      ]
+    },
+    {
+      "term": "strategy",
+      "definition": "a probability law on the robot's moves, possibly depending on its own past moves and coin flips; both robots use the same law and draw from it independently"
+    },
+    {
+      "term": "labelling",
+      "definition": "a robot's private naming of the locations; the two labellings differ by a uniformly random permutation"
+    },
+    {
+      "term": "meeting time",
+      "definition": "the first time at which both robots are at the same place; on the circle a crossing counts"
+    },
+    {
+      "term": "home",
+      "definition": "the location where a robot starts, in strategies on discrete locations"
+    },
+    {
+      "term": "tour",
+      "definition": "a visit of all locations other than the home, one per step, in a uniformly random order"
+    },
+    {
+      "term": "memory",
+      "definition": "what a robot may use to choose its next move: its whole private history, or (oblivious self-distance strategies) only its position relative to its own start"
+    }
+  ],
+  "history": "Alpern proposed rendezvous search in 1976 [Cembrano2026Faster]. Anderson and Weber studied $n$ discrete locations and proposed their wait-or-tour strategy [Anderson1990Rendezvous]; it is optimal for two locations and, by Weber's semidefinite argument, for three [Weber2012Three]. Weber improved on it for four locations in an arXiv note of 2009, and Cembrano, Fischer and Klimm for every finite $n \\ge 4$ [Cembrano2026Faster]. Dani, Hayes, Moore and Russell proved that a common strategy needs at least $0.6389\\,n - o(n)$ expected steps, above the $n/2$ of assigned roles [Dani2016Codes]. On the line, Han, Du, Vera and Zuluaga reduced the problem to walks that turn at integer times and conjectured the value $17/4$ [Han2008Improved]. In December 2026 a group of preprints, most with computer-checked certificates, refuted three conjectures: the asymptotic optimality of Anderson and Weber's strategy [Du2026Anderson] [Cembrano2026Asymptotics], the value $17/4$ on the line [Alpern2026Line], and the optimality of coin-half-tour on the circle [Du2026Circle]. A peer-reviewed paper of the same year measures what memory is worth on the line [Georgiou2026Symmetric].",
+  "measures": [
+    {
+      "id": "time",
+      "name": "Expected meeting time",
+      "description": "expected time until the robots first meet, minimised over common strategies"
+    }
+  ],
+  "ignore_axes": [
+    "communication",
+    "faults",
+    "speeds",
+    "algorithm"
+  ],
+  "axis_order": [
+    "domain",
+    "memory"
+  ],
+  "axes": [
+    {
+      "id": "domain",
+      "name": "Domain",
+      "values": [
+        {
+          "id": "any",
+          "level": 0,
+          "label": "any domain",
+          "short": "any",
+          "definition": "No domain is fixed."
+        },
+        {
+          "id": "locations",
+          "level": 1,
+          "label": "$n$ discrete locations",
+          "short": "locations",
+          "definition": "$n$ locations, any of which a robot can visit at each step; the robots' labellings of the locations differ by a uniformly random permutation, and the robots start at different locations (or at independent uniform ones, which changes the expected meeting time by less than 1)."
+        },
+        {
+          "id": "line",
+          "level": 1,
+          "label": "line, known distance",
+          "short": "line",
+          "definition": "The real line; the robots start at a distance $L$ that both know, move at speed at most 1, and do not know on which side the other one is."
+        },
+        {
+          "id": "circle",
+          "level": 1,
+          "label": "circle",
+          "short": "circle",
+          "definition": "A circle of circumference $C$ with no marked point; the robots start at independent uniformly random points, have no common orientation and move at speed at most 1."
+        }
+      ],
+      "origin": "Discrete locations are the setting of Anderson and Weber [Anderson1990Rendezvous]. The line and the circle are among the continuous search spaces of Alpern's formulation, which describes the information the robots share by a group of symmetries of the space (as reported by [Du2026Circle] and [Alpern2026Line])."
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "values": [
+        {
+          "id": "oblivious",
+          "level": 0,
+          "label": "self-distance only",
+          "short": "oblivious",
+          "definition": "Time is discrete and moves are unit steps; a robot's next step depends only on its current position relative to its own start (distance and side), not on how it got there [Georgiou2026Symmetric]."
+        },
+        {
+          "id": "full",
+          "level": 1,
+          "label": "private memory",
+          "short": "memory",
+          "definition": "A robot may base each move on its whole private history: its own past moves and random choices, and the fact that it has not yet met the other robot."
+        }
+      ],
+      "origin": "The classical problem allows any private memory. Georgiou, Gravel, Kapusin and Mandic introduce oblivious self-distance strategies to measure what memory is worth [Georgiou2026Symmetric]."
+    }
+  ],
+  "variants": [
+    {
+      "id": "locations",
+      "title": "$n$ locations",
+      "standard": true,
+      "assumptions": {
+        "domain": "locations",
+        "memory": "full"
+      },
+      "summary": "For large $n$ the least expected meeting time lies between $0.8115\\,n$ and $0.8285\\,n$, below the $0.8289\\,n$ of Anderson and Weber's strategy; it is known exactly only for $n \\le 3$.",
+      "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "0.8115\\,n - o(n)",
+          "ref": "Du2026Anderson",
+          "bottleneck": "common strategy",
+          "preconditions": [
+            "every common strategy, with unbounded private memory",
+            "asymptotic: $\\liminf_n M_n/n \\ge 0.811543515639636$ (Theorem 1.1)",
+            "rests on a computer-checked finite certificate (Section 5), not re-run here",
+            "a preprint"
+          ]
+        },
+        {
+          "measure": "time",
+          "bound": "0.6389\\,n - o(n)",
+          "ref": "Dani2016Codes",
+          "bottleneck": "common strategy",
+          "preconditions": [
+            "every common strategy",
+            "follows from their bound on the probability of meeting within a fixed number of steps"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Anderson1990Rendezvous",
+          "role": "introductory",
+          "time": "0.8289\\,n + o(n)",
+          "note": "The wait-or-tour strategy with the best waiting probability; the coefficient $\\bigl(e^{-1}+\\sqrt{(1-e^{-1})(3-e^{-1})}\\bigr)/2 \\approx 0.82888$ is Anderson and Weber's claim, proved by [Cembrano2026Asymptotics] (Lemma 2). Optimal for $n = 2$ [Anderson1990Rendezvous] and for $n = 3$, where the value is $5/2$ [Weber2012Three]. Not read; as reported."
+        },
+        {
+          "ref": "Du2026Anderson",
+          "role": "best",
+          "time": "0.8285\\,n + o(n)",
+          "note": "Current best (Theorem 1.1): $\\limsup_n M_n/n \\le 0.828459808205238$, by a rational strategy with 32 private groups and three waiting locations. A simpler mixture of nine schedules built from tours of half the locations already gives $0.82877$ (Theorem 3.2). A preprint; computer-checked."
+        },
+        {
+          "ref": "Cembrano2026Asymptotics",
+          "role": "other",
+          "time": "< 0.8289\\,n",
+          "note": "Found independently of [Du2026Anderson]: a two-block opening that does not always tour all locations has a smaller coefficient than Anderson and Weber's strategy (Theorem 1); no numerical value is given. A preprint."
+        },
+        {
+          "ref": "Cembrano2026Faster",
+          "role": "other",
+          "time": "T_{AW} - \\Omega(n^{-8})",
+          "note": "For every finite $n \\ge 4$, a strategy that correlates consecutive tours beats Anderson and Weber's strategy with the same waiting probability $\\theta$, by an exact amount for $n = 4$ and by at least $483(1-\\theta)^6/(n-1)^8$ for $n \\ge 5$ (Theorem 1); $T_{AW}$ is the expected meeting time of Anderson and Weber's strategy. A preprint."
+        }
+      ],
+      "optimality": {
+        "time": {
+          "status": "gap",
+          "note": "Constant gap: $0.8115\\,n$ against $0.8285\\,n$ for large $n$, both from a preprint with computer-checked certificates. Exact values are known for $n = 2$ and $n = 3$ ($5/2$ [Weber2012Three]); for four locations $3.5200 \\le M_4 < 3.5622$ [Du2026Anderson]."
+        }
+      },
+      "open": [
+        "The exact asymptotic coefficient, and whether $M_n/n$ converges at all [Du2026Anderson].",
+        "The exact value for four locations [Du2026Anderson].",
+        "Does the least expected meeting time increase with $n$? Anderson and Weber conjectured so (as reported by [Cembrano2026Faster]); [Du2026Anderson] prove $M_{kn} - M_n \\ge 1/n - 1/(kn)$ for integers $n, k \\ge 2$ (Theorem 7.1) and leave consecutive sizes open."
+      ],
+      "notes": "Conventions differ by a vanishing amount: [Du2026Anderson] start the robots at independent uniform locations and write $M_n$, while [Cembrano2026Asymptotics] and [Weber2012Three] start them at different locations and write $R_n$; $M_n = 1 + (1 - 1/n)R_n$, so the coefficients of $n$ agree. Anderson and Weber's strategy is not optimal for any $n \\ge 4$ (Weber's arXiv note of 2009 for $n = 4$, [Cembrano2026Faster] for all finite $n \\ge 4$); its asymptotic optimality, which Anderson and Weber conjectured, is refuted by [Du2026Anderson] and [Cembrano2026Asymptotics], both preprints of December 2026. [Du2026Anderson] also prove that the strategy stays asymptotically optimal among strategies whose blocks of $n-1$ steps each wait or make a complete tour, even with correlations between blocks (Theorem 6.1). Checked against the full texts of [Du2026Anderson] and [Cembrano2026Asymptotics] (arXiv v1); [Weber2012Three], [Cembrano2026Faster] and [Dani2016Codes] were read in their arXiv versions at the level of the abstract, the introduction and the main statements; [Anderson1990Rendezvous] was not read. The computer-checked certificates were not re-run.",
+      "status": "verified"
+    },
+    {
+      "id": "line",
+      "title": "Line, known distance",
+      "assumptions": {
+        "domain": "line",
+        "memory": "full"
+      },
+      "summary": "At known distance $L$ the least expected meeting time is $V L/2$ with $4.2504196 < V < 4.2506745$, which refutes the conjecture $V = 17/4$.",
+      "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "4.2504196\\,L/2",
+          "ref": "Alpern2026Line",
+          "bottleneck": "common strategy",
+          "preconditions": [
+            "every common strategy with unbounded private memory and speed at most 1",
+            "known initial distance; no common orientation",
+            "computer-assisted (Theorem 1.2, proved as Theorem 9.1); certificates not re-run",
+            "a preprint (v3); its v1 gave a weaker interval that contained $17/4$"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Han2008Improved",
+          "role": "other",
+          "time": "4.2574\\,L/2",
+          "note": "Reduction to unit-speed walks that turn only at integer times, the lower bound $4.1520\\,L/2$, and the conjecture $V = 17/4$. Not read; as reported by [Alpern2026Line] and [Georgiou2026Symmetric]."
+        },
+        {
+          "ref": "Alpern2026Line",
+          "role": "best",
+          "time": "4.2506745\\,L/2",
+          "note": "Current best (Theorem 1.2): a renewal strategy that changes the continuation and probability of selected private histories, within $0.006\\%$ of the optimum. $V$ is attained and is the sum of an absolutely convergent series of rationals (Theorem 1.1). A preprint (v3)."
+        }
+      ],
+      "optimality": {
+        "time": {
+          "status": "gap",
+          "note": "Constant gap: $V$ is known to within $0.000255$ (computer-assisted)."
+        }
+      },
+      "open": [
+        "The exact value of $V$; the series of Theorem 1.1 of [Alpern2026Line] gives neither a closed form nor a way to test equality with either bound.",
+        "When the robots do not know $L$, the least expected meeting time is only known to lie between $4.152\\,L/2$ and $13.93\\,L/2$ (as reported by [Georgiou2026Symmetric]; the upper bound is due to Klimm and coauthors, not in the catalogue)."
+      ],
+      "notes": "At distance $L$ and speed at most $v$ the value is $VL/(2v)$; the papers normalise $L = 2$. Every optimal strategy moves at unit speed and turns only at integer times (Theorem 2.2 of [Alpern2026Line]). Checked against the full text of [Alpern2026Line] (arXiv v3, Sections 1 to 3; the certificates of Sections 8 to 14 were not re-run); [Han2008Improved] was not read.",
+      "status": "verified"
+    },
+    {
+      "id": "line-oblivious",
+      "title": "Line, oblivious self-distance strategies",
+      "assumptions": {
+        "domain": "line",
+        "memory": "oblivious"
+      },
+      "summary": "Robots whose steps depend only on their position relative to their own start need expected time $\\Theta(L^2)$, against $\\Theta(L)$ with memory; for $L = 2$ the optimum is about $6.4671$.",
+      "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "\\Omega(L^2)",
+          "ref": "Georgiou2026Symmetric",
+          "bottleneck": "no memory",
+          "preconditions": [
+            "the next unit step depends only on the robot's distance to its own start and its side",
+            "known distance $L = 2d$ with $d$ a positive integer; synchronous unit steps",
+            "Theorem 12"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Georgiou2026Symmetric",
+          "role": "best",
+          "time": "\\Theta(L^2)",
+          "note": "Introductory and current best: $O(d^2)$ by a truncated strategy (Theorem 15). For $L = 2$ the optimum is $R_1 \\approx 6.4670988$, attained by a finite-support strategy (Theorem 9); rigorous upper bounds below $7.83\\,d^2$ for $d = 2, \\dots, 6$. Without knowing $d$, one strategy meets in expected time $O(d^{2+\\eta})$ for every fixed $\\eta > 0$ (Theorem 13)."
+        }
+      ],
+      "optimality": {
+        "time": {
+          "status": "tight",
+          "note": "$\\Theta(L^2)$; the constant is known exactly only for $L = 2$."
+        }
+      },
+      "open": [
+        "Are the strategies computed for $d = 2, \\dots, 6$ optimal? The authors conjecture so [Georgiou2026Symmetric].",
+        "Without knowledge of $d$, is expected time $O(d^2)$ possible? [Georgiou2026Symmetric] reach $O(d^{2+\\eta})$; the question is the atlas's."
+      ],
+      "notes": "Checked against the full text of [Georgiou2026Symmetric] (ISAAC 2026; the full version is arXiv:2609.13632). The paper writes $2d$ for the initial distance and $R_d$ for the optimum. Steps have length 1, so unlike the setting with memory the problem does not scale with $d$.",
+      "status": "verified"
+    },
+    {
+      "id": "circle",
+      "title": "Circle",
+      "assumptions": {
+        "domain": "circle",
+        "memory": "full"
+      },
+      "summary": "On a circle of circumference $C$ with independent uniform starts the least expected meeting time lies between $0.657242\\,C$ and $0.723635\\,C$; coin-half-tour, with $3C/4$, is not optimal.",
+      "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "0.657242\\,C",
+          "ref": "Du2026Circle",
+          "bottleneck": "common strategy",
+          "preconditions": [
+            "every common strategy with paths of speed at most 1 and unbounded private memory",
+            "independent uniform starting points; no marked point and no common orientation",
+            "computer-assisted (Theorem 7.4), with exact rational arithmetic; certificates not re-run",
+            "a preprint"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Du2026Circle",
+          "role": "best",
+          "time": "0.723635\\,C",
+          "note": "Current best (Theorem 4.6): a renewal strategy on 8,615 trajectories. Coin-half-tour, with mean $3C/4$, is the unique best only among strategies that repeat one trajectory in fresh fair directions (Theorem 3.2). A preprint (v1)."
+        }
+      ],
+      "optimality": {
+        "time": {
+          "status": "gap",
+          "note": "Constant gap: $0.657242\\,C$ against $0.723635\\,C$."
+        }
+      },
+      "open": [
+        "The exact value; [Du2026Circle] also leave open whether the infimum is attained (Section 8)."
+      ],
+      "notes": "If the robots may use different strategies the value is $C/2$, and $C/4$ with a common orientation (Howard, 1999); with a common marked point both walk towards it, for $C/3$ (Alpern, 2002); both as reported by [Du2026Circle]. Checked against the full text of [Du2026Circle] (arXiv v1, Sections 1 to 5).",
+      "status": "verified"
+    }
+  ],
+  "further": [
+    {
+      "ref": "Georgiou2018Symmetric",
+      "note": "Randomised symmetric rendezvous of two robots at distance 2 with a common reference point (in a disk): expected time below the 4.25 of the line. Abstract read."
+    }
+  ]
+}

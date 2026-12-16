@@ -573,7 +573,8 @@
         "symbol": "L",
         "meaning": "known distance between the starting points of two robots",
         "where": [
-          "evacuation"
+          "evacuation",
+          "symmetric-rendezvous-search"
         ]
       },
       {
@@ -605,6 +606,21 @@
         "where": [
           "linear-search",
           "moving-target-search"
+        ]
+      },
+      {
+        "symbol": "n",
+        "meaning": "number of discrete locations in rendezvous search",
+        "where": [
+          "symmetric-rendezvous-search"
+        ]
+      },
+      {
+        "symbol": "C",
+        "meaning": "circumference of the circle in rendezvous search on a circle",
+        "papers_write": "$L$ [Du2026Circle]",
+        "where": [
+          "symmetric-rendezvous-search"
         ]
       }
     ],
@@ -677,6 +693,13 @@
           "black-hole-search-amoebots"
         ],
         "papers_write": "$n$ in the paper that poses the problem, whose $k$ is the number of particles"
+      },
+      {
+        "symbol": "d",
+        "meaning": "number of edges of a longest simple path in the initial configuration ($d < n$)",
+        "where": [
+          "consensus-amoebots"
+        ]
       }
     ]
   }

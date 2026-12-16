@@ -2519,24 +2519,12 @@
       "note": "Two anonymous robots on the line whose speeds or clock units may differ: a universal algorithm meets whenever at least one parameter differs. Abstract read."
     },
     {
-      "ref": "Georgiou2018Symmetric",
-      "note": "Randomised symmetric rendezvous of two robots at distance 2 with a common reference point (in a disk): expected time below the 4.25 of the line. Abstract read."
-    },
-    {
       "ref": "Chuangpishit2017Rendezvous",
       "note": "Location-aware robots on a line, some of them Byzantine: a central authority plans trajectories with bounded competitive ratio, better when the number of faulty robots is bounded. Abstract read."
     },
     {
       "ref": "Ozsoyeller2012Symmetric",
       "note": "Symmetric rendezvous of two robots in planar environments with and without obstacles. Abstract read."
-    },
-    {
-      "ref": "Georgiou2026Symmetric",
-      "note": "Randomised symmetric rendezvous on the integer line $\\mathbb{Z}$ from initial distance $2d$ by two anonymous agents without common orientation, restricted to oblivious self-distance strategies (next move depends only on distance from own start node). Known $d$: optimal expected time $R_d = \\Theta(d^2)$ (Theorems 12 and 15, separating oblivious strategies from the $\\Theta(d)$ of full-memory strategies), with $R_1 \\approx 6.4671$ proved exact and attained by a level-2 truncated strategy (Theorem 9, using a weak-peek Markov-chain relaxation and symbolic KKT certification) and rigorous finite-support upper bounds below $7.83\\,d^2$ for $d = 2, \\dots, 6$ (Table 1). Unknown $d$: universal infinite-support strategy with expected time $O(d^{2+\\eta})$ for every fixed $\\eta > 0$ (Theorem 13). Read (ISAAC 2026 LIPIcs version)."
-    },
-    {
-      "ref": "Du2026Anderson",
-      "note": "Randomised symmetric rendezvous on the complete graph $K_n$, the rendezvous search game of Anderson and Weber (1990, as cited there): two players without a common labelling of the $n$ nodes visit one node per day, each sampling independently from one common strategy with unbounded private memory, and meet when their visits coincide; $M_n$ is the least expected meeting day. A mixture of nine schedules built from tours of half the nodes has asymptotic coefficient below $0.82877001$, less than the $c_{AW} = 0.82888\\ldots$ of the Anderson–Weber strategy (Theorem 3.2), which disproves the conjecture that this strategy is asymptotically optimal. A larger strategy and a lower bound valid for all strategies give $0.8115 \\le \\liminf M_n/n \\le \\limsup M_n/n \\le 0.8285$ (Theorems 1.1, 4.2 and 5.1). The Anderson–Weber strategy stays asymptotically optimal among strategies whose blocks of $n-1$ visits are each a wait or a complete tour (Theorem 6.1). For four nodes $3.5200 \\le M_4 < 3.5622$ (Theorem 1.2), and $M_{kn} - M_n \\ge 1/n - 1/(kn)$ for integers $n, k \\ge 2$ (Theorem 7.1). A preprint; full text read; the bounds of Theorems 1.2, 4.2 and 5.1 rest on computer-checked certificates that were not re-run."
     }
   ],
   "simulator": [

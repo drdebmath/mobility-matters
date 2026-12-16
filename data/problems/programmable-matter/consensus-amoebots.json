@@ -1,0 +1,360 @@
+{
+  "id": "consensus-amoebots",
+  "model": "programmable-matter",
+  "name": "Consensus by particles",
+  "origin": {
+    "ref": "Feldmann2022Coordinating",
+    "year": 2021,
+    "note": "Feldmann, Padalkin, Scheideler and Dolev solved consensus for amoebots that communicate by reconfigurable circuits in synchronous rounds [Feldmann2022Coordinating]. Di Luna, Navarra and Piselli pose binary and majority consensus for silent, oblivious particles under an asynchronous scheduler, and to their knowledge are the first to study consensus in programmable matter under an asynchronous scheduler [DiLuna2026Consensus] (a preprint)."
+  },
+  "related": [
+    {
+      "problem": "leader-election-amoebots",
+      "relation": "Both algorithms of [DiLuna2026Consensus] start with the erosion algorithm of [DAngelo2020Silent], which elects one, two or three leaders; the trees of expanded particles that it leaves carry the decision. With circuits, consensus takes $O(1)$ rounds while leader election takes $\\Theta(\\log n)$ rounds w.h.p. [Feldmann2022Coordinating]."
+    }
+  ],
+  "summary": "Particles that each show one of two input colours must all end contracted and show the same decision: any value held at the start (binary) or the value held by most particles (majority). Silent oblivious particles need four colours for binary consensus, and four suffice.",
+  "statement": "$n$ **contracted** particles occupy nodes of the triangular lattice in a connected configuration. Each particle starts with one of two **input colours** $c_0$ and $c_1$. **Binary consensus**: every particle must reach the same **decision**; if all particles start with $c_0$ the decision is $c_0$, if all start with $c_1$ it is $c_1$, and otherwise it may be either. **Majority consensus**: every particle must decide the input colour held by more particles, or a third value if both are held by equally many. A decision is shown by a colour, which need not be an input colour. The algorithm must reach **quiescent termination**: every particle eventually knows that it has terminated, all particles end contracted, and after a particle terminates its neighbours no longer change colour or state. Measured: the number of colours, counting the two input colours, and the time in **epochs** (asynchronous settings) or rounds (synchronous settings).",
+  "primer": {
+    "intro": "A lump of tiny machines must agree on one of two actions, for instance which program to run next, or whether most of its machines sense a heat source. The machines are **particles** on the **triangular lattice**: the graph whose **nodes** are the corners of a tiling of the plane by equal triangles, each joined to six **neighbours**. A particle occupies one node. It moves in two actions: an **expansion** into a neighbouring node, after which it occupies both, and a contraction into the new node; a particle on one node is **contracted**. In the consensus papers an expanded particle may also contract back onto the node it came from, a **back-contraction**. In the asynchronous setting a scheduler decides when each particle acts, and time is counted in **epochs**, intervals in which every particle is activated at least once. The particles are **silent**: they send no messages. They are **oblivious**: they keep no memory between activations, and decide from what they see, the nodes up to two edges away. What they can change is a **colour**, which the other particles see; in the weaker variant a particle does not see its own colour. Each particle starts with one of two **input colours** $c_0$ and $c_1$. All particles must end contracted, showing the same **decision**, and each must know that it is done, so that the lump can start its next task: this is **quiescent termination**. The basic question is how many colours that takes.",
+    "ideas": [
+      {
+        "kind": "impossibility",
+        "title": "Three colours cannot carry the decision",
+        "variant": "binary",
+        "ref": "DiLuna2026Consensus",
+        "idea": "At the end all particles are contracted, so their states carry no information and the colours alone must show the decision. A particle cannot see its own colour, so it cannot keep its input or its decision in its colour for itself. Di Luna, Navarra and Piselli argue that besides the two input colours each of the two possible decisions needs a colour of its own, so at least four colours are needed (Claim 8).",
+        "analysis": "The argument is informal, given as a claim with a short proof. It holds also when an expanded particle may contract back onto its node (Corollary 9): all combinations of states and colours are already in use to carry the two pieces of information. It is stated for particles that do not see their own colour, and the same argument is stated for majority consensus.",
+        "why_it_matters": "It makes the four-colour algorithm optimal in colours."
+      },
+      {
+        "kind": "algorithm",
+        "title": "An alarm colour and a certificate colour",
+        "variant": "binary",
+        "ref": "DiLuna2026Consensus",
+        "idea": "Algorithm QTBC of [DiLuna2026Consensus] uses the input colours $c_0$, $c_1$ and two decision colours: $c_3$ shows the decision $c_1$ and $c_2$ shows the decision $c_0$.\n\n1. A particle that sees $c_1$ or $c_3$ within two hops takes $c_3$, and contracts back if it was expanded. So $c_1$ acts as an alarm that spreads.\n2. A particle that sees neither runs the erosion algorithm of [DAngelo2020Silent]: particles on the boundary expand towards inner neighbours, and the particles left contracted at the end, one, two or three mutual neighbours, are the leaders.\n3. A leader with an expanded neighbour takes $c_2$. That neighbour looked at the leader before it expanded, and would have taken $c_3$ had the leader shown $c_1$; so $c_2$ certifies that no alarm exists. Colour $c_2$ spreads back through the configuration, and every particle that takes it contracts back.\n4. A contracted particle whose neighbours are all contracted and show its own decision colour terminates.",
+        "analysis": "If some particle starts with $c_1$, the alarm reaches every particle in $O(n)$ epochs, and the decision is $c_1$. If none does, the erosion ends in $O(n)$ epochs [DAngelo2020Silent] and the certificate spreads in $O(n)$ more, so the decision is $c_0$. Configurations of two or three mutual neighbours, where everyone is a leader from the start, are handled by letting one particle expand. The total is $\\Theta(n)$ epochs with four colours (Theorem 10).",
+        "why_it_matters": "Without memory and without messages the particles still learn when they are done: an alarm that any input $c_1$ raises, and a certificate that only a leader, after the erosion, can issue."
+      },
+      {
+        "kind": "lower-bound",
+        "title": "News travels a constant distance per epoch",
+        "variant": "binary",
+        "ref": "DiLuna2026Consensus",
+        "idea": "Put the $n$ particles on a line, with $c_1$ only at one end. In each epoch the scheduler activates every particle once, in decreasing order of distance from that end.",
+        "analysis": "A particle sees two hops and moves at most one node per activation, so the information that $c_1$ is present advances a constant number of positions per epoch. The particle at the other end cannot decide before $\\Omega(n)$ epochs (proof of Theorem 10).",
+        "why_it_matters": "It makes $\\Theta(n)$ epochs optimal for binary consensus."
+      },
+      {
+        "kind": "algorithm",
+        "title": "Cancel pairs along the leader's tree",
+        "variant": "majority",
+        "ref": "DiLuna2026Consensus",
+        "idea": "Algorithm QTMC of [DiLuna2026Consensus] needs particles that see their own colour and share chirality.\n\n1. The erosion algorithm leaves one, two or three leaders; with two, one of them expands towards the other, so one or three remain. Each expanded particle points to its father, and these edges form trees rooted at the leaders.\n2. Each particle represents its input colour. One parent–child pair at a time is active. A cancellation turns a father and a child that represent different colours into null. A passing moves the active comparison from a father to a child that represents the same colour. A switch exchanges a null father with a child that still represents a colour, pushing nulls towards the leaves.\n3. When a subtree is finished it is marked with the colour that survives in it. With three leaders the leaders cancel among themselves in the same way.\n4. The surviving colour, or null on a tie, is the decision. It spreads through the configuration, every particle contracts, and particles terminate when their neighbourhood shows the same decision.",
+        "analysis": "Each operation keeps the sign of the difference between the numbers of $c_0$ and $c_1$ particles. The algorithm uses 23 colours and $O(n^2 d)$ epochs, where $d$ is the number of edges of a longest simple path in the initial configuration (Theorem 16).",
+        "why_it_matters": "Population protocols for exact majority usually need a number of states that grows with $n$ to be fast; here a constant number of colours suffices, at the price of time $O(n^2 d)$."
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "particle",
+      "definition": "an anonymous computing unit of constant size that occupies one node of the triangular lattice, or one node and the edge towards a neighbour while it moves",
+      "avoid": [
+        "robot",
+        "agent"
+      ]
+    },
+    {
+      "term": "triangular lattice",
+      "definition": "the infinite graph whose nodes are the corners of a tiling of the plane by equilateral triangles; every node has six neighbours",
+      "avoid": [
+        "grid"
+      ]
+    },
+    {
+      "term": "node",
+      "definition": "a point of the triangular lattice; it is empty or occupied by a particle",
+      "avoid": [
+        "vertex"
+      ]
+    },
+    {
+      "term": "neighbour",
+      "definition": "two nodes are neighbours when an edge of the triangular lattice joins them"
+    },
+    {
+      "term": "expansion",
+      "definition": "the action in which a contracted particle extends towards a neighbouring node; in SILBOT it must then move there, unless back-contraction is allowed"
+    },
+    {
+      "term": "contracted",
+      "definition": "occupying a single node"
+    },
+    {
+      "term": "back-contraction",
+      "definition": "the action in which an expanded particle contracts back onto the node it came from, added to SILBOT by [DiLuna2026Consensus]"
+    },
+    {
+      "term": "colour",
+      "definition": "the visible value a particle shows, one of a constant number; in the FCOM variant the particle itself does not see it, in the LUMI variant it does",
+      "avoid": [
+        "color"
+      ]
+    },
+    {
+      "term": "input colour",
+      "definition": "the colour $c_0$ or $c_1$ with which a particle starts; it is the particle's proposal"
+    },
+    {
+      "term": "decision",
+      "definition": "the value a particle settles on, shown by its final colour"
+    },
+    {
+      "term": "quiescent termination",
+      "definition": "every particle eventually knows that it has terminated, ends contracted, and its neighbours no longer change colour or state after it terminates"
+    },
+    {
+      "term": "epoch",
+      "definition": "an interval of time in which every particle completes at least one activation; programmable matter also calls it an asynchronous round"
+    },
+    {
+      "term": "silent",
+      "definition": "sending no messages: a particle learns only what it sees"
+    },
+    {
+      "term": "oblivious",
+      "definition": "keeping no state between activations: a particle decides from its current view only"
+    }
+  ],
+  "history": "Consensus is a basic problem of distributed computing, where the difficulty is usually faults. In programmable matter the difficulty is the weakness of the particles. Feldmann, Padalkin, Scheideler and Dolev solved it in $O(1)$ synchronous rounds for amoebots joined by a global circuit, by letting each input value beep in its own round [Feldmann2022Coordinating]. Di Luna, Navarra and Piselli study it in SILBOT, the model of silent, oblivious particles of D'Angelo, D'Emidio, Das, Navarra and Prencipe [DAngelo2020Silent], adding visible colours (FCOM or LUMI) and back-contraction. They show that binary consensus with quiescent termination needs four colours and solve it with four in $\\Theta(n)$ epochs, and they solve majority consensus with 23 colours and chirality [DiLuna2026Consensus]. The paper is a preprint, and its colour lower bound is argued informally.",
+  "measures": [
+    {
+      "id": "colours",
+      "name": "Colours",
+      "description": "number of colours, the two input colours included"
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "description": "epochs (asynchronous) or rounds (synchronous) until all particles have terminated"
+    }
+  ],
+  "ignore_axes": [
+    "connectivity"
+  ],
+  "axis_order": [
+    "goal",
+    "lights",
+    "memory",
+    "scheduler",
+    "communication",
+    "orientation",
+    "shape",
+    "algorithm"
+  ],
+  "axes": [
+    {
+      "id": "goal",
+      "name": "Goal",
+      "values": [
+        {
+          "id": "majority",
+          "level": 0,
+          "label": "majority consensus",
+          "short": "majority",
+          "definition": "Every particle decides the input colour held by more particles at the start, or a third value if both input colours are held by equally many particles (Definition 7 of [DiLuna2026Consensus])."
+        },
+        {
+          "id": "binary",
+          "level": 1,
+          "label": "binary consensus",
+          "short": "binary",
+          "definition": "Every particle decides the same value; if all particles start with the same input colour, the decision is that colour (Definition 6 of [DiLuna2026Consensus]). A majority algorithm whose tie value is replaced by either input value solves it."
+        }
+      ],
+      "origin": "Binary consensus is the classical agreement problem of distributed computing; majority consensus is the central problem of population protocols. Di Luna, Navarra and Piselli pose both for particles, with the decision shown by colours that may differ from the input colours [DiLuna2026Consensus]."
+    },
+    {
+      "id": "lights",
+      "name": "Lights",
+      "values": [
+        {
+          "id": "none",
+          "level": 0,
+          "label": "no light",
+          "short": "no light",
+          "definition": "Particles show no colour beyond their input, which they cannot change."
+        },
+        {
+          "id": "external",
+          "level": 1,
+          "label": "a light the others see (FCOM)",
+          "short": "external light",
+          "definition": "Each particle shows a colour from a constant set that it can change; the particles within its 2-hop view see it, the particle itself does not, and the colour persists until the particle changes it."
+        },
+        {
+          "id": "internal",
+          "level": 2,
+          "label": "a light everyone sees (LUMI)",
+          "short": "full light",
+          "definition": "As the external light, but the particle also sees its own colour."
+        }
+      ],
+      "origin": "FCOM and LUMI are the models of luminous robots in the plane [Flocchini2016Constant]. Di Luna, Navarra and Piselli adapt them to SILBOT as the ability of programmable matter to change its physical colour [DiLuna2026Consensus]."
+    }
+  ],
+  "variants": [
+    {
+      "id": "binary",
+      "title": "Binary consensus",
+      "standard": true,
+      "assumptions": {
+        "goal": "binary",
+        "lights": "external",
+        "memory": "oblivious",
+        "scheduler": "weak",
+        "shape": "simply-connected"
+      },
+      "summary": "Silent oblivious particles that do not see their own colour reach binary consensus with quiescent termination with four colours in $\\Theta(n)$ epochs, and three colours do not suffice.",
+      "lower_bounds": [
+        {
+          "measure": "colours",
+          "bound": "4",
+          "ref": "DiLuna2026Consensus",
+          "bottleneck": "decision needs colours",
+          "preconditions": [
+            "Claim 8 and Corollary 9: three colours do not suffice for quiescent termination",
+            "particles do not see their own colour (FCOM)",
+            "holds even with back-contraction",
+            "argued informally"
+          ]
+        },
+        {
+          "measure": "time",
+          "bound": "\\Omega(n)",
+          "ref": "DiLuna2026Consensus",
+          "bottleneck": "distance",
+          "preconditions": [
+            "a line of $n$ particles with $c_1$ only at one end",
+            "the scheduler activates the particles in decreasing distance from that end",
+            "2-hop view (proof of Theorem 10)"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "DiLuna2026Consensus",
+          "role": "best",
+          "colours": "4",
+          "time": "\\Theta(n)",
+          "assumes": [
+            "back-contraction",
+            "2-hop view",
+            "$n \\ge 2$",
+            "a connected initial configuration of contracted particles without holes"
+          ],
+          "note": "Introductory and current best (Theorem 10, algorithm QTBC): the decision $c_1$ is shown by $c_3$ and $c_0$ by $c_2$; the decision is $c_1$ whenever some particle starts with $c_1$, as in atomic commitment."
+        }
+      ],
+      "optimality": {
+        "colours": {
+          "status": "tight",
+          "note": "Exactly four (Claim 8, argued informally; Theorem 10)."
+        },
+        "time": {
+          "status": "tight",
+          "note": "$\\Theta(n)$ epochs."
+        }
+      },
+      "open": [
+        "Can binary consensus with quiescent termination be solved without back-contraction, that is, under the commitment property of SILBOT? The paper adds back-contraction so that particles end contracted; the question is the atlas's."
+      ],
+      "notes": "Checked against the full text of [DiLuna2026Consensus] (arXiv v1, a preprint). Model (Section 2.1): SILBOT particles on the infinite triangular lattice, silent and oblivious, with a 2-hop view, non-atomic actions under a fair adversarial scheduler, no common orientation, and colours of the FCOM type; back-contraction is added in Section 3.1. Without quiescent termination the problem is easy: a particle that sees a neighbour with $c_1$ takes $c_1$, which stabilises in $O(n)$ epochs with the two input colours but tells no particle that it is done (Section 4.1). The paper writes $k$ for the number $n$ of particles.",
+      "status": "verified"
+    },
+    {
+      "id": "majority",
+      "title": "Majority consensus",
+      "assumptions": {
+        "goal": "majority",
+        "lights": "internal",
+        "memory": "oblivious",
+        "scheduler": "weak",
+        "orientation": "chirality",
+        "shape": "simply-connected"
+      },
+      "summary": "Particles that see their own colour and share chirality reach majority consensus with quiescent termination with 23 colours in $O(n^2 d)$ epochs; no lower bound is known for this setting.",
+      "lower_bounds": [],
+      "results": [
+        {
+          "ref": "DiLuna2026Consensus",
+          "role": "best",
+          "colours": "23",
+          "time": "O(n^2 d)",
+          "assumes": [
+            "back-contraction",
+            "2-hop view",
+            "a connected initial configuration of contracted particles without holes"
+          ],
+          "note": "Introductory and current best (Theorem 16, algorithm QTMC); $d$ is the number of edges of a longest simple path of the initial configuration. A tie is decided by a third value. The correctness proofs (Lemmas 11 to 15) were read at the level of their statements."
+        }
+      ],
+      "optimality": {
+        "colours": {
+          "status": "unknown",
+          "note": "23 colours; Claim 8 is stated for particles that do not see their own colour, and no lower bound is given for this setting."
+        },
+        "time": {
+          "status": "unknown",
+          "note": "$O(n^2 d)$ epochs; the paper states no lower bound for majority consensus."
+        }
+      },
+      "open": [
+        "The least number of colours for majority consensus with quiescent termination [DiLuna2026Consensus].",
+        "A stabilizing algorithm for majority consensus [DiLuna2026Consensus].",
+        "Majority consensus with a constant number of colours for particles that do not see their own colour, or without chirality [DiLuna2026Consensus]."
+      ],
+      "notes": "Checked against the full text of [DiLuna2026Consensus] (arXiv v1, a preprint; Sections 1 to 6, with the lemmas of Section 5 read in their statements). The authors also suggest fault-tolerant versions, with Byzantine particles.",
+      "status": "verified"
+    },
+    {
+      "id": "circuits",
+      "title": "Reconfigurable circuits",
+      "assumptions": {
+        "goal": "binary",
+        "memory": "constant",
+        "scheduler": "synchronous",
+        "communication": "circuits"
+      },
+      "summary": "Amoebots joined by a global circuit agree on one of a constant number of input values in $O(1)$ synchronous rounds.",
+      "lower_bounds": [],
+      "results": [
+        {
+          "ref": "Feldmann2022Coordinating",
+          "role": "best",
+          "time": "O(1)",
+          "assumes": [
+            "a stationary connected structure",
+            "input values from a constant set",
+            "one pin per edge suffices; no chirality"
+          ],
+          "note": "Introductory and current best (Theorem 3.1 of the arXiv version): with input values $1, \\dots, m$, an amoebot holding value $i$ beeps on the global circuit in round $i$, and all adopt the value of the first round with a beep."
+        }
+      ],
+      "optimality": {
+        "colours": {
+          "status": "unknown",
+          "note": "Not a measure in this model: amoebots have constant memory and communicate by beeps."
+        },
+        "time": {
+          "status": "tight",
+          "note": "$O(1)$ rounds."
+        }
+      },
+      "open": [],
+      "notes": "Checked against the arXiv version of [Feldmann2022Coordinating] (Sections 1.3 and 3.1). The amoebots do not move. Consensus there means agreement on one of the input values, as in binary consensus here; termination is immediate after $m$ rounds.",
+      "status": "verified"
+    }
+  ]
+}

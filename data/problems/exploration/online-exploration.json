@@ -2033,6 +2033,10 @@
       "note": "Tadpole graphs (a cycle with a path attached): the greedy nearest-neighbour rule is 2-competitive for any non-negative weights, matching the lower bound $2 - \\varepsilon$ obtained from the construction of [Miyazaki2009Restricted]; also advice complexity on cycles and tadpoles. Abstract read."
     },
     {
+      "ref": "Fritsch2026Unicyclic",
+      "note": "Unicyclic graphs (connected, exactly one cycle, positive edge weights): the algorithm DualExplore explores and returns to the start at cost at most twice the optimal tour (Theorem 2), which matches the lower bound 2 carried over from tadpole graphs [Brandt2020Online]. The earlier upper bounds were 3 (Fritsch, IPL 2021) and 2.5 (Kobayashi and Li, J. Comb. Optim. 2024), as cited there; neither is in the bibliography. Read (arXiv v1)."
+    },
+    {
       "ref": "vandenAkker2024Multiagent",
       "note": "Online exploration by 2 to 4 agents that share what they see, on cycles and tadpole graphs, for the time and for the longest walk: optimal ratios in several cases (1 with two agents on cycles for the longest walk). Abstract read."
     },

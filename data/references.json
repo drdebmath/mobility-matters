@@ -7696,12 +7696,15 @@
       "Subhajit Pramanick"
     ],
     "title": "Beyond the Boundary: Optimal Grid Dispersion by Spread, Reverse, and Collect",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
-    "year": 2026,
+    "kind": "conference",
+    "venue": "ICDCN 2027, pp. 120–129",
+    "year": 2027,
+    "first_year": 2026,
+    "doi": "10.1145/3861277.3861321",
     "arxiv": "2610.16935",
     "url": "https://arxiv.org/abs/2610.16935",
-    "note": "Preprint (v1, 12 October 2026), not peer reviewed. Oriented square grids with local communication; the algorithm also runs on the infinite oriented grid."
+    "read": "arXiv v1 (2026)",
+    "note": "Oriented square grids with local communication; the algorithm also runs on the infinite oriented grid. ICDCN 2027 version: DOI registered in Crossref on 15 December 2026, dated 3 January 2027; found on 16 December 2026; its text not seen (dl.acm.org answered with a bot check)."
   },
   "Ninomiya2026Disjunctive": {
     "authors": [
@@ -8393,14 +8396,23 @@
       "Amanda Redlich",
       "Frederick Stock"
     ],
-    "title": "Brief Announcement: Broadcast via Mobile Agents in a Dynamic Network: Interplay of Graph Properties & Agents",
-    "kind": "brief",
-    "venue": "SAND 2025 (brief announcement), LIPIcs 330, 17:1–17:5",
-    "year": 2025,
-    "doi": "10.4230/LIPIcs.SAND.2025.17",
+    "title": "Broadcast via Mobile Agents in a Dynamic Network: Interplay of Graph Properties & Agents",
+    "kind": "journal",
+    "venue": "Theoretical Computer Science, article 116355",
+    "year": 2026,
+    "first_year": 2025,
+    "doi": "10.1016/j.tcs.2026.116355",
     "arxiv": "2504.05442",
-    "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol330-sand2025/LIPIcs.SAND.2025.17/LIPIcs.SAND.2025.17.pdf",
+    "read": "arXiv v2 (2026), the full version; theorem numbers refer to it",
     "versions": [
+      {
+        "kind": "brief",
+        "venue": "SAND 2025 (brief announcement), LIPIcs 330, 17:1–17:5",
+        "year": 2025,
+        "doi": "10.4230/LIPIcs.SAND.2025.17",
+        "title": "Brief Announcement: Broadcast via Mobile Agents in a Dynamic Network: Interplay of Graph Properties & Agents",
+        "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol330-sand2025/LIPIcs.SAND.2025.17/LIPIcs.SAND.2025.17.pdf"
+      },
       {
         "kind": "preprint",
         "venue": "SSRN preprint",
@@ -8409,8 +8421,7 @@
         "title": "Broadcast via Mobile Agents in a Dynamic Network: Interplay of Graph Properties & Agents"
       }
     ],
-    "read": "arXiv v2 (2026), the full version; theorem numbers refer to it",
-    "note": "Found by the backfill search of 27 October 2026 and read in full (the full arXiv version, not the five-page brief announcement, which was not read). Venue from DataCite; the SSRN preprint was found by a Crossref title search and not read."
+    "note": "Found by the backfill search of 27 October 2026 and read in full (the full arXiv version, not the five-page brief announcement, which was not read). Venue of the brief announcement from DataCite; the SSRN preprint was found by a Crossref title search and not read. Journal version (Theoretical Computer Science, registered in Crossref on 10 December 2026, no volume yet) found on 16 December 2026; journal text not seen."
   },
   "Kshemkalyani2025Agentic": {
     "authors": [
@@ -8640,11 +8651,14 @@
       "Evangelos Kranakis"
     ],
     "title": "Capturing a Moving Target on Star Graphs by Two Communicating Mobile Agents",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
-    "year": 2026,
+    "kind": "conference",
+    "venue": "ICDCN 2027, pp. 110–119",
+    "year": 2027,
+    "first_year": 2026,
+    "doi": "10.1145/3861277.3861319",
     "arxiv": "2610.11955",
-    "note": "Found by the backfill search of 27 October 2026 and read in full (arXiv v2, 16 October 2026). Preprint, not peer reviewed. The authors state that a conference version is to appear at ICDCN 2027 (January 2027); not yet published, so not listed as a version."
+    "read": "arXiv v2 (2026)",
+    "note": "Found by the backfill search of 27 October 2026 and read in full (arXiv v2, 16 October 2026). ICDCN 2027 version: DOI registered in Crossref on 15 December 2026 (CC BY 4.0), dated 3 January 2027; found on 16 December 2026; its text not seen (dl.acm.org answered with a bot check)."
   },
   "Ma2026Cyclic": {
     "authors": [
@@ -9397,15 +9411,25 @@
       "Raja Das",
       "Partha Sarathi Mandal"
     ],
-    "title": "Perpetual Exploration of a Ring in Presence of Byzantine Black Hole",
-    "kind": "conference",
-    "venue": "OPODIS 2024, LIPIcs 324, 17:1–17:17",
-    "year": 2024,
-    "doi": "10.4230/LIPIcs.OPODIS.2024.17",
+    "title": "Perpetual exploration of a synchronous ring in presence of a byzantine black hole",
+    "kind": "journal",
+    "venue": "Information and Computation 314, article 105551",
+    "year": 2027,
+    "first_year": 2024,
+    "doi": "10.1016/j.ic.2026.105551",
     "arxiv": "2407.05280",
-    "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol324-opodis2024/LIPIcs.OPODIS.2024.17/LIPIcs.OPODIS.2024.17.pdf",
     "read": "arXiv v2 (2024)",
-    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v2). Metadata from DataCite; the proceedings appeared in 2025."
+    "versions": [
+      {
+        "kind": "conference",
+        "venue": "OPODIS 2024, LIPIcs 324, 17:1–17:17",
+        "year": 2024,
+        "doi": "10.4230/LIPIcs.OPODIS.2024.17",
+        "title": "Perpetual Exploration of a Ring in Presence of Byzantine Black Hole",
+        "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol324-opodis2024/LIPIcs.OPODIS.2024.17/LIPIcs.OPODIS.2024.17.pdf"
+      }
+    ],
+    "note": "Found by the backfill search of 27 October 2026 and read (arXiv v2). The OPODIS 2024 proceedings appeared in 2025. Journal version (Information and Computation, registered in Crossref on 12 December 2026, volume dated January 2027) found on 16 December 2026 by title and authors; journal text not seen."
   },
   "DiLuna2025Gathering": {
     "authors": [
@@ -14200,5 +14224,148 @@
     "year": 2026,
     "arxiv": "2612.11388",
     "note": "Preprint (v1, 7 December 2026, math.OC), not peer reviewed. Found by the arXiv phrase sweep of 9 December 2026; full text read (Sections 1 to 14 and Appendix A). The numerical endpoints rest on certificates in a companion archive, which was not downloaded and not re-run."
+  },
+  "DiLuna2026Consensus": {
+    "authors": [
+      "Giuseppe Antonio Di Luna",
+      "Alfredo Navarra",
+      "Francesco Piselli"
+    ],
+    "title": "Binary and Majority Consensus with Programmable Matter",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.24063",
+    "note": "Preprint (v1, 15 December 2026, cs.DC), not peer reviewed. Found by discover.py on 16 December 2026; full text read (Sections 1 to 6; the correctness proofs of Section 5 read at the level of the lemma statements)."
+  },
+  "Krizanc2026Randomness": {
+    "authors": [
+      "Danny Krizanc"
+    ],
+    "title": "A Time-randomness Trade-off for Search on a Line",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.17040",
+    "note": "Preprint (v1, 10 December 2026, cs.DS), not peer reviewed. Found by discover.py on 16 December 2026; full text read."
+  },
+  "Fritsch2026Unicyclic": {
+    "authors": [
+      "Robin Fritsch"
+    ],
+    "title": "Optimal 2-Competitive Online Exploration of Unicyclic Graphs",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.24968",
+    "note": "Preprint (v1, 15 December 2026, cs.DS), not peer reviewed. Found by the arXiv listing sweep of 16 December 2026; full text read."
+  },
+  "Alpern2026Line": {
+    "authors": [
+      "Steve Alpern",
+      "Donglei Du",
+      "Qiaoming Han",
+      "Pierre Leone"
+    ],
+    "title": "Near-Tight Bounds for Symmetric Rendezvous on the Line Refute the 4.25 Conjecture",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.11977",
+    "read": "arXiv v3 (15 December 2026)",
+    "note": "Preprint, not peer reviewed. Three versions in eight days: v1 (7 December 2026, by Alpern, Du and Leone, titled “Structural Certificates and Bounds for Symmetric Rendezvous on the Line”) gave $4.24942 < R < 4.25069$, an interval that contains $17/4$; v3 (15 December 2026) adds Han and excludes $17/4$. Found by the arXiv listing sweep of 16 December 2026; v3 read (Sections 1 and 2 and the statements of the later sections). The bounds rest on computer-checked certificates in the ancillary files, which were not downloaded and not re-run."
+  },
+  "Cembrano2026Asymptotics": {
+    "authors": [
+      "Javier Cembrano",
+      "Felix Fischer",
+      "Max Klimm"
+    ],
+    "title": "Faster Symmetric Rendezvous II: Asymptotics",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.13935",
+    "note": "Preprint (v1, 8 December 2026, math.OC), not peer reviewed. Found by the arXiv listing sweep of 16 December 2026; full text read. Part I (Faster symmetric rendezvous on four or more locations, arXiv 2604.02058, as cited there) is not in the bibliography."
+  },
+  "Du2026Circle": {
+    "authors": [
+      "Donglei Du"
+    ],
+    "title": "COHATO is not optimal for symmetric rendezvous search on the circle",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.02909",
+    "note": "Preprint (v1, 1 December 2026, math.OC), not peer reviewed. Found by the arXiv listing sweep of 16 December 2026 (math.OC was not swept on 9 December); Sections 1 to 5 read. The numerical bounds rest on computer-checked certificates that accompany the paper, which were not downloaded and not re-run."
+  },
+  "Anderson1990Rendezvous": {
+    "authors": [
+      "E. J. Anderson",
+      "R. R. Weber"
+    ],
+    "title": "The rendezvous problem on discrete locations",
+    "kind": "journal",
+    "venue": "Journal of Applied Probability 27(4):839–851",
+    "year": 1990,
+    "doi": "10.2307/3214827",
+    "note": "Metadata from Crossref. Not read (no open copy); its content is cited as reported by [Cembrano2026Asymptotics], [Cembrano2026Faster], [Du2026Anderson] and [Weber2012Three]."
+  },
+  "Weber2012Three": {
+    "authors": [
+      "Richard Weber"
+    ],
+    "title": "Optimal Symmetric Rendezvous Search on Three Locations",
+    "kind": "journal",
+    "venue": "Mathematics of Operations Research 37(1):111–122",
+    "year": 2012,
+    "doi": "10.1287/moor.1110.0528",
+    "arxiv": "0906.5447",
+    "read": "arXiv v1 (2009), titled \"The optimal strategy for symmetric rendezvous search on K3\"",
+    "note": "Metadata from Crossref. The arXiv version was read at the level of the abstract, Section 1 and the main statement (the rendezvous value on three locations is 5/2, attained by the Anderson–Weber strategy).",
+    "first_year": 2009
+  },
+  "Dani2016Codes": {
+    "authors": [
+      "Varsha Dani",
+      "Thomas P. Hayes",
+      "Cristopher Moore",
+      "Alexander Russell"
+    ],
+    "title": "Codes, lower bounds, and phase transitions in the symmetric rendezvous problem",
+    "kind": "journal",
+    "venue": "Random Structures & Algorithms 49(4):742–765",
+    "year": 2016,
+    "doi": "10.1002/rsa.20691",
+    "arxiv": "1609.01582",
+    "read": "arXiv v1 (2016)",
+    "note": "Metadata from Crossref. The arXiv version was read at the level of the abstract, the introduction and the expected-time lower bound $0.6389n - o(n)$."
+  },
+  "Han2008Improved": {
+    "authors": [
+      "Qiaoming Han",
+      "Donglei Du",
+      "Juan Vera",
+      "Luis F. Zuluaga"
+    ],
+    "title": "Improved Bounds for the Symmetric Rendezvous Value on the Line",
+    "kind": "journal",
+    "venue": "Operations Research 56(3):772–782",
+    "year": 2008,
+    "doi": "10.1287/opre.1070.0439",
+    "note": "Metadata from Crossref. Not read (no open copy); its bounds $4.1520 < V < 4.2574$ and the conjecture $V = 17/4$ are cited as reported by [Alpern2026Line] and [Georgiou2026Symmetric]."
+  },
+  "Cembrano2026Faster": {
+    "authors": [
+      "Javier Cembrano",
+      "Felix Fischer",
+      "Max Klimm"
+    ],
+    "title": "Faster Symmetric Rendezvous I: Finitely Many Locations",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2604.02058",
+    "note": "Preprint (v4, 10 December 2026, math.OC), not peer reviewed; earlier versions were titled \"Faster symmetric rendezvous on four or more locations\". Read at the level of the abstract, the introduction and Theorem 1 (an improvement over the Anderson–Weber strategy for every finite $n \\ge 4$)."
   }
 }

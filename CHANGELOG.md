@@ -3,6 +3,57 @@
 What changed in each version of the atlas, newest first. Versions are dated; the website
 footer and the book's title page show the current one.
 
+## 2026-12-16 — Symmetric rendezvous search, consensus by particles
+
+### New problems
+
+- **Symmetric rendezvous search** (search, evacuation and patrolling). Two identical robots that
+  share no labels and no orientation use the same randomised strategy to meet as soon as
+  possible. Four settings:
+  - $n$ locations: for large $n$ the least expected meeting time lies between $0.8115\,n$ and
+    $0.8285\,n$ (Du), below the $0.8289\,n$ of the Anderson–Weber strategy. Cembrano, Fischer
+    and Klimm independently show that this strategy is not asymptotically optimal.
+  - The line at known distance $L$: $4.2504196 < V < 4.2506745$ for the value $VL/2$, which
+    refutes the conjecture $V = 17/4$ (Alpern, Du, Han and Leone).
+  - The line with oblivious self-distance strategies: $\Theta(L^2)$ (Georgiou, Gravel, Kapusin
+    and Mandic, ISAAC 2026).
+  - The circle of circumference $C$: between $0.657242\,C$ and $0.723635\,C$; coin-half-tour,
+    with $3C/4$, is not optimal (Du).
+  The four December results are preprints, and their numerical bounds rest on computer-checked
+  certificates that were not re-run. The papers moved here from the further reading of
+  *Rendezvous*.
+- **Consensus by particles** (programmable matter). Particles that each show one of two input
+  colours must all end contracted with the same decision. Three settings:
+  - Binary consensus by silent oblivious particles that do not see their own colour: four
+    colours are necessary and sufficient, and $\Theta(n)$ epochs (Di Luna, Navarra and Piselli,
+    a preprint; the colour bound is argued informally).
+  - Majority consensus with chirality, by particles that also see their own colour: 23 colours
+    and $O(n^2 d)$ epochs (same paper).
+  - Reconfigurable circuits: $O(1)$ synchronous rounds (Feldmann, Padalkin, Scheideler and
+    Dolev).
+
+### References
+
+- **New further reading (read in full or, where marked, in part; all preprints).**
+  - **Linear search.** Krizanc: with $b$ random bits the optimal ratio on the line is known
+    exactly for every $b$; one bit gives $4 + 2\sqrt2$, and each further bit roughly halves the
+    distance to the randomised optimum of about $4.5911$.
+  - **Online exploration.** Fritsch: unicyclic graphs are explored at most twice the optimal
+    cost, which matches the lower bound 2 from tadpole graphs.
+- **New references for the rendezvous-search problem.** Anderson and Weber (1990), Weber (2012,
+  three locations), Dani, Hayes, Moore and Russell (2016), Han, Du, Vera and Zuluaga (2008), and
+  Cembrano, Fischer and Klimm (2026, finitely many locations). The 1990 and 2008 papers were not
+  read; their results are cited as reported by later papers.
+- **Published versions.**
+  - Goswami, Bhattacharya, Das and Mandal, perpetual exploration of a ring with a Byzantine
+    black hole: Information and Computation 314 (2027), after OPODIS 2024.
+  - Moses, Redlich and Stock, broadcast by mobile agents in dynamic networks: Theoretical
+    Computer Science (2026), after the SAND 2025 brief announcement.
+  - Jawhar and Kranakis, capturing a moving target on star graphs, and Kumar, Molla, Pattanayak
+    and Pramanick, grid dispersion: ICDCN 2027 (DOIs registered, dated 3 January 2027). The
+    dispersion settings no longer mark the grid result as a preprint.
+  - The journal and ICDCN texts were not seen; the versions read are the arXiv ones.
+
 ## 2026-12-09 — Black hole search by particles
 
 ### New problems

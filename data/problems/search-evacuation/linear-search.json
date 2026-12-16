@@ -2052,6 +2052,10 @@
     {
       "ref": "Dobrev2026Pebbles",
       "note": "The cow-path problem for a deterministic finite-state agent with pebbles on the discrete infinite line. Its results are a setting of *Treasure hunt* in the graph model (finite-state agent with pebbles on the infinite path): 2 pebbles are necessary, and $\\Theta(d\\log d)$ steps are necessary and sufficient with $O(\\log\\log d)$ pebbles. Read (publisher version)."
+    },
+    {
+      "ref": "Krizanc2026Randomness",
+      "note": "One robot on the line that may use only $b$ unbiased random bits (they write $k$), against a target placed in advance at unknown $x$ with $|x| \\ge 1$ (their $t$); the measure is the worst expected ratio. With $h = 2^{b-1}$ the optimal ratio is exactly $f(b) = 1 + 2^{1-b}\\min_{z>1} z(z^h+1)/(z-1)$ (Corollary 4.3: an upper bound by geometric search with one of $2^b$ equally spaced offsets, Theorem 4.1, and a matching lower bound, Theorem 4.2). So $f(0) = 9$, one bit gives $4 + 2\\sqrt2 \\approx 6.8284$ (Corollary 3.5), and $f(b) = R^*(1 + 2^{-b} + O(4^{-b}))$ where $R^* \\approx 4.5911$ is the ratio of [Kao1996Randomized] (Theorem 4.5); $\\log_2(R^*/\\delta) + O(1)$ bits are necessary and sufficient for ratio $R^* + \\delta$ (Corollary 4.6). Read (arXiv v1)."
     }
   ],
   "simulator": [
