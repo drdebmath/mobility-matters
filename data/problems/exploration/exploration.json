@@ -1166,12 +1166,18 @@
           "role": "other",
           "time": "O(n^{3/2}\\sqrt{\\overline{\\Delta}\\log n})",
           "note": "Theorem 1.3 (arXiv v2), from every start node, for every always-connected temporal graph with $n^2$ snapshots, where $\\overline{\\Delta}$ (their $D$) is the average temporal maximum degree: the average over the nodes $v$ of the largest degree of $v$ in any snapshot. If every snapshot has maximum degree at most $\\Delta$ then $\\overline{\\Delta} \\le \\Delta$, which gives $O(n^{3/2}\\sqrt{\\Delta\\log n})$ (Corollary 1.4), and $O(n^{3/2}\\sqrt{\\log n})$ for constant $\\Delta$ against the $O(n^{7/4})$ of Erlebach, Kammer, Luo, Sajenko and Spooner. An underlying graph with $m$ edges has $\\overline{\\Delta} \\le 2m/n$ (Corollary 1.5, stated for average degree), which gives $O(n\\sqrt{m\\log n})$: $O(n^{3/2}\\sqrt{\\log n})$ for planar underlying graphs and $O(n^{3/2}\\sqrt{\\mathrm{tw}\\log n})$ for treewidth $\\mathrm{tw}$, against $O(n^{1.8}\\log n)$ and $O(n^{1.5}\\mathrm{tw}^{1.5}\\log n)$ [Erlebach2021Temporal] and $O(n^{7/4}\\log n)$ and $O(\\mathrm{tw}\\,n^{3/2}\\log n)$ by Adamson, Gusev, Malyshev and Zamaraev, the last three as reported by [Bastide2025Improved]. The bound is below $n^2$ when $\\overline{\\Delta} = o(n/\\log n)$. The key lemma: any set $X$ of nodes contains two nodes joined by a temporal walk within $2\\overline{\\Delta}n/|X|+1$ steps (Lemma 1.8); in each block of $n$ steps a walk then visits about $\\sqrt{|X|/(\\overline{\\Delta}\\log|X|)}$ of the $|X|$ nodes not yet visited (Lemma 3.2). The authors state, without a detailed proof, that the walk can be computed in polynomial time. Preprint."
+        },
+        {
+          "ref": "Meintrup2026Nearly",
+          "role": "other",
+          "time": "O(\\overline{\\Delta}n\\log^3(1+n/\\overline{\\Delta}))",
+          "note": "Theorem 1 (arXiv v1), for every always-connected temporal graph with a sufficiently long lifetime, where $\\overline{\\Delta}$ (their $D$) is the average temporal maximum degree; the walk is computed deterministically in polynomial time (Proposition 2). Each node is first split into a path of copies so that every snapshot has maximum degree $O(\\overline{\\Delta})$ (Lemma 2.2). In each phase a walk over blocks of growing length, chosen by a flow argument and the method of conditional expectations, visits an $\\Omega(1/(\\overline{\\Delta}\\log(1+n/\\overline{\\Delta})))$ fraction of the unvisited nodes (Corollary 3.5). The walk starts where the algorithm chooses; from a given start node it needs at most $n-1$ more steps (Lemma 2.1; our remark). It gives $O(n\\log^3 n)$ for bounded snapshot degree and for underlying graphs with $O(n)$ edges (planar, bounded treewidth, excluding a fixed minor), against $O(n^{3/2}\\sqrt{\\log n})$ [Bastide2025Improved]. Preprint."
         }
       ],
       "optimality": {
         "time": {
           "status": "tight",
-          "note": "$\\Theta(n^2)$ in the worst case. When every snapshot has maximum degree at most $\\Delta$ the bounds are $\\Omega(\\Delta n(1+\\log(n/\\Delta)))$ [Carnevale2026Hiding] and $O(n^{3/2}\\sqrt{\\Delta\\log n})$ [Bastide2025Improved], a polynomial gap (factor about $\\sqrt{n/\\Delta}$)."
+          "note": "$\\Theta(n^2)$ in the worst case. When every snapshot has maximum degree at most $\\Delta$ the bounds are $\\Omega(\\Delta n(1+\\log(n/\\Delta)))$ [Carnevale2026Hiding] and $O(\\Delta n\\log^3(1+n/\\Delta))$ [Meintrup2026Nearly], a gap of a factor $O(\\log^2(1+n/\\Delta))$; both are preprints."
         },
         "memory": {
           "status": "unknown",
@@ -1179,8 +1185,8 @@
         }
       },
       "open": [
-        "Tight bounds when the underlying graph is a grid, has bounded degree or is planar [Erlebach2021Temporal]. For bounded degree and for planar underlying graphs the best bounds known are $\\Omega(n\\log n)$ and $O(n^{3/2}\\sqrt{\\log n})$ [Bastide2025Improved]; the upper bound holds for grids too.",
-        "For underlying maximum degree $\\Delta$, close the gap between $\\Omega(\\Delta n(1+\\log(n/\\Delta)))$ [Carnevale2026Hiding] and $O(\\min\\{n^2, n^{3/2}\\sqrt{\\Delta\\log n}\\})$ [Bastide2025Improved]; for constant $\\Delta$ the bounds are $\\Omega(n\\log n)$ and $O(n^{3/2}\\sqrt{\\log n})$. The upper bound needs only that every snapshot has maximum degree at most $\\Delta$.",
+        "Tight bounds when the underlying graph is a grid, has bounded degree or is planar [Erlebach2021Temporal]. For bounded degree and for planar underlying graphs the best bounds known are $\\Omega(n\\log n)$ and $O(n\\log^3 n)$ [Meintrup2026Nearly]; the upper bound holds for grids too.",
+        "For underlying maximum degree $\\Delta$, close the factor $O(\\log^2(1+n/\\Delta))$ between $\\Omega(\\Delta n(1+\\log(n/\\Delta)))$ [Carnevale2026Hiding] and $O(\\Delta n\\log^3(1+n/\\Delta))$ [Meintrup2026Nearly]; for constant $\\Delta$ the bounds are $\\Omega(n\\log n)$ and $O(n\\log^3 n)$. The upper bound needs only that every snapshot has maximum degree at most $\\Delta$.",
         "When at most $\\mu$ edges are missing in each snapshot, remove the factor $\\mu$ between $O(\\mu n\\log\\mu)$ [Lahtin2026Exploration] and $\\Omega(n\\log\\mu)$ (as reported by [Lahtin2026Exploration])."
       ],
       "notes": "This is a centralised planning problem rather than a distributed one, but it gives the baseline for what any agent could do in a temporal graph.\n\nThe worst case $\\Theta(n^2)$ needs nodes of degree $\\Omega(n)$ in the snapshots and a dense underlying graph. Bastide, Groenland, Michel, Rambaud and Smolarova [Bastide2025Improved] bound exploration by the average temporal maximum degree $\\overline{\\Delta}$, which is at most the maximum degree of every snapshot and at most the average degree of the underlying graph, and so treat bounded snapshot degree, planar, bounded-treewidth and sparse underlying graphs with one argument. Allowed two moves per step (a model not catalogued here), the agent explores every always-connected temporal graph within $O(n^{3/2}\\sqrt{\\log n})$ steps, as each snapshot squared has a spanning tree of maximum degree 3 [Bastide2025Improved]. For snapshots drawn independently from a distribution over connected graphs, the same paper gives expected exploration time $O(\\overline{\\Delta}n\\log^3 n)$ (Theorem 1.6), with $\\overline{\\Delta}$ taken over all graphs of positive probability; see [Baguley2025Temporal] under further reading.",
@@ -1388,6 +1394,10 @@
     {
       "ref": "Rivest1993Homing",
       "note": "Rivest and Schapire learn an unknown finite automaton, a directed graph whose arcs are labelled by actions and whose nodes show outputs, from its input/output behaviour alone, without a reset that returns it to a start state; their motivating example is a robot in an unfamiliar environment. The key tool is a homing sequence, a sequence of actions whose observed outputs determine the state reached. With a teacher who answers wrong conjectures by counterexamples, the algorithm outputs a correct description with any prescribed probability of success, in time polynomial in the size of the automaton, the length of the longest counterexample and the logarithm of the inverse failure probability. For permutation automata they give probabilistic algorithms that need no teacher. [Bender1994Team] introduce a homing sequence for two agents and need no teacher. Read: abstract and first page (scanned journal version)."
+    },
+    {
+      "ref": "Erlebach2026Exploring",
+      "note": "Computing a fastest exploration of a temporal graph whose schedule is known, exactly: an algorithm whose time is $\\chi\\cdot 2^{O(\\xi+\\zeta)}\\cdot n^{O(1)}$ times the lifetime, where $\\xi$ counts the start and the nodes of the underlying graph of degree other than two, $\\zeta$ the chains of length at least two between them, and $\\chi$ the sets of chain edges whose removal keeps the underlying graph connected (Theorem 10; their $b$, $\\beta$ and $p$). So the problem is polynomial when $\\chi = n^{O(1)}$ and $\\xi = O(\\log n)$ (Proposition 25), which covers the class conjectured maximal by Aaron and coauthors, and a class with superpolynomially many spanning trees (Example 24) refutes the maximality. Read in part (arXiv v1)."
     }
   ],
   "figure": {

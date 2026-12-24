@@ -1162,6 +1162,10 @@
       "note": "The same patrol scheduling on a weighted metric graph: a $5h$-approximation for one robot (Theorem 1) and an $O(kh)$-approximation for $k$ robots (Theorem 2), with $h = \\log_2\\frac{w_{\\max}}{w_{\\min}} + 1$, improving on [Afshani2021Approximation]. Read (HAL version)."
     },
     {
+      "ref": "Chen2026Exact",
+      "note": "Centralised patrol scheduling of the $N$ vertices of a tree with positive edge lengths by $k$ robots of speed at most 1, minimising the longest time a vertex stays unvisited: some optimal schedule deletes edges and sends equally spaced robots around depth-first tours of the components, with robots standing still on single vertices (Theorem 1). The fewest robots for a given latency are found in $O(N)$ operations (Corollary 5), and an exact optimum for integral lengths in $O(N\\log(2+Wk)+k)$ for total length $W$ (Theorem 7). Read in part (arXiv v1)."
+    },
+    {
       "ref": "Oshrat2020Adversarial",
       "note": "Adversarial fence patrolling: non-uniform probabilistic policies along an open polyline raise the minimal probability of detecting a penetration above uniform ones (AAAI). Abstract read."
     },

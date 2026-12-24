@@ -2041,6 +2041,10 @@
       "note": "Online exploration by 2 to 4 agents that share what they see, on cycles and tadpole graphs, for the time and for the longest walk: optimal ratios in several cases (1 with two agents on cycles for the longest walk). Abstract read."
     },
     {
+      "ref": "Higashikawa2026Online",
+      "note": "Two searchers that start and end at the origin, with write-read communication (notes left at nodes): a 2-competitive algorithm for unicyclic graphs whose edge weights are metric (Theorem 1), and no deterministic algorithm is better than 2-competitive on unit-weight tadpole graphs, even with complete communication and reversal inside edges (Theorem 2). This raises the lower bound $3/2$ of [vandenAkker2024Multiagent] for two searchers; the setting is not catalogued, as the problem has no team axis. Read (arXiv v1)."
+    },
+    {
       "ref": "Bockenhauer2018Graph",
       "note": "Advice complexity of online exploration in the fixed graph scenario (directed or undirected, cyclic or not, unit or individual costs): how many bits of advice an optimal tour needs. A preprint; abstract read."
     },

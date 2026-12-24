@@ -42,7 +42,7 @@
         "variant": "line",
         "ref": "Alpern2026Line",
         "idea": "Put the robots at $0$ and $2$, so $L = 2$. Each robot repeats the four unit moves right, left, left, right, measured in its own orientation, and before each block of four moves it flips a fair coin, privately, to decide whether to mirror the block. In each of the four combinations of mirrorings the robots meet at time 1 or at time 3, each with probability $1/4$, or are back at their starting points after the four moves [Alpern2026Line].",
-        "analysis": "The mean $m$ satisfies $m = 1/4 + 3/4 + (4+m)/2$, so $m = 6$. The best strategies are much subtler. Han, Du, Vera and Zuluaga showed that robots may restrict themselves to unit-speed walks that turn only at integer times, and found $4.1520 < V < 4.2574$ for the optimal value $V$ at $L = 2$ [Han2008Improved] (as reported by [Alpern2026Line]). Alpern, Du, Han and Leone prove that every optimal strategy turns only at integer times (Theorem 2.2) and enclose $V$ between $4.2504196$ and $4.2506745$ with a computer-assisted proof (Theorem 1.2).",
+        "analysis": "The mean $m$ satisfies $m = 1/4 + 3/4 + (4+m)/2$, so $m = 6$. The best strategies are much subtler. Han, Du, Vera and Zuluaga showed that robots may restrict themselves to unit-speed walks that turn only at integer times, and found $4.1520 < V < 4.2574$ for the optimal value $V$ at $L = 2$ [Han2008Improved] (as reported by [Alpern2026Line]). Alpern, Du, Han and Leone prove that every optimal strategy turns only at integer times (Theorem 2.2) and that $V \\ge 4.2506665$, with a computer-assisted proof (Theorem 1.1); Georgiou's strategies give $V < 4.2506685$ [Georgiou2026New].",
         "why_it_matters": "Han and coauthors conjectured $V = 17/4$ in 2008. The new lower bound $V > 4.25$ refutes it."
       },
       {
@@ -89,7 +89,7 @@
       "definition": "what a robot may use to choose its next move: its whole private history, or (oblivious self-distance strategies) only its position relative to its own start"
     }
   ],
-  "history": "Alpern proposed rendezvous search in 1976 [Cembrano2026Faster]. Anderson and Weber studied $n$ discrete locations and proposed their wait-or-tour strategy [Anderson1990Rendezvous]; it is optimal for two locations and, by Weber's semidefinite argument, for three [Weber2012Three]. Weber improved on it for four locations in an arXiv note of 2009, and Cembrano, Fischer and Klimm for every finite $n \\ge 4$ [Cembrano2026Faster]. Dani, Hayes, Moore and Russell proved that a common strategy needs at least $0.6389\\,n - o(n)$ expected steps, above the $n/2$ of assigned roles [Dani2016Codes]. On the line, Han, Du, Vera and Zuluaga reduced the problem to walks that turn at integer times and conjectured the value $17/4$ [Han2008Improved]. In December 2026 a group of preprints, most with computer-checked certificates, refuted three conjectures: the asymptotic optimality of Anderson and Weber's strategy [Du2026Anderson] [Cembrano2026Asymptotics], the value $17/4$ on the line [Alpern2026Line], and the optimality of coin-half-tour on the circle [Du2026Circle]. A peer-reviewed paper of the same year measures what memory is worth on the line [Georgiou2026Symmetric].",
+  "history": "Alpern proposed rendezvous search in 1976 [Cembrano2026Faster]. Anderson and Weber studied $n$ discrete locations and proposed their wait-or-tour strategy [Anderson1990Rendezvous]; it is optimal for two locations and, by Weber's semidefinite argument, for three [Weber2012Three]. Weber improved on it for four locations in an arXiv note of 2009, and Cembrano, Fischer and Klimm for every finite $n \\ge 4$ [Cembrano2026Faster]. Dani, Hayes, Moore and Russell proved that a common strategy needs at least $0.6389\\,n - o(n)$ expected steps, above the $n/2$ of assigned roles [Dani2016Codes]. On the line, Han, Du, Vera and Zuluaga reduced the problem to walks that turn at integer times and conjectured the value $17/4$ [Han2008Improved]. In December 2026 a group of preprints, most with computer-checked certificates, refuted three conjectures: the asymptotic optimality of Anderson and Weber's strategy [Du2026Anderson] [Cembrano2026Asymptotics], the value $17/4$ on the line [Alpern2026Line] [Georgiou2026New], and the optimality of coin-half-tour on the circle [Du2026Circle]. A peer-reviewed paper of the same year measures what memory is worth on the line [Georgiou2026Symmetric].",
   "measures": [
     {
       "id": "time",
@@ -246,18 +246,18 @@
         "domain": "line",
         "memory": "full"
       },
-      "summary": "At known distance $L$ the least expected meeting time is $V L/2$ with $4.2504196 < V < 4.2506745$, which refutes the conjecture $V = 17/4$.",
+      "summary": "At known distance $L$ the least expected meeting time is $V L/2$ with $4.2506665 < V < 4.2506685$, which refutes the conjecture $V = 17/4$.",
       "lower_bounds": [
         {
           "measure": "time",
-          "bound": "4.2504196\\,L/2",
+          "bound": "4.2506665\\,L/2",
           "ref": "Alpern2026Line",
           "bottleneck": "common strategy",
           "preconditions": [
             "every common strategy with unbounded private memory and speed at most 1",
             "known initial distance; no common orientation",
-            "computer-assisted (Theorem 1.2, proved as Theorem 9.1); certificates not re-run",
-            "a preprint (v3); its v1 gave a weaker interval that contained $17/4$"
+            "computer-assisted (Theorem 1.1 of v4: $V \\ge 4.250666578$, already for meeting times capped at 138); certificates not re-run",
+            "a preprint (v4); its v1 gave an interval that contained $17/4$, its v3 the lower bound $4.2504196$"
           ]
         }
       ],
@@ -270,22 +270,28 @@
         },
         {
           "ref": "Alpern2026Line",
+          "role": "other",
+          "time": "4.2506690\\,L/2",
+          "note": "Theorem 1.1 (v4): a finite strategy with private restarts of mean at most $4.250668911$, within $0.000055\\%$ of the optimum. Theorem 1.2 lists the walks of length eight used by every optimal strategy; $V$ is attained and is the sum of an absolutely convergent series of rationals (Theorem A.1). v3 had $4.2506745$. A preprint."
+        },
+        {
+          "ref": "Georgiou2026New",
           "role": "best",
-          "time": "4.2506745\\,L/2",
-          "note": "Current best (Theorem 1.2): a renewal strategy that changes the continuation and probability of selected private histories, within $0.006\\%$ of the optimum. $V$ is attained and is the sum of an absolutely convergent series of rationals (Theorem 1.1). A preprint (v3)."
+          "time": "4.2506685\\,L/2",
+          "note": "Current best (Theorem 2.2, upper bound $4.25066844159893$, proved in Section 3): the robots repeatedly draw a movement from a finite hitting family, in which any two distinct movements meet, and restart when they drew the same one. Found independently of [Alpern2026Line]; its lower bound $4.25054104$ (Theorem 2.2, from a relaxation that reveals positions after a set number of moves) is below theirs. Uniform draws from such families approach $V$ (Theorem 2.3), which proves the first part of the conjecture of [Han2008Improved] in a stronger form. A preprint; exact rational certificates, not re-run."
         }
       ],
       "optimality": {
         "time": {
           "status": "gap",
-          "note": "Constant gap: $V$ is known to within $0.000255$ (computer-assisted)."
+          "note": "Constant gap: $V$ is known to within $0.0000019$, from the lower bound of [Alpern2026Line] and the upper bound of [Georgiou2026New] (both computer-assisted preprints)."
         }
       },
       "open": [
-        "The exact value of $V$; the series of Theorem 1.1 of [Alpern2026Line] gives neither a closed form nor a way to test equality with either bound.",
-        "When the robots do not know $L$, the least expected meeting time is only known to lie between $4.152\\,L/2$ and $13.93\\,L/2$ (as reported by [Georgiou2026Symmetric]; the upper bound is due to Klimm and coauthors, not in the catalogue)."
+        "The exact value of $V$; the series of Theorem A.1 of [Alpern2026Line] gives neither a closed form nor a way to test equality with either bound.",
+        "When the robots do not know $L$, the least expected meeting time is only known to lie between $4.2505\\,L/2$ (Section 2.3 of [Georgiou2026New], from the known-distance bound) and $13.93\\,L/2$ (Klimm and coauthors, not in the catalogue, as reported by [Georgiou2026Symmetric] and [Georgiou2026New])."
       ],
-      "notes": "At distance $L$ and speed at most $v$ the value is $VL/(2v)$; the papers normalise $L = 2$. Every optimal strategy moves at unit speed and turns only at integer times (Theorem 2.2 of [Alpern2026Line]). Checked against the full text of [Alpern2026Line] (arXiv v3, Sections 1 to 3; the certificates of Sections 8 to 14 were not re-run); [Han2008Improved] was not read.",
+      "notes": "At distance $L$ and speed at most $v$ the value is $VL/(2v)$; the papers normalise $L = 2$. Every optimal strategy moves at unit speed and turns only at integer times (Theorem 2.2 of [Alpern2026Line]). Checked against the full texts of [Alpern2026Line] (arXiv v3, Sections 1 to 3, and v4, Sections 1 and 2) and [Georgiou2026New] (v2, Sections 1 and 2); no certificate was re-run; [Han2008Improved] was not read.",
       "status": "verified"
     },
     {

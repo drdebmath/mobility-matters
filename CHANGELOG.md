@@ -3,6 +3,40 @@
 What changed in each version of the atlas, newest first. Versions are dated; the website
 footer and the book's title page show the current one.
 
+## 2026-12-23 — Rendezvous on the line, temporal exploration
+
+### New settings and results
+
+- **Symmetric rendezvous search, line at known distance.** The value is now enclosed in
+  $4.2506665 < V < 4.2506685$, from $4.2504196 < V < 4.2506745$. The lower bound is from the
+  fourth version of Alpern, Du, Han and Leone and the upper bound from Georgiou, who found his
+  bounds independently and also shows that uniform draws from finite families of movements
+  approach $V$. Both are preprints with computer-checked certificates that were not re-run.
+- **Exploration, temporal graphs with known schedule.** Meintrup explores every always-connected
+  temporal graph in $O(\overline{\Delta}n\log^3(1+n/\overline{\Delta}))$ steps, where
+  $\overline{\Delta}$ is the average temporal maximum degree. This is within a factor
+  $O(\log^2(1+n/\Delta))$ of Carnevale's lower bound, and gives $O(n\log^3 n)$ for bounded degree
+  and for planar underlying graphs (from $O(n^{3/2}\sqrt{\log n})$). A preprint.
+
+### References
+
+- **New further reading (all preprints).**
+  - **Exploration.** Erlebach, Marica and Thielen: an exact algorithm for fastest temporal
+    exploration parameterised by the structure of the underlying graph, which refutes the
+    maximality part of a conjecture of Aaron and coauthors.
+  - **Online exploration.** Higashikawa and Okayama: with two searchers the optimal competitive
+    ratio on unicyclic graphs with metric weights is 2.
+  - **Leader election by particles.** Artmann, Kokkou, Michail, Padalkin and Rosenbaum: limits
+    and fast algorithms for leader election with reconfigurable circuits on arbitrary graphs.
+  - **Patrolling.** Chen, Hon, Hung and Yang: exact patrol schedules for $k$ robots on trees.
+  - **Centralised transformations.** Nöllenburg, Parada, Sorge and Wulms: shortest
+    reconfiguration is W[1]-hard for cubes and fixed-parameter tractable for squares.
+- **New further reading (peer reviewed).** **Linear search.** Coleman, Ivanov, Kranakis, Krizanc
+  and Morales-Ponce (TCS; SIROCCO 2025): with $q$ search modes, of which only one detects the
+  target, the optimal competitive ratio is known exactly for every $q$.
+- **Published version.** Chakraborty, Goswami and Ghosh, min-max gathering on the infinite grid:
+  now cited as the *Theoretical Computer Science* article.
+
 ## 2026-12-16 — Symmetric rendezvous search, consensus by particles
 
 ### New problems

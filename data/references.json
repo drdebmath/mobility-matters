@@ -12232,11 +12232,13 @@
       "Satakshi Ghosh"
     ],
     "title": "Min-Max Gathering on Infinite Grid",
-    "kind": "preprint",
-    "venue": "arXiv preprint",
-    "year": 2024,
+    "kind": "journal",
+    "venue": "Theoretical Computer Science, article 116368",
+    "year": 2026,
     "arxiv": "2410.11966",
-    "note": "Found by the backfill search of 27 October 2026; abstract read."
+    "note": "Found by the backfill search of 27 October 2026; abstract read. Journal version (registered in Crossref on 23 December 2026, no volume yet) found on 23 December 2026 by title and authors; journal text not seen.",
+    "first_year": 2024,
+    "doi": "10.1016/j.tcs.2026.116368"
   },
   "Das2019Gathering": {
     "authors": [
@@ -14272,8 +14274,8 @@
     "venue": "arXiv preprint",
     "year": 2026,
     "arxiv": "2612.11977",
-    "read": "arXiv v3 (15 December 2026)",
-    "note": "Preprint, not peer reviewed. Three versions in eight days: v1 (7 December 2026, by Alpern, Du and Leone, titled “Structural Certificates and Bounds for Symmetric Rendezvous on the Line”) gave $4.24942 < R < 4.25069$, an interval that contains $17/4$; v3 (15 December 2026) adds Han and excludes $17/4$. Found by the arXiv listing sweep of 16 December 2026; v3 read (Sections 1 and 2 and the statements of the later sections). The bounds rest on computer-checked certificates in the ancillary files, which were not downloaded and not re-run."
+    "read": "arXiv v4 (21 December 2026)",
+    "note": "Preprint, not peer reviewed. Three versions in eight days: v1 (7 December 2026, by Alpern, Du and Leone, titled “Structural Certificates and Bounds for Symmetric Rendezvous on the Line”) gave $4.24942 < R < 4.25069$, an interval that contains $17/4$; v3 (15 December 2026) adds Han and excludes $17/4$ with $4.2504196 < V < 4.2506745$; v4 (21 December 2026) narrows this to $4.250666578 \\le V \\le 4.250668911$ and renumbers the theorems. Found by the arXiv listing sweep of 16 December 2026; v3 read (Sections 1 and 2 and the statements of the later sections), and v4 read (Sections 1 and 2, the statements of the later sections and of Appendix A). The bounds rest on computer-checked certificates in the ancillary files, which were not downloaded and not re-run."
   },
   "Cembrano2026Asymptotics": {
     "authors": [
@@ -14367,5 +14369,122 @@
     "year": 2026,
     "arxiv": "2604.02058",
     "note": "Preprint (v4, 10 December 2026, math.OC), not peer reviewed; earlier versions were titled \"Faster symmetric rendezvous on four or more locations\". Read at the level of the abstract, the introduction and Theorem 1 (an improvement over the Anderson–Weber strategy for every finite $n \\ge 4$)."
+  },
+  "Georgiou2026New": {
+    "authors": [
+      "Konstantinos Georgiou"
+    ],
+    "title": "New Methods for Symmetric Rendezvous on the Line: Improved Bounds and a Structural Result",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.32578",
+    "note": "Preprint (v2, 22 December 2026), not peer reviewed. Found by `discover.py` on 23 December 2026; Sections 1 and 2 read, with the statements of Sections 3 to 5. The bounds rest on exact rational certificates that were not re-run."
+  },
+  "Higashikawa2026Online": {
+    "authors": [
+      "Yuya Higashikawa",
+      "Daiki Okayama"
+    ],
+    "title": "Online Exploration of Unicyclic Graphs with Two Searchers under Metric Edge Weights",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.33573",
+    "note": "Preprint (v1, 20 December 2026), not peer reviewed. Found by the arXiv listing sweep of 23 December 2026; full text read."
+  },
+  "Meintrup2026Nearly": {
+    "authors": [
+      "Johannes Meintrup"
+    ],
+    "title": "Nearly Tight Bounds for Temporal Exploration",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.34952",
+    "note": "Preprint (v1, 21 December 2026), not peer reviewed. Found by the arXiv listing sweep of 23 December 2026; full text read."
+  },
+  "Erlebach2026Exploring": {
+    "authors": [
+      "Thomas Erlebach",
+      "Edina Marica",
+      "Clemens Thielen"
+    ],
+    "title": "Exploring One Chain at a Time: A Structural Approach to Optimal Temporal Graph Exploration",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.37535",
+    "note": "Preprint (v1, 22 December 2026), not peer reviewed. Found by the arXiv listing sweep of 23 December 2026; read in part (Sections 1 and 2, the statements of Section 3, Section 3.3 and the conclusion)."
+  },
+  "Artmann2026Fast": {
+    "authors": [
+      "Matthias Artmann",
+      "Maria Kokkou",
+      "Othon Michail",
+      "Andreas Padalkin",
+      "Will Rosenbaum"
+    ],
+    "title": "Fast Computation and Its Limits in Graphical Reconfigurable Circuits: Decision, Leader Election, and Matching",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.37302",
+    "note": "Preprint (v1, 22 December 2026), not peer reviewed. Found by `discover.py` on 23 December 2026; read in part (Sections 1 and 2 and the leader election section; the decision and matching sections only by their statements)."
+  },
+  "Chen2026Exact": {
+    "authors": [
+      "Li-Hsuan Chen",
+      "Wing-Kai Hon",
+      "Ling-Ju Hung",
+      "Hao-Tsung Yang"
+    ],
+    "title": "Exact Multi-Robot Patrol Scheduling on Trees via a Linear-Time Feasibility Algorithm",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.30154",
+    "note": "Preprint (v1, 18 December 2026), not peer reviewed. Found by the arXiv listing sweep of 23 December 2026; read in part (Sections 1 and 2 and the theorem statements)."
+  },
+  "Nollenburg2026Parameterized": {
+    "authors": [
+      "Martin Nöllenburg",
+      "Irene Parada",
+      "Manuel Sorge",
+      "Jules Wulms"
+    ],
+    "title": "Parameterized Complexity of Connected Robot Reconfiguration",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.26684",
+    "note": "Preprint (v1, 16 December 2026), not peer reviewed. Found by the arXiv listing sweep of 23 December 2026; read in part (Sections 1 to 3 and the statements of Section 4). The paper declares that AI systems produced the main proof ideas of its Theorem 5 and helped write its technical sections."
+  },
+  "Coleman2026Multimodal": {
+    "authors": [
+      "Jared Coleman",
+      "Dmitry Ivanov",
+      "Evangelos Kranakis",
+      "Danny Krizanc",
+      "Oscar Morales-Ponce"
+    ],
+    "title": "Multimodal search on a line",
+    "kind": "journal",
+    "venue": "Theoretical Computer Science 1093, article 116360",
+    "year": 2027,
+    "first_year": 2025,
+    "doi": "10.1016/j.tcs.2026.116360",
+    "arxiv": "2502.07000",
+    "read": "arXiv v2 (28 February 2025), the full version",
+    "versions": [
+      {
+        "kind": "conference",
+        "venue": "SIROCCO 2025, LNCS, pp. 245–261",
+        "year": 2025,
+        "doi": "10.1007/978-3-031-91736-3_15",
+        "title": "Multimodal Search on a Line"
+      }
+    ],
+    "note": "Journal version registered in Crossref on 16 December 2026 (issue dated February 2027), found by the journal sweep of 23 December 2026; journal text not seen. Read in part in the arXiv full version (Sections 1 and 2 and the theorem statements)."
   }
 }

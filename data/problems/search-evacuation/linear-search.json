@@ -2056,6 +2056,10 @@
     {
       "ref": "Krizanc2026Randomness",
       "note": "One robot on the line that may use only $b$ unbiased random bits (they write $k$), against a target placed in advance at unknown $x$ with $|x| \\ge 1$ (their $t$); the measure is the worst expected ratio. With $h = 2^{b-1}$ the optimal ratio is exactly $f(b) = 1 + 2^{1-b}\\min_{z>1} z(z^h+1)/(z-1)$ (Corollary 4.3: an upper bound by geometric search with one of $2^b$ equally spaced offsets, Theorem 4.1, and a matching lower bound, Theorem 4.2). So $f(0) = 9$, one bit gives $4 + 2\\sqrt2 \\approx 6.8284$ (Corollary 3.5), and $f(b) = R^*(1 + 2^{-b} + O(4^{-b}))$ where $R^* \\approx 4.5911$ is the ratio of [Kao1996Randomized] (Theorem 4.5); $\\log_2(R^*/\\delta) + O(1)$ bits are necessary and sufficient for ratio $R^* + \\delta$ (Corollary 4.6). Read (arXiv v1)."
+    },
+    {
+      "ref": "Coleman2026Multimodal",
+      "note": "One searcher of speed 1 with $q$ search modes (their $p$); the target is detected only when the searcher passes it in the right mode, which it does not know, so every point must be swept $q$ times ($q = 1$ is the cow-path problem). The optimal competitive ratio is $2q+3+\\sqrt{8(q+1)}$ for odd $q$ (Theorems 1 and 3) and, for even $q$, the root $c$ of $(c-1)^4 - 4q(c+1)^2(c-q-1) = 0$ above $2q+1+\\sqrt{8q}$ (Theorems 2, 4 and 5), between $2q+3+\\sqrt{8(q-1)}$ and $2q+3+\\sqrt{8q}$. The optimal searchers turn infinitely often in finite time; strategies with finitely many turns come within any $\\varepsilon$ (Theorems 6 and 7). Read in part (arXiv v2)."
     }
   ],
   "simulator": [

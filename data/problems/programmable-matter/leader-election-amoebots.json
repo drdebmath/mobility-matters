@@ -2356,6 +2356,10 @@
     {
       "ref": "Gastineau2020Leader",
       "note": "Deterministic leader election for particles on the face-centred cubic grid, in three dimensions: one algorithm assumes a special initial configuration, the other works for every connected structure that is electable in the authors' sense (Theorem 3.6); also identifiers that differ within distance $\\ell$, with memory independent of $n$. Read (arXiv v1)."
+    },
+    {
+      "ref": "Artmann2026Fast",
+      "note": "Reconfigurable circuits on arbitrary graphs rather than particle structures (the graphical model of Emek, Gil and Harlev). No deterministic algorithm elects a leader on a graph whose nodes are not all distinguishable by their views (Theorem 12); with identifiers it needs $\\Omega(\\log n)$ rounds on paths when each edge has a constant number of pins (Theorem 15); on a fixed global circuit even a Las Vegas algorithm with identifiers cannot finish within $o(\\log n)$ rounds with high probability (Theorem 18). On complete graphs a leader is elected in $O(\\log\\log n)$ rounds with probability $1-o(1)$ (Theorem 26), against the $\\Theta(\\log n)$ of [Feldmann2022Coordinating]. Read in part (arXiv v1)."
     }
   ],
   "simulator": [
