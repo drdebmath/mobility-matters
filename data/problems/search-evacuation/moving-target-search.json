@@ -241,6 +241,17 @@
             "as reported by [Coleman2022Line] (Theorem 6) and [Jawhar2025Linear]; the book was not read"
           ],
           "note": "At $u = 0$ it is the bound 9 of linear search."
+        },
+        {
+          "measure": "time",
+          "bound": "\\frac{(3+u)^2}{(1-u)^2}",
+          "ref": "Kranakis2026Searching",
+          "bottleneck": "unknown distance",
+          "preconditions": [
+            "the case $k = 1$, $f = 0$ of Theorem 3.1, for every trajectory of speed at most 1",
+            "target at distance at least 1"
+          ],
+          "note": "A full proof, in a preprint."
         }
       ],
       "results": [
@@ -260,7 +271,52 @@
       "open": [
         "Tight bounds when the robot does not know whether the target moves toward or away from the origin [Coleman2022Line]."
       ],
-      "notes": "Draft because the source of the bound, the book of Alpern and Gal, was not read; [Coleman2022Line] state the result without proof. At $u = 0$ the zigzag is the doubling strategy of linear search.",
+      "notes": "Draft because the source of the bound, the book of Alpern and Gal, was not read; [Coleman2022Line] state the result without proof. At $u = 0$ the zigzag is the doubling strategy of linear search. The case $k = 1$, $f = 0$ of [Kranakis2026Searching] (Corollary 3.9) proves the ratio in full, upper and lower bound; a preprint.",
+      "status": "draft"
+    },
+    {
+      "id": "line-crash-away-speed",
+      "title": "$k$ robots on a line, $f$ crash faults, away, $u$ known",
+      "assumptions": {
+        "faults": "crash",
+        "speeds": "equal",
+        "domain": "line",
+        "robots": "any",
+        "direction": "away",
+        "knowledge": "speed"
+      },
+      "summary": "With $k$ robots of which $f$ may silently fail to detect the target, the optimal ratio for a target moving away at known speed $u$ is known exactly; at $u = 0$ it is the ratio of linear search with crash faults.",
+      "lower_bounds": [
+        {
+          "measure": "time",
+          "bound": "1+2\\frac{\\rho^{\\rho}}{(\\rho-1)^{\\rho-1}}\\cdot\\frac{(1+u)^{\\rho-1}}{(1-u)^{\\rho}}",
+          "ref": "Kranakis2026Searching",
+          "bottleneck": "faulty reports",
+          "preconditions": [
+            "$\\rho = 2(f+1)/k$, for $f < k < 2f+2$; ratio 1 if $k \\ge 2f+2$",
+            "deterministic algorithms; every trajectory of speed at most 1, with waiting and reversals (Theorem 3.1)",
+            "holds also with communication, as long as a faulty robot looks reliable until it reports"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ref": "Kranakis2026Searching",
+          "role": "best",
+          "time": "1+2\\frac{\\rho^{\\rho}}{(\\rho-1)^{\\rho-1}}\\cdot\\frac{(1+u)^{\\rho-1}}{(1-u)^{\\rho}}",
+          "note": "Introductory and current best (Theorem 2.1, Corollary 3.9): proportional schedules whose turning points lie on a cone in space and time, with expansion factor adapted to $u$; no communication. The paper writes the ratio with $\\rho - 1 = (2f+2-k)/k$. The target starts at distance at least 1, and the ratio is measured against $D/(1-u)$ for initial distance $D$."
+        }
+      ],
+      "optimality": {
+        "time": {
+          "status": "tight",
+          "note": "Matching bounds; the moving target multiplies the excess over 1 of the stationary ratio by $(1+u)^{\\rho-1}/(1-u)^{\\rho}$."
+        }
+      },
+      "open": [
+        "Robots with different maximum speeds [Kranakis2026Searching]."
+      ],
+      "notes": "At $u = 0$ the formula is the optimal ratio of linear search with crash faults [Czyzowicz2019FaultyLine] [Kupavskii2018Lower]; for $k = 1$, $f = 0$ it is $(3+u)^2/(1-u)^2$, the single-robot value. The search ends when a reliable robot meets the target; a faulty robot may stay silent or stop. Checked against the full text in part (arXiv v1, 2026), a preprint.",
       "status": "draft"
     },
     {

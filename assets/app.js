@@ -1450,11 +1450,11 @@
     return { ...c, url };
   }
   function citeText(c) {
-    return `${(c.authors || []).join(', ')}. ${c.title || state.index.title}. Version ${c.version || ''}, ${c.year || ''}.${c.url ? ' ' + c.url : ''}`;
+    return `${(c.authors || []).join(', ')}. ${c.title || state.index.title}. Version ${c.version || ''}, ${c.year || ''}.${c.url ? ' ' + c.url : ''}${c.doi ? ' doi:' + c.doi : ''}`;
   }
   function citeBibtex(c) {
     const last = (c.authors && c.authors[0] || 'Anon').trim().split(/\s+/).pop();
-    return [`@misc{${last}${c.year || ''},`, `  author = {${(c.authors || []).join(' and ')}},`, `  title  = {${c.title || state.index.title}},`, `  year   = {${c.year || ''}},`, `  note   = {Version ${c.version || ''}},`, ...(c.url ? [`  url    = {${c.url}},`] : []), '}'].join('\n');
+    return [`@misc{${last}${c.year || ''},`, `  author = {${(c.authors || []).join(' and ')}},`, `  title  = {${c.title || state.index.title}},`, `  year   = {${c.year || ''}},`, `  note   = {Version ${c.version || ''}},`, ...(c.url ? [`  url    = {${c.url}},`] : []), ...(c.doi ? [`  doi    = {${c.doi}},`] : []), '}'].join('\n');
   }
   function citeDialogHtml() {
     const c = citation();

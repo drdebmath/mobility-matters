@@ -111,6 +111,21 @@
       "title": "Gathering under a sequential scheduler",
       "query": "algorithm=SqGathering&robots=6&seed=7&speed=turn:1",
       "note": "Six robots with weak multiplicity detection, activated one at a time. The simulator's documentation gives the algorithm as Algorithm 8 of the arXiv version of [Flocchini2026Universal]."
+    },
+    {
+      "title": "Two robots with inaccurate compasses",
+      "query": "algorithm=CompassGathering&robots=2&compass_error=40&seed=7&speed=20",
+      "note": "Two asynchronous robots, each seeing the other, gather with the algorithm of [Izumi2012TwoRobots] for fixed compasses, which allows any error below 90 degrees. Here each robot's north is off by up to 40 degrees."
+    },
+    {
+      "title": "Two robots that toss coins",
+      "query": "algorithm=RandomizedGathering&robots=2&seed=7&speed=20",
+      "note": "Two asynchronous robots, each seeing the other, gather with the randomized algorithm of [Pattanayak2021Randomized], which uses no compass."
+    },
+    {
+      "title": "Gathering with two crashed robots",
+      "query": "algorithm=CrashGathering&robots=8&num_of_faults=2&seed=7&speed=20",
+      "note": "Eight robots in semi-synchronous rounds, two of them crashed from the start; the others gather with Algorithm 3 of [Pattanayak2019Crash]. Every robot sees all others. Where the paper sends a blocked robot along a circular arc, the simulator uses a short straight step."
     }
   ],
   "glossary": [

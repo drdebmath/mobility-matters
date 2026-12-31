@@ -1143,6 +1143,8 @@ def citation_text():
     s = r"%s. \emph{%s}. Version %s, %s." % (esc_plain(", ".join(c.get("authors", []))), esc_plain(c.get("title", IDX["title"])), esc_plain(c.get("version", "")), c.get("year", ""))
     if url:
         s += r" \url{%s}" % url
+    if c.get("doi"):
+        s += r" \href{https://doi.org/%s}{doi:%s}" % (c["doi"], esc_plain(c["doi"]))
     return s
 
 def bibtex():
@@ -1154,6 +1156,8 @@ def bibtex():
              r"  note   = {Version %s}," % c.get("version", "")]
     if c.get("url"):
         lines.append(r"  url    = {%s}," % c["url"])
+    if c.get("doi"):
+        lines.append(r"  doi    = {%s}," % c["doi"])
     lines.append("}")
     return "\n".join(lines)
 

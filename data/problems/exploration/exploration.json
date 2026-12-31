@@ -1398,6 +1398,10 @@
     {
       "ref": "Erlebach2026Exploring",
       "note": "Computing a fastest exploration of a temporal graph whose schedule is known, exactly: an algorithm whose time is $\\chi\\cdot 2^{O(\\xi+\\zeta)}\\cdot n^{O(1)}$ times the lifetime, where $\\xi$ counts the start and the nodes of the underlying graph of degree other than two, $\\zeta$ the chains of length at least two between them, and $\\chi$ the sets of chain edges whose removal keeps the underlying graph connected (Theorem 10; their $b$, $\\beta$ and $p$). So the problem is polynomial when $\\chi = n^{O(1)}$ and $\\xi = O(\\log n)$ (Proposition 25), which covers the class conjectured maximal by Aaron and coauthors, and a class with superpolynomially many spanning trees (Example 24) refutes the maximality. Read in part (arXiv v1)."
+    },
+    {
+      "ref": "Komusiewicz2026Restless",
+      "note": "Komusiewicz, Majumdar, Morawietz and Sommer: deciding whether an always-connected temporal graph with known schedule can be explored from a given node is NP-hard already when the underlying graph is a tree plus one edge and all snapshots share a spanning tree (Theorem 5.4), and W[1]-hard parameterised by the number of edges beyond a spanning tree (Theorem 5.2). This answers the question of Bodlaender and van der Zanden on outerplanar underlying graphs and trees plus one edge [Bodlaender2018Exploring]. Read in part (arXiv v1)."
     }
   ],
   "figure": {

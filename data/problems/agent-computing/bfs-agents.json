@@ -31,6 +31,20 @@
       }
     ]
   },
+  "simulator": [
+    {
+      "title": "BFS tree with a known root",
+      "query": "algorithm=bfs_tree&family=random&nodes=12&agents=12&placement=dispersed&seed=7",
+      "note": "One agent on each of the 12 nodes of a random connected graph; the agent with identifier 1 is the root. The tree grows by one layer in each phase of $2\\Delta$ synchronous rounds: agents of the newest layer visit their neighbours port by port. This is the simple layer method, shown for comparison.",
+      "simulator": "ccm"
+    },
+    {
+      "title": "Electing the root first",
+      "query": "algorithm=leader_election_bfs&family=random&nodes=8&agents=8&placement=dispersed&seed=7",
+      "note": "Eight agents, one per node, do not know a root. They first elect a leader as in [Kshemkalyani2024AgentLE]; the leader then grows the tree layer by layer as in the case above. Almost all of the run is the election.",
+      "simulator": "ccm"
+    }
+  ],
   "glossary": [
     {
       "term": "graph",

@@ -29,7 +29,7 @@
         "variant": "cycles",
         "ref": "Baligacs2026Randomization",
         "idea": "Suppose the graph is a cycle. The explored part is then always a path, with a **boundary edge** at each end: an edge from a visited node to a node not yet visited. The agent stands at one end.\n1. First cross the lighter of the two edges at $s$.\n2. Let $b$ be the weight of the boundary edge ahead, $a$ the distance back to $s$, and $d$ the distance from $s$ to the far end of the other boundary edge. Going on costs $b$, and turning back to cross the other boundary edge costs $a + d$.\n3. Go on if $b \\le \\sqrt3\\, a + d$. Otherwise turn back and cross the other boundary edge.\n4. When every node has been visited, return to $s$ along a shortest path.",
-        "analysis": "The rule is HeavyTest of [Baligacs2026Randomization]. It weighs two risks: crossing a heavy edge that a shortest tour would avoid, and walking all the way back for an edge that a shortest tour would use. Their proof shows that the factor $\\sqrt3$ gives the competitive ratio $(1+\\sqrt3)/2 \\approx 1.366$. No deterministic agent does better on cycles [Miyazaki2009Restricted], whose algorithm reached the same ratio first with a rule that also uses the cost spent so far. An agent that tosses coins does better on cycles, at most $1.3144$.",
+        "analysis": "The rule is HeavyTest of [Baligacs2026Randomization]. It weighs two risks: crossing a heavy edge that a shortest tour would avoid, and walking all the way back for an edge that a shortest tour would use. Their proof shows that the factor $\\sqrt3$ gives the competitive ratio $(1+\\sqrt3)/2 \\approx 1.366$. No deterministic agent does better on cycles [Miyazaki2009Restricted], whose algorithm reached the same ratio first with a rule that also uses the cost spent so far. An agent that tosses coins does better on cycles, at most about $1.3031$.",
         "why_it_matters": "It isolates the basic dilemma of online exploration, whether to pay for the edge in front or go back, and solves it exactly."
       },
       {
@@ -396,7 +396,7 @@
         "algorithm": "randomized",
         "topology": "ring"
       },
-      "summary": "A randomized agent beats the deterministic ratio on cycles: at most $1.3144$, against a lower bound of $1.1155$.",
+      "summary": "A randomized agent beats the deterministic ratio on cycles: at most about $1.3031$, against a lower bound of $1.1155$.",
       "lower_bounds": [
         {
           "measure": "time",
@@ -423,25 +423,35 @@
       "results": [
         {
           "ref": "Baligacs2026Randomization",
-          "role": "best",
+          "role": "introductory",
           "time": "1+\\tfrac{(3-\\sqrt2)^2}{8}",
           "assumes": [
             "oblivious adversary; the analysis also holds against an adversary that adapts in a limited way to the random choices"
           ],
-          "note": "Introductory and current best (Theorem 2), about $1.3144$: RandHeavyTest with parameter $1/2$ crosses the edge ahead when $b \\le \\tfrac32 a + d$ and otherwise with probability $a/(2(b-d-a))$. The proof is a supermartingale argument with a stopping time."
+          "note": "Introductory (Theorem 2), about $1.3144$: RandHeavyTest with parameter $1/2$ crosses the edge ahead when $b \\le \\tfrac32 a + d$ and otherwise with probability $a/(2(b-d-a))$. The proof is a supermartingale argument with a stopping time."
+        },
+        {
+          "ref": "Andriambolamanana2026Tighter",
+          "role": "best",
+          "time": "1.3031",
+          "assumes": [
+            "oblivious adversary"
+          ],
+          "note": "Theorem 3: the same algorithm, RandHeavyTest with parameter $1/2$, has ratio at most about $1.30309$, one plus a constant defined by a system of three equations (Definition 2), and at most $3-\\sqrt3 \\approx 1.2679$ on cycles without an edge heavier than all the others together. The stopping time is the discovery of one of the two heaviest edges, and the potential is linear. Lemma 4: cycles with such a heavy edge force this algorithm to ratio $(27-2\\sqrt{10})/16 \\approx 1.2922$, so its own ratio lies between $1.2922$ and $1.3031$, and no member of the RandHeavyTest family goes below about $1.2787$."
         }
       ],
       "optimality": {
         "time": {
           "status": "tight",
-          "note": "Constants: between $1.1155$ and $1.3144$ (between $1.2071$ and $1.3144$ for forward-greedy algorithms)."
+          "note": "Constants: between $1.1155$ and about $1.3031$ (between $1.2071$ and $1.3031$ for forward-greedy algorithms)."
         }
       },
       "open": [
-        "Determine the randomized competitive ratio on cycles: $1.1155$ against $1.3144$ [Baligacs2026Randomization].",
-        "Must an optimal randomized algorithm on cycles be forward-greedy [Baligacs2026Randomization]?"
+        "Determine the randomized competitive ratio on cycles: $1.1155$ against about $1.3031$ [Andriambolamanana2026Tighter].",
+        "Must an optimal randomized algorithm on cycles be forward-greedy [Baligacs2026Randomization]?",
+        "Is $(27-2\\sqrt{10})/16 \\approx 1.2922$ the exact ratio of RandHeavyTest with parameter $1/2$, and which parameter is best [Andriambolamanana2026Tighter]?"
       ],
-      "notes": "Baligács, Hązła and Volk give the first proof that randomization helps in online graph exploration; Miyazaki, Morimoto and Okabe, who settled deterministic algorithms on cycles, name randomized algorithms as future work [Miyazaki2009Restricted]. The revealed part of the graph depends on the agent's earlier random choices, which is what makes randomized exploration hard to analyse. Checked against the full text (arXiv v1, 2026), a preprint.",
+      "notes": "Baligács, Hązła and Volk give the first proof that randomization helps in online graph exploration; Miyazaki, Morimoto and Okabe, who settled deterministic algorithms on cycles, name randomized algorithms as future work [Miyazaki2009Restricted]. The revealed part of the graph depends on the agent's earlier random choices, which is what makes randomized exploration hard to analyse. Checked against the full text of [Baligacs2026Randomization] (arXiv v1, 2026) and, in part, of [Andriambolamanana2026Tighter] (arXiv v1, 2026); both are preprints.",
       "status": "verified"
     },
     {

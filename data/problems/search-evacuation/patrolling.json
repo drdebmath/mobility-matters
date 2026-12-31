@@ -1166,6 +1166,10 @@
       "note": "Centralised patrol scheduling of the $N$ vertices of a tree with positive edge lengths by $k$ robots of speed at most 1, minimising the longest time a vertex stays unvisited: some optimal schedule deletes edges and sends equally spaced robots around depth-first tours of the components, with robots standing still on single vertices (Theorem 1). The fewest robots for a given latency are found in $O(N)$ operations (Corollary 5), and an exact optimum for integral lengths in $O(N\\log(2+Wk)+k)$ for total length $W$ (Theorem 7). Read in part (arXiv v1)."
     },
     {
+      "ref": "Chen2026Optimal",
+      "note": "Chen, Hung and Rossmanith prove the cyclicity conjecture of Afshani et al. [Afshani2021Approximation]: for any number of identical robots and any finite set of sites in a metric space, the smallest latency (the longest wait between visits to a site) is attained by splitting the sites into groups, each patrolled by a team equally spaced on a shortest tour (Theorem 1). Observing a patrol for $(1+k/2)$ times the deadline suffices and is sharp even on a line (Theorem 2); deciding whether two robots meet a deadline is NP-complete on planar graphs of maximum degree three (Theorem 4). Read in part (arXiv v1)."
+    },
+    {
       "ref": "Oshrat2020Adversarial",
       "note": "Adversarial fence patrolling: non-uniform probabilistic policies along an open polyline raise the minimal probability of detecting a penetration above uniform ones (AAAI). Abstract read."
     },

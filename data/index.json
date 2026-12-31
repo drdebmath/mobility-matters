@@ -211,9 +211,10 @@
     ],
     "title": "Mobility Matters: A Living Survey of Open Problems on Autonomous Agents, Robots and Particles",
     "year": 2026,
-    "version": "2026-12-23",
+    "version": "2026-12-31",
     "url": "https://debasishpattanayak.com/mobility-matters/",
-    "pdf": "mobility-matters.pdf"
+    "pdf": "mobility-matters.pdf",
+    "doi": "10.5281/zenodo.25822028"
   },
   "owner_url": "https://debasishpattanayak.com/",
   "repo": "https://github.com/drdebmath/mobility-matters",

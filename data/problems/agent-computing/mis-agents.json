@@ -40,6 +40,14 @@
       }
     ]
   },
+  "simulator": [
+    {
+      "title": "Maximal independent set from a rooted start",
+      "query": "algorithm=mis&family=random&nodes=12&agents=12&seed=7",
+      "note": "Twelve agents start together on one node of a random connected graph with 12 nodes and run Algorithm 2 of [Chand2023Cover] in synchronous rounds, talking only with agents on the same node. At the end every node holds one agent, and the agents coloured black stand on a maximal independent set.",
+      "simulator": "ccm"
+    }
+  ],
   "glossary": [
     {
       "term": "graph",

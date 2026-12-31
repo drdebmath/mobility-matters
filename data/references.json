@@ -14486,5 +14486,56 @@
       }
     ],
     "note": "Journal version registered in Crossref on 16 December 2026 (issue dated February 2027), found by the journal sweep of 23 December 2026; journal text not seen. Read in part in the arXiv full version (Sections 1 and 2 and the theorem statements)."
+  },
+  "Andriambolamanana2026Tighter": {
+    "authors": [
+      "Willy Arison Andriambolamanana",
+      "Jan Hązła",
+      "Sergio Tinaharimanjaka"
+    ],
+    "title": "A tighter analysis of randomized cycle exploration",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.41539",
+    "note": "Preprint (v1, 24 December 2026), not peer reviewed. Found by the arXiv listing sweep of 31 December 2026; read: Sections 1 to 3 and all statements, the proofs of Sections 4 and 5 followed in outline. The authors state that the proof was simplified with LLM assistance and that the lower bound (Lemma 4) was suggested by an LLM."
+  },
+  "Kranakis2026Searching": {
+    "authors": [
+      "Evangelos Kranakis"
+    ],
+    "title": "Searching for a Mobile Target on a Line with Crash-Faulty Robots",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.45396",
+    "note": "Preprint (v1, 26 December 2026), not peer reviewed. Found by the arXiv listing sweep of 31 December 2026; read: Sections 1, 2 and 4, Theorem 3.1, the lemmas of Section 3 and Corollary 3.9, the potential argument of Section 3.5 in outline. The acknowledgements state that AI assistance was used for proof development, review and preparation."
+  },
+  "Chen2026Optimal": {
+    "authors": [
+      "Li-Hsuan Chen",
+      "Ling-Ju Hung",
+      "Peter Rossmanith"
+    ],
+    "title": "Optimal Cyclic Patrols for Min-Max Latency",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.46326",
+    "note": "Preprint (v1, 29 December 2026), not peer reviewed. Found by the arXiv listing sweep of 31 December 2026; read: Sections 1 and 2 and the statements of Theorems 1 to 6."
+  },
+  "Komusiewicz2026Restless": {
+    "authors": [
+      "Christian Komusiewicz",
+      "Diptapriyo Majumdar",
+      "Nils Morawietz",
+      "Frank Sommer"
+    ],
+    "title": "Restless Paths, Spanning Trees, and Exploration in Nearly Temporally Acyclic Graphs",
+    "kind": "preprint",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "arxiv": "2612.39701",
+    "note": "Preprint (v1, 23 December 2026), not peer reviewed. Found by the arXiv listing sweep of 31 December 2026; read: Section 1 and Section 5 (Temporal Exploration), Theorems 5.2 and 5.4."
   }
 }

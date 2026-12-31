@@ -3140,6 +3140,12 @@
       "query": "algorithm=random_walk&family=grid&nodes=25&agents=8&seed=7",
       "note": "Eight agents walk at random on a 5 by 5 grid and settle when they stand alone on a node: a baseline to compare the deterministic algorithms with, not a result of any paper.",
       "simulator": "ccm"
+    },
+    {
+      "title": "Rooted dispersion under asynchrony",
+      "query": "algorithm=rooted_async&family=random&nodes=20&agents=12&seed=7",
+      "note": "Twelve agents start together on a random connected graph with 20 nodes and run the asynchronous rooted algorithm of [Pattanayak2025OptimalAsync] (Algorithm 5): each agent acts in its own cycles, activated in a random order. The simulator repairs a few lines of the pseudocode; its documentation lists them.",
+      "simulator": "ccm"
     }
   ]
 }

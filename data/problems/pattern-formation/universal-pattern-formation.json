@@ -37,6 +37,13 @@
       }
     ]
   },
+  "simulator": [
+    {
+      "title": "A star, under a sequential scheduler",
+      "query": "algorithm=SqPatternFormation&target_pattern=star&seed=7&speed=turn:0.25",
+      "note": "Ten robots form a star with Algorithm SqPF of [Flocchini2026Universal]. They are activated one at a time and see every other robot."
+    }
+  ],
   "glossary": [
     {
       "term": "robot",

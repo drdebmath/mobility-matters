@@ -3,6 +3,42 @@
 What changed in each version of the atlas, newest first. Versions are dated; the website
 footer and the book's title page show the current one.
 
+## 2026-12-31 — Faulty robots and a moving target, randomized cycle exploration
+
+### Site and book
+
+- **DOI.** The atlas has a DOI, [10.5281/zenodo.25822028](https://doi.org/10.5281/zenodo.25822028),
+  archived on Zenodo; it names all versions. The Cite dialog, the about page and the book's title
+  page show it.
+- **New simulators on three problem pages.** *BFS tree by agents*: the tree grown layer by layer
+  from a known root, and with the root elected first. *Maximal independent set by agents*: agents
+  that start on one node compute a maximal independent set. *Universal pattern formation*: ten
+  robots activated one at a time form a star.
+
+### New settings and results
+
+- **Moving-target search, $k$ robots with $f$ crash faults, target moving away at known speed
+  $u$.** New setting. Kranakis determines the optimal deterministic ratio exactly: 1 if
+  $k \ge 2f+2$, and otherwise
+  $1+2\rho^{\rho}(\rho-1)^{1-\rho}(1+u)^{\rho-1}/(1-u)^{\rho}$ with $\rho = 2(f+1)/k$. At $u = 0$
+  this is the ratio of linear search with crash faults. The case of one robot proves in full the
+  ratio $(3+u)^2/(1-u)^2$ of Alpern and Gal, which the atlas had only as reported; that setting
+  stays a draft. A preprint.
+- **Online exploration, weighted cycles, randomized agent.** Andriambolamanana, Hązła and
+  Tinaharimanjaka show that RandHeavyTest with parameter $1/2$ is about $1.3031$-competitive,
+  from $1.3144$, and about $1.2679$-competitive on cycles without a heavy edge. Its own ratio is
+  at least about $1.2922$. The general lower bound $1.1155$ is unchanged. A preprint.
+
+### References
+
+- **New further reading (all preprints).**
+  - **Patrolling.** Chen, Hung and Rossmanith prove the cyclicity conjecture of Afshani et al.:
+    fixed teams equally spaced on shortest tours attain the optimal latency for any number of
+    robots.
+  - **Exploration.** Komusiewicz, Majumdar, Morawietz and Sommer: exploring an always-connected
+    temporal graph is NP-hard already when the underlying graph is a tree plus one edge, which
+    answers a question of Bodlaender and van der Zanden.
+
 ## 2026-12-23 — Rendezvous on the line, temporal exploration
 
 ### New settings and results
